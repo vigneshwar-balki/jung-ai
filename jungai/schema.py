@@ -220,10 +220,22 @@ class AnalysisResult(BaseModel):
     schema_version: Literal["2.0"] = "2.0"
     prompt_version: str = Field(description="e.g. 'score_v1' — links result to the prompt file.")
     model_id: str = Field(description="Provider model ID as returned by the API.")
-    runs: int = Field(description="Number of k scoring calls that actually completed (≥ 2).")
+    runs: int = Field(
+        ge=2,
+        description="Number of k scoring calls that actually completed. "
+                    "Pipeline stops and surfaces an error screen if fewer than 2 succeed (design doc §9).",
+    )
     scores: dict[Archetype, int] = Field(description="Median score per archetype across k runs.")
-    primary: ArchetypeResult
-    secondary: ArchetypeResult
+    primary: ArchetypeResult | None = Field(
+        default=None,
+        description="Top archetype result. None when label is NOT_ENOUGH_SIGNAL — "
+                    "see validator primary_secondary_match_label.",
+    )
+    secondary: ArchetypeResult | None = Field(
+        default=None,
+        description="Second archetype result. None when label is NOT_ENOUGH_SIGNAL — "
+                    "see validator primary_secondary_match_label.",
+    )
     label: VoiceLabel
     label_reason: str = Field(
         description="Human-readable explanation of the label, built by scoring.py from "
@@ -239,6 +251,38 @@ class AnalysisResult(BaseModel):
         description="None when the user didn't choose an intended archetype.",
     )
     dropped_evidence: int = Field(
+        ge=0,
         description="Count of spans rejected by verify_evidence() — shown to the user "
                     "as a trust signal.",
     )
+
+    @model_validator(mode="after")
+    def primary_secondary_match_label(self) -> "AnalysisResult":
+        """
+        Enforce that primary/secondary are present iff the label has signal.
+
+        When label is NOT_ENOUGH_SIGNAL the pipeline has no confident archetype
+        reading — there is nothing honest to put in primary or secondary.
+        A result that names an archetype ("primary: Hero") but simultaneously
+        says "not enough signal" would contradict itself and overclaim to the
+        user.  Forcing them to None here makes that impossible to construct.
+
+        Conversely, any other label (Single, Mixed, Confused) means scoring
+        did identify archetypes — both fields are required so the UI always
+        has what it needs to render the result screen without null-checks.
+        """
+        is_no_signal = self.label == VoiceLabel.NOT_ENOUGH_SIGNAL
+
+        if is_no_signal:
+            if self.primary is not None or self.secondary is not None:
+                raise ValueError(
+                    "primary and secondary must be None when label is NOT_ENOUGH_SIGNAL — "
+                    "naming an archetype on a passage with no signal would overclaim."
+                )
+        else:
+            if self.primary is None or self.secondary is None:
+                raise ValueError(
+                    "primary and secondary are required for labels Single, Mixed, and Confused. "
+                    "They may only be None when label is NOT_ENOUGH_SIGNAL."
+                )
+        return self
