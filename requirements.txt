@@ -1,0 +1,7 @@
+# Runtime dependencies — what the jungai/ engine needs in production.
+# Install with: pip install -r requirements.txt
+# Dev tools (pytest, etc.) live in requirements-dev.txt.
+# Update by running: pip install -U pydantic && pip freeze | grep -E "^(pydantic|pydantic-core|annotated-types)==" | sort
+annotated-types==0.8.0
+pydantic-core==2.50.5
+pydantic==2.14.4

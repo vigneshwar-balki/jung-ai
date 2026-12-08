@@ -1,0 +1,9 @@
+# Development dependencies — testing tools layered on top of runtime deps.
+# Install with: pip install -r requirements-dev.txt  (pulls in requirements.txt automatically)
+# Do not add runtime deps here; they belong in requirements.txt.
+# Update by running: pip install -U pytest && pip freeze | grep -E "^(pytest|iniconfig|packaging|pluggy)==" | sort
+-r requirements.txt
+iniconfig==2.3.1
+packaging==26.4
+pluggy==1.7.0
+pytest==9.2.0
