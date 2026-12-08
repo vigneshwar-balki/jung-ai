@@ -77,14 +77,21 @@ Every archetype achieved 1 record per source type:
 
 ## Masking method
 
-`mask_brand()` in `select.py`: `re.sub(re.escape(brand), "[brand]", text, flags=re.IGNORECASE)`.
+`mask_brand(text, brand, source_url)` replaces four forms of the brand name, then `_assert_brand_masked()` verifies that all five forms are absent.
 
-After masking, `_assert_brand_masked()` checks:
+**Forms masked and checked:**
 
-1. **Whole brand name** (case-insensitive substring). This also covers possessives ("Nike's") and URL forms ("fedex.com") because the brand name is a substring of both.
-2. **Possessive with word-boundary anchor** (`\b{brand}'s\b`). Technically redundant with check 1 but explicit, and catches edge cases for multi-word brands that already end in punctuation.
+| # | Form | Example (brand = "The North Face") | Token |
+|---|---|---|---|
+| 1 | Whole brand name, case-insensitive | "The North Face" / "the north face" | `[brand]` |
+| 2 | Possessive `{brand}'s` with word-boundary anchor | "The North Face's" | covered by 1; checked explicitly |
+| 3 | Stem without trailing `'s` | "Ben & Jerry" (brand = "Ben & Jerry's") | `[brand]` |
+| 4 | Domain derived from `source_url` | "thenorthface.com" | `[brand].com` |
+| 5 | `@handle` slug | "@thenorthface" | `@[brand]` |
 
-A `TODO` in the code marks where the check is incomplete: the original instruction was truncated before naming the third form to check (shortened / abbreviated brand names). Complete `_assert_brand_masked()` once that instruction is received.
+**Slug derivation:** brand lowercased → NFKD-normalised (strips accents) → non-alphanumeric removed. "The North Face" → "thenorthface"; "Häagen-Dazs" → "haagendazs".
+
+**Domain derivation:** `urlparse(source_url).netloc` with `www.` stripped. For `home_page` records this is the brand's own domain. For `app_store` records it is `apps.apple.com`; for `rss_feed` records it is the podcast-hosting subdomain — neither appears in the texts, making step 4 a no-op for those source types.
 
 ---
 
@@ -94,9 +101,8 @@ A `TODO` in the code marks where the check is incomplete: the original instructi
 
 Replacing the brand name with `[brand]` removes the most obvious identity signal but not content clues embedded in the text. Examples from this set:
 
-- **Disney (G002):** "theme parks, resorts, movies, tv programs, characters" — clearly Disney even without the name.
-- **TOMS (G035):** "[brand] Rewards Program" and "support children's education… 408,000 lives were positively impacted" — the mission language and reward-program name are TOMS-specific.
-- **innocent drinks (rss\_feed item):** "oat drink company" or similar product references identify the brand.
+- **Disney (G005):** "The official website for all things [brand]: theme parks, resorts, movies, tv programs, characters…" — the product portfolio identifies Disney even without the name.
+- **TOMS (G035):** "[brand].com. By creating an account, you will be automatically enrolled in our [brand] Rewards Program… 408,000 lives were positively impacted just by you shopping with [brand]." — the reward-program name and impact-number are TOMS-specific.
 
 Labelers who recognise the content may assign the brand's well-known archetype rather than reading the text. The `certainty` and `notes` columns help surface this; the researcher should cross-tabulate certainty with agreement against `reference_archetype`.
 

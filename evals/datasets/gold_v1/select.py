@@ -40,21 +40,32 @@ identical on every machine regardless of filesystem order.
 
 Brand name masking
 ------------------
-Every occurrence of the brand name (case-insensitive) is replaced with [brand]
-so labelers judge the writing, not the company's reputation.  Multi-word brand
-names (e.g. "Ben & Jerry's") are matched as a phrase.  Only whitespace is
-normalised in the match; punctuation is preserved exactly.
+mask_brand() replaces five forms of the brand name with neutral tokens so
+labelers judge the writing, not the company's reputation:
 
-After masking, every excerpt is verified to contain no remaining trace of the
-brand name (see _assert_brand_masked).  Known masking limitations (content
-clues that survive masking) are documented in README.md.
+  1. Whole brand name (case-insensitive)   → [brand]
+  2. Stem without trailing "'s"            → [brand]  (e.g. "Ben & Jerry")
+  3. Domain derived from source URL        → [brand].com
+     (home_page records: brand's own domain; other sources: podcast/app-store
+      URLs that won't appear in the text — effectively a no-op)
+  4. @handle slug                          → @[brand]
+     (slug = brand name lowercased, non-alphanumeric stripped, unicode normalised)
+
+Possessives (e.g. "Nike's") are covered by form 1: the brand name is a
+substring of its possessive, so the brand-name pattern replaces them.
+
+After masking, _assert_brand_masked() verifies all five forms are absent,
+failing loudly on any breach.  Known content-clue limitations (things that
+survive masking) are documented in README.md.
 """
 
 import csv
 import random
 import re
+import unicodedata
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import urlparse
 
 # ---------------------------------------------------------------------------
 # Configuration — change SEED here and re-run to reproduce exactly
@@ -94,81 +105,178 @@ WC_LONG = 90
 
 
 # ---------------------------------------------------------------------------
+# Masking helpers
+# ---------------------------------------------------------------------------
+
+
+def _derive_domain(source_url: str) -> str:
+    """
+    Extract the bare domain from a URL, stripping only the www. prefix.
+
+    "https://www.thenorthface.com/en-us" → "thenorthface.com"
+    "https://apps.apple.com/us/app/..."  → "apps.apple.com"
+    "https://feeds.acast.com/public/..."  → "feeds.acast.com"
+
+    We strip www. only (not other subdomains) so the returned string is what
+    actually appears in a typical in-text URL citation, e.g. "thenorthface.com"
+    rather than the full "www.thenorthface.com".
+    """
+    netloc = urlparse(source_url).netloc
+    if netloc.startswith("www."):
+        netloc = netloc[4:]
+    return netloc
+
+
+def _derive_handle_slug(brand: str) -> str:
+    """
+    Derive the alphanumeric slug used in social-media handles from a brand name.
+
+    Steps:
+      1. NFKD-normalise to decompose accented characters (ä → a + combining mark).
+      2. Drop non-ASCII bytes so the combining marks are stripped cleanly.
+      3. Lowercase and remove every character that isn't a-z or 0-9.
+
+    "IKEA"           → "ikea"
+    "The North Face" → "thenorthface"
+    "Ben & Jerry's"  → "benjerrys"
+    "Häagen-Dazs"    → "haagendazs"
+
+    Why: a text that says "tag @thenorthface" reveals the brand even after the
+    full name "The North Face" has been replaced with "[brand]".
+    """
+    nfkd = unicodedata.normalize("NFKD", brand)
+    ascii_only = nfkd.encode("ascii", "ignore").decode("ascii")
+    return re.sub(r"[^a-z0-9]", "", ascii_only.lower())
+
+
+# ---------------------------------------------------------------------------
 # Masking
 # ---------------------------------------------------------------------------
 
 
-def mask_brand(text: str, brand: str) -> str:
+def mask_brand(text: str, brand: str, source_url: str) -> str:
     """
-    Replace every occurrence of the brand name in text with [brand].
+    Replace every identity-revealing form of the brand name with neutral tokens.
 
-    The match is case-insensitive so "AVEENO", "Aveeno" and "aveeno" all
-    become [brand].  Multi-word brand names (e.g. "Ben & Jerry's") are
-    matched as a phrase.  The ® symbol and other characters immediately
-    adjacent to the name are not part of the match and are left in place
-    (e.g. "Aveeno®" → "[brand]®").
+    Applied in order so later steps don't re-match what earlier steps replaced:
 
-    URL forms are also caught: "fedex.com" contains "fedex" as a substring,
-    so it becomes "[brand].com".
+    1. Whole brand name (case-insensitive) → [brand]
+       Covers single-word brands, multi-word phrases, and possessives:
+       "Nike's" becomes "[brand]'s" because "Nike" is a substring of "Nike's".
+       Also catches URL-embedded names: "fedex.com" → "[brand].com".
 
-    Why mask: labelers must judge the writing style, not the company's
-    reputation.  A labeler who recognises "Nike" may assign Hero without
-    reading the text; masking removes that shortcut (design doc §7).
+    2. Stem without trailing "'s" → [brand]
+       For brands like "Ben & Jerry's", step 1 masks the full name but "Ben &
+       Jerry" (without the 's) may still appear in the text.  This step removes
+       the stem.  No-op when brand doesn't end in "'s".
+
+    3. Domain derived from source_url → [brand].com
+       For home_page records this is the brand's own domain (e.g.
+       "thenorthface.com").  For app_store / rss_feed records the extracted
+       domain is a third-party URL (apps.apple.com, feeds.acast.com) that
+       doesn't appear in the text, making this step a no-op for those records.
+
+    4. @handle slug → @[brand]
+       Slug = brand lowercased, unicode-normalised, non-alphanumeric stripped.
+       Catches "@thenorthface" in a text where "The North Face" is already
+       masked because the slug contains no spaces or punctuation.
+
+    Args:
+        text:       Original corpus text.
+        brand:      Brand name string from the corpus brand column.
+        source_url: source_url from the same corpus row; used to derive domain.
+
+    Returns:
+        Masked text ready to be verified by _assert_brand_masked().
     """
-    pattern = re.compile(re.escape(brand), re.IGNORECASE)
-    return pattern.sub("[brand]", text)
+    # Step 1: whole brand name (covers possessives and URL-embedded names).
+    text = re.sub(re.escape(brand), "[brand]", text, flags=re.IGNORECASE)
+
+    # Step 2: stem without trailing "'s" (e.g. "Ben & Jerry" for "Ben & Jerry's").
+    if brand.endswith("'s"):
+        stem = brand[:-2]
+        text = re.sub(re.escape(stem), "[brand]", text, flags=re.IGNORECASE)
+
+    # Step 3: domain derived from source URL.
+    domain = _derive_domain(source_url)
+    if domain:
+        text = re.sub(re.escape(domain), "[brand].com", text, flags=re.IGNORECASE)
+
+    # Step 4: @handle slug.
+    slug = _derive_handle_slug(brand)
+    if slug:
+        text = re.sub(r"@" + re.escape(slug), "@[brand]", text, flags=re.IGNORECASE)
+
+    return text
 
 
-def _assert_brand_masked(item_id: str, masked: str, brand: str) -> None:
+def _assert_brand_masked(
+    item_id: str,
+    masked: str,
+    brand: str,
+    source_url: str,
+) -> None:
     """
-    Raise ValueError if brand identity may still be detectable by name in
-    the masked excerpt.
+    Raise ValueError if any identity-revealing form of the brand survives masking.
 
-    Checks performed:
-      1. Whole brand name (case-insensitive).
-         This covers possessives too: "nike" is a substring of "nike's", so
-         if the masking left "Nike's" in the text this check fires.  Similarly
-         for URL forms: "fedex" is in "fedex.com", so a missed URL hit is
-         caught here.
+    Five forms are checked, mirroring the four masking steps in mask_brand()
+    plus an explicit possessive check:
 
-      2. Possessive of whole brand name ("{brand}'s") with a word-boundary
-         anchor on the left.
-         This is redundant with check 1 for single-word brands (because the
-         brand name is always a substring of its possessive), but it catches
-         multi-word brands whose possessive form the phrase regex might miss
-         if the brand already ends with punctuation (e.g. "Victoria's Secret"
-         → "Victoria's Secret's" edge case).
+    1. Whole brand name (case-insensitive) — primary check; covers possessives
+       ("Nike's") and URL-embedded names ("fedex.com") via substring match.
 
-    # TODO (instruction was cut off at "or a possessive or common"): also
-    # check for commonly known shortened forms and abbreviations per brand,
-    # e.g. "J&J" for "Johnson & Johnson", "TNF" for "The North Face".
-    # Implement once the full instruction is received.
+    2. Possessive form "{brand}'s" with left word-boundary anchor — explicitly
+       catches the possessive even for multi-word brands that already end in
+       punctuation (e.g. "Victoria's Secret's"), where the substring logic in
+       check 1 might not apply cleanly.
 
-    Known limitations NOT caught here (documented in README.md "Limitations"):
-      - Content clues: "theme parks, resorts, movies" still identifies Disney
-        even though "[brand]" replaced the name.
-      - First-word clues for multi-word brands: "Home" in "home improvement"
-        (The Home Depot) is indistinguishable from the common noun; we do not
-        flag common English words even when they appear in a brand name.
+    3. Stem without trailing "'s" (e.g. "Ben & Jerry") — a text may cite the
+       brand informally without the possessive suffix; the full-name match in
+       check 1 would miss it.
+
+    4. Domain derived from source_url — multi-word brands have compound domains
+       ("thenorthface.com") that contain no spaces and therefore escape the
+       brand-name pattern.  For app_store / rss_feed records the extracted
+       domain is a third-party URL that never appears in the text.
+
+    5. @handle slug — slugified handle (e.g. "@thenorthface") contains no
+       spaces or punctuation and therefore escapes the brand-name pattern.
+
+    Known content-clue limitations NOT caught here are documented in README.md.
     """
-    lower_masked = masked.lower()
 
-    # Check 1 — whole brand name, case-insensitive.
-    if brand.lower() in lower_masked:
+    def _fail(form: str, detail: str = "") -> None:
         raise ValueError(
-            f"[{item_id}] Masking failed: brand name {brand!r} is still "
-            f"present in the excerpt after mask_brand().\n"
-            f"  Excerpt: {masked[:200]!r}"
+            f"[{item_id}] Masking breach — {form} still present after mask_brand()."
+            + (f"\n  Detail: {detail}" if detail else "")
+            + f"\n  Excerpt: {masked[:200]!r}"
         )
 
-    # Check 2 — possessive form, left-anchored at word boundary.
-    possessive = re.compile(r"\b" + re.escape(brand) + r"'s\b", re.IGNORECASE)
-    if possessive.search(masked):
-        raise ValueError(
-            f"[{item_id}] Masking failed: possessive form {brand!r}+'s is "
-            f"still present in the excerpt after mask_brand().\n"
-            f"  Excerpt: {masked[:200]!r}"
-        )
+    lower = masked.lower()
+
+    # Check 1: whole brand name.
+    if brand.lower() in lower:
+        _fail(f"brand name {brand!r}")
+
+    # Check 2: possessive form with word-boundary anchor.
+    if re.search(r"\b" + re.escape(brand) + r"'s\b", masked, re.IGNORECASE):
+        _fail(f"possessive {brand!r}+'s")
+
+    # Check 3: stem without trailing "'s".
+    if brand.endswith("'s"):
+        stem = brand[:-2]
+        if stem.lower() in lower:
+            _fail(f"stem {stem!r} (brand without trailing \\'s)")
+
+    # Check 4: domain derived from source URL.
+    domain = _derive_domain(source_url)
+    if domain and domain.lower() in lower:
+        _fail(f"domain {domain!r}", f"derived from source_url {source_url!r}")
+
+    # Check 5: @handle slug.
+    slug = _derive_handle_slug(brand)
+    if slug and f"@{slug}" in lower:
+        _fail(f"handle @{slug!r}")
 
 
 # ---------------------------------------------------------------------------
@@ -301,11 +409,11 @@ def main() -> None:
     items: list[dict] = []
     for i, r in enumerate(all_selected, 1):
         item_id = f"G{i:03d}"
-        masked = mask_brand(r["text"], r["brand"])
+        masked = mask_brand(r["text"], r["brand"], r["source_url"])
 
         # Fail loudly if masking left any brand-name trace.
         # See _assert_brand_masked for what is and isn't checked.
-        _assert_brand_masked(item_id, masked, r["brand"])
+        _assert_brand_masked(item_id, masked, r["brand"], r["source_url"])
 
         # Recount words on the masked text: [brand] is one token, same as most
         # single-word brand names.  Multi-word brands (e.g. "Ben & Jerry's")
