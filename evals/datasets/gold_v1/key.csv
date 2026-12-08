@@ -1,0 +1,41 @@
+item_id,brand,source,source_url,record_id,reference_archetype,is_nes_candidate,seed
+G001,GitHub,app_store,https://apps.apple.com/us/app/github/id1477376905,github--app_store--1,Creator,False,42
+G002,Crayola,home_page,https://www.crayola.com/,crayola--home_page--1,Creator,False,42
+G003,Converse,home_page,https://www.converse.com/,converse--home_page--1,Rebel,False,42
+G004,Dr. Martens,rss_feed,https://anchor.fm/s/ef845b8/podcast/rss,dr-martens--rss_feed--1,Rebel,False,42
+G005,Disney,home_page,https://www.disney.com/,disney--home_page--1,Magician,False,42
+G006,Alfa Romeo,home_page,https://www.alfaromeousa.com/,alfa-romeo--home_page--1,Lover,False,42
+G007,Nike,home_page,https://www.nike.com/,nike--home_page--1,Hero,False,42
+G008,Dyson,app_store,https://apps.apple.com/us/app/mydyson/id993135524,dyson--app_store--1,Magician,False,42
+G009,Johnson & Johnson,app_store,https://apps.apple.com/us/app/j-j-medtech-events/id6740876426,johnson-johnson--app_store--1,Caregiver,False,42
+G010,Canva,rss_feed,https://feeds.simplecast.com/MWJ0vTGb,canva--rss_feed--1,Creator,False,42
+G011,BrewDog,app_store,https://apps.apple.com/us/app/brewdog/id1291946531,brewdog--app_store--1,Rebel,False,42
+G012,Method,home_page,https://methodproducts.com/,method--home_page--1,Innocent,False,42
+G013,Four Seasons,home_page,https://www.fourseasons.com/,four-seasons--home_page--1,Ruler,False,42
+G014,Häagen-Dazs,app_store,https://apps.apple.com/us/app/h%C3%A4agen-dazs-shops/id980941501,h-agen-dazs--app_store--1,Lover,False,42
+G015,Harvard,rss_feed,https://feeds.simplecast.com/tyge_lYM,harvard--rss_feed--1,Sage,True,42
+G016,Patagonia,rss_feed,https://feeds.megaphone.fm/patagoniastories,patagonia--rss_feed--1,Explorer,False,42
+G017,BBC,rss_feed,https://podcasts.files.bbci.co.uk/p02nq0gn.rss,bbc--rss_feed--1,Sage,False,42
+G018,The North Face,home_page,https://www.thenorthface.com/en-us,the-north-face--home_page--1,Explorer,False,42
+G019,Mailchimp,rss_feed,https://feeds.acast.com/public/shows/6411efc6467ff50011b81aa3,mailchimp--rss_feed--1,Jester,False,42
+G020,REI,app_store,https://apps.apple.com/us/app/rei-co-op-shop-outdoor-gear/id404849387,rei--app_store--1,Explorer,False,42
+G021,Walmart,rss_feed,https://feeds.megaphone.fm/thehuddle,walmart--rss_feed--1,Everyman,False,42
+G022,OpenAI,rss_feed,https://feeds.acast.com/public/shows/68470ba8d911dedd6501609c,openai--rss_feed--1,Magician,False,42
+G023,Johnson & Johnson,rss_feed,https://feeds.acast.com/public/shows/66746a40c23b2c0012836d55,johnson-johnson--rss_feed--1,Caregiver,False,42
+G024,Target,home_page,https://www.target.com/,target--home_page--1,Everyman,False,42
+G025,The Honest Company,app_store,https://apps.apple.com/us/app/honest-questions-for-couples/id6745623597,the-honest-company--app_store--1,Innocent,False,42
+G026,Oatly,home_page,https://www.oatly.com/en-us,oatly--home_page--1,Jester,False,42
+G027,Coca-Cola,rss_feed,https://applehosted.podcasts.apple.com/coke/polar_bears/polar_bears.xml,coca-cola--rss_feed--1,Innocent,False,42
+G028,Under Armour,home_page,https://www.underarmour.com/en-us/,under-armour--home_page--1,Hero,True,42
+G029,The Home Depot,home_page,https://www.homedepot.com/,the-home-depot--home_page--1,Everyman,True,42
+G030,Target,app_store,https://apps.apple.com/us/app/target-shop-style-save/id297430070,target--app_store--1,Everyman,False,42
+G031,Gatorade,app_store,https://apps.apple.com/us/app/gatorade-gx-sports-science/id1525554148,gatorade--app_store--1,Hero,False,42
+G032,Chanel,rss_feed,https://rss.art19.com/chanel-connects,chanel--rss_feed--1,Lover,False,42
+G033,Duolingo,app_store,https://apps.apple.com/us/app/duolingo-learn-languages/id570060128,duolingo--app_store--1,Jester,False,42
+G034,GoFundMe,home_page,https://www.gofundme.com/,gofundme--home_page--1,Caregiver,False,42
+G035,TOMS,home_page,https://www.toms.com/,toms--home_page--1,Caregiver,True,42
+G036,Rolex,app_store,https://apps.apple.com/us/app/rolex-advisor/id1541851733,rolex--app_store--1,Ruler,False,42
+G037,Louis Vuitton,rss_feed,https://feeds.audiomeans.fr/feed/87c07a4e-34bf-4bf2-b81e-c3190fce3975.xml,louis-vuitton--rss_feed--1,Ruler,False,42
+G038,Harvard,home_page,https://www.harvard.edu/,harvard--home_page--1,Sage,False,42
+G039,Adidas,rss_feed,https://anchor.fm/s/1105011d8/podcast/rss,adidas--rss_feed--1,Hero,False,42
+G040,Google,app_store,https://apps.apple.com/us/app/google/id284815942,google--app_store--1,Sage,False,42
