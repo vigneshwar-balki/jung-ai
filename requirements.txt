@@ -2,9 +2,10 @@
 # Install with: pip install -r requirements.txt
 # Dev tools (pytest, etc.) live in requirements-dev.txt.
 # Update by running:
-#   pip install -U pydantic && \
-#   pip freeze | grep -E "^(annotated-types|pydantic|pydantic-core|typing.extensions|typing.inspection)==" | sort
+#   pip install -U pydantic anthropic && \
+#   pip freeze | grep -E "^(annotated-types|anthropic|pydantic|pydantic-core|typing.extensions|typing.inspection)==" | sort
 annotated-types==0.8.0
+anthropic==2.20.0
 pydantic-core==2.50.5
 pydantic==2.14.4
 typing-extensions==4.16.0
