@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s10-the-economist",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "The world is complex—and changing fast. A free trial of [brand] in the app offers easy access to independent, global news analysis. With articles, [brand] Insider shows, podcasts, short-form videos, games and more, the app is a simple way for curious, globally minded people to make sense of what today’s world news means for tomorrow. Start your free trial today for full access. Or you can register to read one free article in the app and one on the web every month. What does [brand] cover? [brand] reports on American and world politics, finance, economics, business, science, technology, culture and more. Why choose [brand] app?",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": "Sage"
+  },
+  "extractor": {
+    "word_count": 105,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "The world is complex—and changing fast.",
+        "archetype": "Sage",
+        "marker": "complexity framing of the world",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "to make sense of what today’s world news means for tomorrow",
+        "archetype": "Sage",
+        "marker": "promise of understanding",
+        "strength": 3
+      },
+      {
+        "id": "e3",
+        "phrase": "independent, global news analysis",
+        "archetype": "Sage",
+        "marker": "independent analysis positioning",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "curious, globally minded people",
+        "archetype": "Sage",
+        "marker": "curious intellectual audience",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 5,
+      "Everyman": 10,
+      "Hero": 4,
+      "Rebel": 6,
+      "Explorer": 12,
+      "Sage": 82,
+      "Magician": 10,
+      "Lover": 3,
+      "Jester": 3,
+      "Caregiver": 5,
+      "Creator": 10,
+      "Ruler": 18
+    },
+    "top_two": [
+      {
+        "archetype": "Sage",
+        "score": 82,
+        "confidence": "high"
+      },
+      {
+        "archetype": "Ruler",
+        "score": 18,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Sage leads at 82, 64 points ahead of Ruler."
+  },
+  "coach": {
+    "intended_archetype": "Sage",
+    "match": "match",
+    "flagged_phrases": [],
+    "summary": "The copy reads as Sage: it frames the world as complex, promises to help readers make sense of news, and presents the brand as independent analysis for curious readers. The trial offer and the list of topics are practical and do not pull toward another archetype."
+  }
+}

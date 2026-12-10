@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-volvo",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Welcome to [brand] Car USA. Explore our new and pre-owned cars, including fully electric, plug-in hybrid, and gas options. See our family SUVs and build your new car today. $1,500 toward select models. Designed for life. Freedom to move. Electric. $1,500 Allowance offer applies to new 2026 and 2027 [brand] vehicles (excluding model year 2027 EX60) financed or leased through [brand] Car Financial Services (VCFS) or purchased with cash at an authorized [brand] Cars retailer. All offers are subject to vehicle availability. Must take delivery of vehicle between October 1, 2026 and January 4th, 2027. Applicable vehicles are subject to [brand] Cars retailer availability and may need to be ordered.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 110,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Freedom to move.",
+        "archetype": "Explorer",
+        "marker": "freedom of movement promise",
+        "strength": 3
+      },
+      {
+        "id": "e2",
+        "phrase": "Designed for life.",
+        "archetype": "Creator",
+        "marker": "crafted-for-you framing",
+        "strength": 1
+      },
+      {
+        "id": "e3",
+        "phrase": "build your new car today",
+        "archetype": "Creator",
+        "marker": "invitation to customize",
+        "strength": 1
+      },
+      {
+        "id": "e4",
+        "phrase": "See our family SUVs",
+        "archetype": "Caregiver",
+        "marker": "family-focused appeal",
+        "strength": 1
+      },
+      {
+        "id": "e5",
+        "phrase": "Welcome to [brand] Car USA.",
+        "archetype": "Everyman",
+        "marker": "warm welcoming greeting",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 10,
+      "Everyman": 28,
+      "Hero": 12,
+      "Rebel": 5,
+      "Explorer": 52,
+      "Sage": 8,
+      "Magician": 18,
+      "Lover": 6,
+      "Jester": 4,
+      "Caregiver": 30,
+      "Creator": 38,
+      "Ruler": 14
+    },
+    "top_two": [
+      {
+        "archetype": "Explorer",
+        "score": 52,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Creator",
+        "score": 38,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "Explorer (52) leads Creator (38) by 14 and Creator leads Caregiver (30) by 8, so neither one nor two archetypes clearly lead."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

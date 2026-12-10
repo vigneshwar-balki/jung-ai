@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-dyson",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Explore [brand] technology across hair care, floorcare and vacuum cleaners, air treatment, oral care and audio. Discover engineered solutions designed to solve everyday problems. All I want this Cyber Week is a [brand]. Last chance to save up to $400 across select products. Last chance to save up to $170 across the hair care range. Last chance to save up to $400 across the floor care range. Orders containing a tool, spare part, accessory, or gift with purchase may ship separately.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 81,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Discover engineered solutions",
+        "archetype": "Creator",
+        "marker": "engineering craft emphasis",
+        "strength": 1
+      },
+      {
+        "id": "e2",
+        "phrase": "Discover engineered solutions designed to solve everyday problems",
+        "archetype": "Hero",
+        "marker": "promise to solve problems",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "All I want this Cyber Week is a [brand]",
+        "archetype": "Lover",
+        "marker": "desire-driven personal wanting",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Explore [brand] technology",
+        "archetype": "Explorer",
+        "marker": "invitation to explore technology",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 3,
+      "Everyman": 6,
+      "Hero": 34,
+      "Rebel": 3,
+      "Explorer": 24,
+      "Sage": 10,
+      "Magician": 10,
+      "Lover": 22,
+      "Jester": 6,
+      "Caregiver": 8,
+      "Creator": 46,
+      "Ruler": 14
+    },
+    "top_two": [
+      {
+        "archetype": "Creator",
+        "score": 46,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Hero",
+        "score": 34,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Creator at 46."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

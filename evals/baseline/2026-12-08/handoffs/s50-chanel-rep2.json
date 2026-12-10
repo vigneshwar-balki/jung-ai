@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-chanel-rep2",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Enter the world of the House with the [brand] Fashion App. - Step behind-the-scenes of [brand] creation with videos, photos and latest news - Unlock the savoir-faire of the House in the Haute Couture, Métiers d’art and Ready-to-Wear collections - Explore a detailed view of looks, bags, small leather goods, shoes and more - Save your favourite Ready-to-Wear looks and accessories into wishlists - Try on sunglasses from the latest collections - Get notified about upcoming shows and events - Be informed about the arrival of collections in boutiques",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 89,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Enter the world of the House",
+        "archetype": "Ruler",
+        "marker": "exclusive prestige access",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Step behind-the-scenes of [brand] creation",
+        "archetype": "Creator",
+        "marker": "reveal of creative process",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Unlock the savoir-faire of the House",
+        "archetype": "Sage",
+        "marker": "invitation to expert craft knowledge",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Save your favourite Ready-to-Wear looks",
+        "archetype": "Lover",
+        "marker": "personal desire curation",
+        "strength": 1
+      },
+      {
+        "id": "e5",
+        "phrase": "Try on sunglasses from the latest collections",
+        "archetype": "Lover",
+        "marker": "sensory indulgence",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 5,
+      "Everyman": 8,
+      "Hero": 4,
+      "Rebel": 3,
+      "Explorer": 10,
+      "Sage": 42,
+      "Magician": 18,
+      "Lover": 52,
+      "Jester": 4,
+      "Caregiver": 5,
+      "Creator": 46,
+      "Ruler": 58
+    },
+    "top_two": [
+      {
+        "archetype": "Ruler",
+        "score": 58,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Lover",
+        "score": 52,
+        "confidence": "medium"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "Ruler (58) leads Lover (52) by 6 and Lover leads Creator (46) by 6, so neither one nor two archetypes clearly lead."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

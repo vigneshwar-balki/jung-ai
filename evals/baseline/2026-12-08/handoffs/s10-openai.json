@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s10-openai",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Introducing ChatGPT for iOS: [brand] latest advancements at your fingertips. This official app is free, syncs your history across devices, and brings you the latest from [brand], including the new image generator. With ChatGPT in your pocket, you’ll find: · Image generation–Generate original images from a description, or transform existing ones with a few simple words. · Advanced Voice Mode–Tap the soundwave icon to have a real-time convo on the go. Settle a dinner table debate, or practice a new language. · Photo upload—Snap or upload a picture to transcribe a handwritten recipe or get info about a landmark. · Creative inspiration—Find custom birthday gift ideas or create a personalized greeting card.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": "Magician"
+  },
+  "extractor": {
+    "word_count": 112,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Generate original images from a description, or transform existing ones with a few simple words.",
+        "archetype": "Magician",
+        "marker": "effortless transformation through words",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Find custom birthday gift ideas or create a personalized greeting card.",
+        "archetype": "Lover",
+        "marker": "gifting and personal affection",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Tap the soundwave icon to have a real-time convo on the go.",
+        "archetype": "Everyman",
+        "marker": "casual everyday conversational tone",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Settle a dinner table debate, or practice a new language.",
+        "archetype": "Everyman",
+        "marker": "ordinary social life setting",
+        "strength": 1
+      },
+      {
+        "id": "e5",
+        "phrase": "Snap or upload a picture to transcribe a handwritten recipe",
+        "archetype": "Explorer",
+        "marker": "discovery and everyday curiosity",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 8,
+      "Everyman": 42,
+      "Hero": 5,
+      "Rebel": 3,
+      "Explorer": 22,
+      "Sage": 18,
+      "Magician": 48,
+      "Lover": 20,
+      "Jester": 10,
+      "Caregiver": 12,
+      "Creator": 44,
+      "Ruler": 14
+    },
+    "top_two": [
+      {
+        "archetype": "Magician",
+        "score": 48,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Creator",
+        "score": 44,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Magician at 48."
+  },
+  "coach": {
+    "intended_archetype": "Magician",
+    "match": "partial",
+    "flagged_phrases": [
+      {
+        "evidence_id": "e2",
+        "phrase": "Find custom birthday gift ideas or create a personalized greeting card.",
+        "pulls_toward": "Lover",
+        "reason": "Birthday gift ideas and personalized greeting cards center on gifting and personal affection, which belongs to Lover. Magician is about making dreams come true, not sentimental gifting."
+      },
+      {
+        "evidence_id": "e3",
+        "phrase": "Tap the soundwave icon to have a real-time convo on the go.",
+        "pulls_toward": "Everyman",
+        "reason": "The casual phrasing of a real-time convo on the go reads as everyday conversation, which is Everyman. Magician would frame voice as something that makes the impossible feel real."
+      },
+      {
+        "evidence_id": "e4",
+        "phrase": "Settle a dinner table debate, or practice a new language.",
+        "pulls_toward": "Everyman",
+        "reason": "Settling a dinner table debate and practicing a language describe ordinary social life, which is Everyman. Magician would point to a more transformative outcome."
+      },
+      {
+        "evidence_id": "e5",
+        "phrase": "Snap or upload a picture to transcribe a handwritten recipe",
+        "pulls_toward": "Explorer",
+        "reason": "Transcribing a handwritten recipe or identifying a landmark is practical, utility-driven help. That is closer to Explorer's curiosity than to Magician's sense of transformation."
+      }
+    ],
+    "summary": "The copy opens with image generation, which fits the Magician's transformative promise. Most of the rest describes ordinary, personal, and practical uses, so it reads more like a friendly everyday assistant than a magical one."
+  }
+}

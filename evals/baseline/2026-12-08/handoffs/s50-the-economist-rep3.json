@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-the-economist-rep3",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "The world is complex—and changing fast. A free trial of [brand] in the app offers easy access to independent, global news analysis. With articles, [brand] Insider shows, podcasts, short-form videos, games and more, the app is a simple way for curious, globally minded people to make sense of what today’s world news means for tomorrow. Start your free trial today for full access. Or you can register to read one free article in the app and one on the web every month. What does [brand] cover? [brand] reports on American and world politics, finance, economics, business, science, technology, culture and more. Why choose [brand] app?",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 105,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "The world is complex—and changing fast.",
+        "archetype": "Sage",
+        "marker": "world-complexity framing",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "independent, global news analysis",
+        "archetype": "Sage",
+        "marker": "independent analysis promise",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "curious, globally minded people to make sense of what today’s world news means for tomorrow",
+        "archetype": "Sage",
+        "marker": "knowledge-seeking audience address",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "make sense of what today’s world news means for tomorrow",
+        "archetype": "Sage",
+        "marker": "explain-the-world promise",
+        "strength": 3
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 3,
+      "Everyman": 12,
+      "Hero": 5,
+      "Rebel": 4,
+      "Explorer": 18,
+      "Sage": 80,
+      "Magician": 8,
+      "Lover": 2,
+      "Jester": 2,
+      "Caregiver": 4,
+      "Creator": 10,
+      "Ruler": 14
+    },
+    "top_two": [
+      {
+        "archetype": "Sage",
+        "score": 80,
+        "confidence": "high"
+      },
+      {
+        "archetype": "Explorer",
+        "score": 18,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Sage leads at 80, 62 points ahead of Explorer."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

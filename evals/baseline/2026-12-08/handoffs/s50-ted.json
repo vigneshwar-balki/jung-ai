@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-ted",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "[brand] is a nonprofit that shares educational and inspiring ideas with billions of people worldwide. Watch [brand] Talks and find ideas worth spreading. [brand]: Ideas change everything. With more information at our fingertips than ever before, learning should be getting easier ... yet the opposite seems to be true, says cognitive scientist Tania Lombrozo. Drawing on her research into how our minds understand and reason, she explores why more information can actually make learning harder — and shares the critical skill all great learners possess.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 85,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "shares educational and inspiring ideas with billions of people worldwide",
+        "archetype": "Sage",
+        "marker": "knowledge-sharing mission",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "find ideas worth spreading",
+        "archetype": "Sage",
+        "marker": "idea-spreading invitation",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Ideas change everything",
+        "archetype": "Magician",
+        "marker": "transformative promise",
+        "strength": 3
+      },
+      {
+        "id": "e4",
+        "phrase": "With more information at our fingertips than ever before, learning should be getting easier",
+        "archetype": "Sage",
+        "marker": "paradox framing of learning",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "shares the critical skill all great learners possess",
+        "archetype": "Sage",
+        "marker": "wisdom-sharing promise",
+        "strength": 2
+      },
+      {
+        "id": "e6",
+        "phrase": "why more information can actually make learning harder",
+        "archetype": "Sage",
+        "marker": "counterintuitive insight teaser",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 8,
+      "Everyman": 12,
+      "Hero": 5,
+      "Rebel": 6,
+      "Explorer": 10,
+      "Sage": 84,
+      "Magician": 32,
+      "Lover": 3,
+      "Jester": 3,
+      "Caregiver": 10,
+      "Creator": 14,
+      "Ruler": 6
+    },
+    "top_two": [
+      {
+        "archetype": "Sage",
+        "score": 84,
+        "confidence": "high"
+      },
+      {
+        "archetype": "Magician",
+        "score": 32,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Sage leads at 84, 52 points ahead of Magician."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

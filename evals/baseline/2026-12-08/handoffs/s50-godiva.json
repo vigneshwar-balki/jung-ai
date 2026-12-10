@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-godiva",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Send the most indulgent gourmet chocolates, truffles, holiday gifts and more. Delivering personalized chocolate gifts and baskets for over 80 years. Today's Doorbuster: FREE 18pc. Limited Edition Holiday Gift Box with any purchase. Learn More. Today's Doorbuster: Free 6pc. Dark Chocolate Cherry Cordials with any purchase. Learn More. Today's Doorbuster: Free 9pc. Limited Edition Holiday Gift Box with any purchase. Learn More. Today's Doorbuster: Free 9pc. Holiday Stars Gift Box with any purchase. Learn More. Black Friday: Up to 40% off holiday favorites. Shop Now. Cyber Monday: Up to 40% off holiday favorites. Shop Now. Free Standard Shipping on Orders $50+ Code: FREESHIP50. Limited Time Only: Free Standard Shipping on $25+ with code FREESHIP25. Terms.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 115,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Send the most indulgent gourmet chocolates, truffles, holiday gifts and more",
+        "archetype": "Lover",
+        "marker": "sensory indulgence language",
+        "strength": 3
+      },
+      {
+        "id": "e2",
+        "phrase": "Delivering personalized chocolate gifts and baskets for over 80 years",
+        "archetype": "Caregiver",
+        "marker": "heritage and personal care",
+        "strength": 1
+      },
+      {
+        "id": "e3",
+        "phrase": "Up to 40% off holiday favorites",
+        "archetype": "Everyman",
+        "marker": "shared holiday familiarity",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 5,
+      "Everyman": 12,
+      "Hero": 3,
+      "Rebel": 2,
+      "Explorer": 2,
+      "Sage": 2,
+      "Magician": 4,
+      "Lover": 62,
+      "Jester": 4,
+      "Caregiver": 18,
+      "Creator": 3,
+      "Ruler": 10
+    },
+    "top_two": [
+      {
+        "archetype": "Lover",
+        "score": 62,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Caregiver",
+        "score": 18,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Lover leads at 62, 44 points ahead of Caregiver."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

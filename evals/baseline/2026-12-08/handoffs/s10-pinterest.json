@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s10-pinterest",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "[brand] is a place of endless possibilities. You can: - Discover everyday inspiration - Shop styles you love - Try and learn something new Create boards, save Pins and make collages of all your inspiration. Unlock billions of ideas, from fashion tips and easy recipes to DIY projects and fresh ways to redo your space. Creating the life you love? It's Possible.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": "Creator"
+  },
+  "extractor": {
+    "word_count": 62,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Creating the life you love? It's Possible.",
+        "archetype": "Magician",
+        "marker": "promise dreams come true",
+        "strength": 3
+      },
+      {
+        "id": "e2",
+        "phrase": "a place of endless possibilities",
+        "archetype": "Explorer",
+        "marker": "boundless possibility promise",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Discover everyday inspiration",
+        "archetype": "Explorer",
+        "marker": "invitation to discover",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Try and learn something new",
+        "archetype": "Sage",
+        "marker": "invitation to learn",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "Create boards, save Pins and make collages of all your inspiration",
+        "archetype": "Creator",
+        "marker": "creative tools promise",
+        "strength": 2
+      },
+      {
+        "id": "e6",
+        "phrase": "Unlock billions of ideas",
+        "archetype": "Magician",
+        "marker": "abundance of possibility",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 12,
+      "Everyman": 10,
+      "Hero": 5,
+      "Rebel": 3,
+      "Explorer": 48,
+      "Sage": 32,
+      "Magician": 52,
+      "Lover": 8,
+      "Jester": 10,
+      "Caregiver": 8,
+      "Creator": 50,
+      "Ruler": 6
+    },
+    "top_two": [
+      {
+        "archetype": "Magician",
+        "score": 52,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Creator",
+        "score": 50,
+        "confidence": "medium"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "Magician (52) leads Creator (50) by 2 and Creator leads Explorer (48) by 2, so neither one nor two archetypes clearly lead."
+  },
+  "coach": {
+    "intended_archetype": "Creator",
+    "match": "partial",
+    "flagged_phrases": [
+      {
+        "evidence_id": "e1",
+        "phrase": "Creating the life you love? It's Possible.",
+        "pulls_toward": "Magician",
+        "reason": "\"Creating the life you love? It's Possible.\" promises that dreams will come true through the brand. Creator is about the reader making something of lasting value with their own hands, not about an outcome being delivered."
+      },
+      {
+        "evidence_id": "e2",
+        "phrase": "a place of endless possibilities",
+        "pulls_toward": "Explorer",
+        "reason": "\"Endless possibilities\" frames the brand as a boundless open space to wander. Explorer seeks freedom and self-discovery, while Creator is focused on making a specific thing."
+      },
+      {
+        "evidence_id": "e3",
+        "phrase": "Discover everyday inspiration",
+        "pulls_toward": "Explorer",
+        "reason": "\"Discover everyday inspiration\" invites the reader to find things, which is Explorer's discovery. Creator would invite them to make something."
+      },
+      {
+        "evidence_id": "e4",
+        "phrase": "Try and learn something new",
+        "pulls_toward": "Sage",
+        "reason": "\"Try and learn something new\" centres on acquiring knowledge, which is Sage's pursuit of understanding. Creator's focus is on making, not learning."
+      },
+      {
+        "evidence_id": "e6",
+        "phrase": "Unlock billions of ideas",
+        "pulls_toward": "Magician",
+        "reason": "\"Unlock billions of ideas\" promises an abundance handed to the reader, which is Magician's wish-fulfilment. Creator wording would emphasise the reader producing something from ideas."
+      }
+    ],
+    "summary": "The copy reads as a blend of discovery, learning, and dream fulfilment, with the Creator idea appearing mainly in the line about boards and collages. Its promises centre on finding and receiving inspiration rather than on making something of enduring value."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-cards-against-humanity",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "[brand] is a party game for horrible people. [brand]. Sant-O-Naise® is here! Our jolly red egg-noggy spread with 30 cards submerged in every jar! [brand] is a fill-in-the-blank party game that turns your awkward personality and lackluster social skills into hours of fun! Wow. The game is simple. Each round, one player asks a question from a black card, and everyone else answers with their funniest white card. Since day one, [brand] has been available as a free download on our website. You can download the PDFs and printing instructions right here—all you need is a printer, scissors, and a prehensile appendage.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 102,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "[brand] is a party game for horrible people",
+        "archetype": "Rebel",
+        "marker": "irreverent anti-polite positioning",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Our jolly red egg-noggy spread with 30 cards submerged in every jar",
+        "archetype": "Jester",
+        "marker": "playful absurd product humor",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "turns your awkward personality and lackluster social skills into hours of fun",
+        "archetype": "Jester",
+        "marker": "self-mocking fun promise",
+        "strength": 3
+      },
+      {
+        "id": "e4",
+        "phrase": "all you need is a printer, scissors, and a prehensile appendage",
+        "archetype": "Jester",
+        "marker": "absurd deadpan joke",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 2,
+      "Everyman": 12,
+      "Hero": 3,
+      "Rebel": 48,
+      "Explorer": 4,
+      "Sage": 3,
+      "Magician": 5,
+      "Lover": 2,
+      "Jester": 78,
+      "Caregiver": 1,
+      "Creator": 10,
+      "Ruler": 3
+    },
+    "top_two": [
+      {
+        "archetype": "Jester",
+        "score": 78,
+        "confidence": "high"
+      },
+      {
+        "archetype": "Rebel",
+        "score": 48,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Jester leads at 78, 30 points ahead of Rebel."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

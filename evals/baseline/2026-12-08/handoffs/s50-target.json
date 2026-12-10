@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-target",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Shop [brand] online and in-store for everything from groceries and essentials to clothing and electronics. Choose contactless pickup or delivery today. kitchen appliances* + an extra 15% off small appliances & cookware*. floor care items* + extra 15% off Shark floor care*. Discover new arrivals you can’t wait to give. Find everything you need to decorate, host & celebrate together. Decor, gifts, party supplies & more for your celebration.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 69,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Find everything you need to decorate, host & celebrate together",
+        "archetype": "Everyman",
+        "marker": "shared togetherness invitation",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Discover new arrivals you can’t wait to give",
+        "archetype": "Lover",
+        "marker": "eager giving desire",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Decor, gifts, party supplies & more for your celebration",
+        "archetype": "Jester",
+        "marker": "festive enjoyment emphasis",
+        "strength": 1
+      },
+      {
+        "id": "e4",
+        "phrase": "for everything from groceries and essentials to clothing and electronics",
+        "archetype": "Everyman",
+        "marker": "all-for-everyone breadth claim",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 5,
+      "Everyman": 42,
+      "Hero": 4,
+      "Rebel": 2,
+      "Explorer": 8,
+      "Sage": 3,
+      "Magician": 6,
+      "Lover": 30,
+      "Jester": 26,
+      "Caregiver": 12,
+      "Creator": 10,
+      "Ruler": 8
+    },
+    "top_two": [
+      {
+        "archetype": "Everyman",
+        "score": 42,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Lover",
+        "score": 30,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Everyman at 42."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

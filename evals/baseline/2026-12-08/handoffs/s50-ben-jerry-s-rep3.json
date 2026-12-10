@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-ben-jerry-s-rep3",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Official site for [brand] super premium ice cream, frozen yogurt, sorbet, and non-dairy. Peace, Love, & Ice Cream. Order All Your Favorites for Dough-livery! Find your closest retailer or delivery partner today. Find your favorite flavors at a Scoop Shop near you. We build awareness and support for the social & environmental issues that we feel strongly about. Find out how you can help. Join us in demanding that Congress act — because every person deserves to live with safety, dignity, and equal protection under the law. Let’s go for a dip!",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 92,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Peace, Love, & Ice Cream.",
+        "archetype": "Innocent",
+        "marker": "idealistic peace-and-love messaging",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Order All Your Favorites for Dough-livery!",
+        "archetype": "Jester",
+        "marker": "playful wordplay pun",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Let’s go for a dip!",
+        "archetype": "Jester",
+        "marker": "casual playful invitation",
+        "strength": 1
+      },
+      {
+        "id": "e4",
+        "phrase": "We build awareness and support for the social & environmental issues",
+        "archetype": "Caregiver",
+        "marker": "cause-driven social advocacy",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "Join us in demanding that Congress act",
+        "archetype": "Rebel",
+        "marker": "demands against institutional authority",
+        "strength": 3
+      },
+      {
+        "id": "e6",
+        "phrase": "every person deserves to live with safety, dignity, and equal protection",
+        "archetype": "Caregiver",
+        "marker": "promise of protection",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 30,
+      "Everyman": 25,
+      "Hero": 18,
+      "Rebel": 55,
+      "Explorer": 8,
+      "Sage": 10,
+      "Magician": 5,
+      "Lover": 12,
+      "Jester": 45,
+      "Caregiver": 60,
+      "Creator": 5,
+      "Ruler": 10
+    },
+    "top_two": [
+      {
+        "archetype": "Caregiver",
+        "score": 60,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Rebel",
+        "score": 55,
+        "confidence": "medium"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "Caregiver (60) leads Rebel (55) by 5 and Rebel leads Jester (45) by 10, so neither one nor two archetypes clearly lead."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

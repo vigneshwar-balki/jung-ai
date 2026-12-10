@@ -1,0 +1,20 @@
+{
+ "stage": "s50",
+ "via": "python",
+ "requests": 50,
+ "concurrency": 4,
+ "wall_seconds": 113.54,
+ "requests_per_minute": 26.4,
+ "per_request_seconds": {
+  "min": 6.57,
+  "median": 8.48,
+  "max": 13.8,
+  "mean": 8.75
+ },
+ "status_counts": {
+  "ok": 50
+ },
+ "contract_pass": 50,
+ "contract_fail": 0,
+ "finished": "2026-12-08T10:26:14"
+}

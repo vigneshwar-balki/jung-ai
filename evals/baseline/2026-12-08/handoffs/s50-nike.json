@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-nike",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Black Friday is here. Use code BFRIDAY for up to 50% off select [brand] shoes, clothing and gear through 11/28. [brand] delivers innovative products, experiences and services to inspire athletes. The gymnast's holiday picks pair plush warmth with effortless style. Eight storied names. Eight unmistakable identities. Introducing the Specter Edition Collection. Explore top picks from cozy fleece to iconic kicks. ACG Lava jackets are designed to suit your specific idea of cold-weather adventure. Timeless silhouettes, elevated for effortless style. Introducing iconic shapes and athletic details in a collection inspired by the classics. Eight storied names. Eight unmistakable identities.Introducing the Specter Edition Collection. Timeless silhouettes, elevated for effortless style.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 108,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "delivers innovative products, experiences and services to inspire athletes",
+        "archetype": "Hero",
+        "marker": "athletic performance inspiration",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Eight unmistakable identities.",
+        "archetype": "Ruler",
+        "marker": "prestige and heritage claim",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "pair plush warmth with effortless style",
+        "archetype": "Lover",
+        "marker": "sensory comfort and style",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "designed to suit your specific idea of cold-weather adventure",
+        "archetype": "Explorer",
+        "marker": "personal adventure invitation",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "Explore top picks from cozy fleece to iconic kicks",
+        "archetype": "Explorer",
+        "marker": "playful exploration invitation",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 4,
+      "Everyman": 12,
+      "Hero": 45,
+      "Rebel": 5,
+      "Explorer": 42,
+      "Sage": 8,
+      "Magician": 12,
+      "Lover": 38,
+      "Jester": 8,
+      "Caregiver": 4,
+      "Creator": 24,
+      "Ruler": 40
+    },
+    "top_two": [
+      {
+        "archetype": "Hero",
+        "score": 45,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Explorer",
+        "score": 42,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Hero at 45."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

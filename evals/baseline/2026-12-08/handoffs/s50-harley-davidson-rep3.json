@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-harley-davidson-rep3",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Extra $30 Off $200+ Apparel & Gifts. Plus Up to 50% Off select items*. West Coast style meets Milwaukee performance. Go farther faster, and RIDE. The new Lunar Divide collection demands your attention. An ongoing collection of [brand] motorcycles inspired by our community and passionate riders. This time, highlighting the art we wear and ride. The ultimate expressions of [brand] performance, comfort, and design. From Parts & Accessories and riding gear to garage essentials and everyday apparel, [brand] has gifts for every kind of rider—and every way they bring the ride into their life. Customize your motorcycle with parts and accessories that bring your vision to life.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 107,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Go farther faster, and RIDE.",
+        "archetype": "Explorer",
+        "marker": "push beyond limits",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Customize your motorcycle with parts and accessories that bring your vision to life.",
+        "archetype": "Creator",
+        "marker": "vision made real",
+        "strength": 3
+      },
+      {
+        "id": "e3",
+        "phrase": "This time, highlighting the art we wear and ride.",
+        "archetype": "Creator",
+        "marker": "art as identity",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "inspired by our community and passionate riders",
+        "archetype": "Everyman",
+        "marker": "community belonging",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "[brand] has gifts for every kind of rider",
+        "archetype": "Everyman",
+        "marker": "inclusive for everyone",
+        "strength": 1
+      },
+      {
+        "id": "e6",
+        "phrase": "The ultimate expressions of [brand] performance, comfort, and design.",
+        "archetype": "Hero",
+        "marker": "superlative performance claim",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 3,
+      "Everyman": 42,
+      "Hero": 30,
+      "Rebel": 14,
+      "Explorer": 38,
+      "Sage": 4,
+      "Magician": 12,
+      "Lover": 5,
+      "Jester": 8,
+      "Caregiver": 4,
+      "Creator": 46,
+      "Ruler": 18
+    },
+    "top_two": [
+      {
+        "archetype": "Creator",
+        "score": 46,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Everyman",
+        "score": 42,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Creator at 46."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

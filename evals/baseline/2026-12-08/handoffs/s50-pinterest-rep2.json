@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-pinterest-rep2",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "[brand] is a place of endless possibilities. You can: - Discover everyday inspiration - Shop styles you love - Try and learn something new Create boards, save Pins and make collages of all your inspiration. Unlock billions of ideas, from fashion tips and easy recipes to DIY projects and fresh ways to redo your space. Creating the life you love? It's Possible.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 62,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "[brand] is a place of endless possibilities",
+        "archetype": "Magician",
+        "marker": "boundless possibility promise",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Creating the life you love?",
+        "archetype": "Magician",
+        "marker": "promise of dream fulfilment",
+        "strength": 3
+      },
+      {
+        "id": "e3",
+        "phrase": "Create boards, save Pins and make collages of all your inspiration",
+        "archetype": "Creator",
+        "marker": "hands-on creative making",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Unlock billions of ideas",
+        "archetype": "Sage",
+        "marker": "promise of vast knowledge",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "Try and learn something new",
+        "archetype": "Explorer",
+        "marker": "invitation to try new things",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 12,
+      "Everyman": 18,
+      "Hero": 5,
+      "Rebel": 3,
+      "Explorer": 30,
+      "Sage": 32,
+      "Magician": 58,
+      "Lover": 8,
+      "Jester": 10,
+      "Caregiver": 10,
+      "Creator": 45,
+      "Ruler": 6
+    },
+    "top_two": [
+      {
+        "archetype": "Magician",
+        "score": 58,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Creator",
+        "score": 45,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "Magician (58) leads Creator (45) by 13 and Creator leads Sage (32) by 13, so neither one nor two archetypes clearly lead."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

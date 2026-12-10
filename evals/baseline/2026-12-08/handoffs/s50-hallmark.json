@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-hallmark",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Shop [brand] for the biggest selection of greeting cards, Christmas ornaments, gift wrap, home decor and gift ideas to celebrate holidays, birthdays, weddings and more. Shop [brand].com for gifts and cards for every season. A magical collection inspired by the new movie, now streaming with the exclusive extended cut on [brand]+. Select holiday cards, gift wrap, gifts, and non-premium ornaments. O Christmas Tree Musical 3D Pop-Up Christmas Card With Sound and Motion. Gingerbread House Paper Craft Christmas Card with Mini Card. Magic Snowman Village Musical Christmas Tree and Mayor Tabletop Decorations With Light, Set of 2. Happy Dancing Tree Musical Plush With Light and Motion, 10\".",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 106,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "A magical collection inspired by the new movie",
+        "archetype": "Magician",
+        "marker": "enchantment and magical wording",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "now streaming with the exclusive extended cut on [brand]+",
+        "archetype": "Ruler",
+        "marker": "exclusive access positioning",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Shop [brand] for the biggest selection of greeting cards",
+        "archetype": "Ruler",
+        "marker": "abundance and scale claim",
+        "strength": 1
+      },
+      {
+        "id": "e4",
+        "phrase": "to celebrate holidays, birthdays, weddings and more",
+        "archetype": "Everyman",
+        "marker": "shared life-moment belonging",
+        "strength": 1
+      },
+      {
+        "id": "e5",
+        "phrase": "Happy Dancing Tree Musical Plush With Light and Motion",
+        "archetype": "Jester",
+        "marker": "playful animated delight",
+        "strength": 2
+      },
+      {
+        "id": "e6",
+        "phrase": "Magic Snowman Village Musical Christmas Tree",
+        "archetype": "Magician",
+        "marker": "magic-themed product naming",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 22,
+      "Everyman": 30,
+      "Hero": 4,
+      "Rebel": 2,
+      "Explorer": 6,
+      "Sage": 3,
+      "Magician": 38,
+      "Lover": 12,
+      "Jester": 32,
+      "Caregiver": 24,
+      "Creator": 10,
+      "Ruler": 26
+    },
+    "top_two": [
+      {
+        "archetype": "Magician",
+        "score": 38,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Jester",
+        "score": 32,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Magician at 38."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

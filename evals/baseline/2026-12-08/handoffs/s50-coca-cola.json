@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-coca-cola",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Experience the official Coca‑Cola® site to find your favorite drink and discover new products, promos & offers, and more. Shop all [brand] sodas here. The Coca‑Cola® Official Site for Drinks & Experiences. Spin the Coca‑Cola Holiday Wheel and play for your chance to win an instant prize - plus enter for a chance to win an Alaska trip for two. Whether you're a lifelong fan or experiencing the magic for the first time, the Caravan is where holiday traditions come to life. Enter today for a chance to win 24 (or equivalent) of your favorite Coca‑Cola drinks a month for an entire year. From vitaminwater to Sprite, and so much more, a year supply could be yours.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 117,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Whether you're a lifelong fan or experiencing the magic for the first time",
+        "archetype": "Magician",
+        "marker": "promise of transformative magic",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "the Caravan is where holiday traditions come to life",
+        "archetype": "Everyman",
+        "marker": "belonging through shared traditions",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Spin the Coca‑Cola Holiday Wheel and play",
+        "archetype": "Jester",
+        "marker": "playful game invitation",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "a year supply could be yours",
+        "archetype": "Ruler",
+        "marker": "abundance and prize promise",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 12,
+      "Everyman": 35,
+      "Hero": 8,
+      "Rebel": 3,
+      "Explorer": 15,
+      "Sage": 5,
+      "Magician": 35,
+      "Lover": 10,
+      "Jester": 30,
+      "Caregiver": 5,
+      "Creator": 5,
+      "Ruler": 20
+    },
+    "top_two": [
+      {
+        "archetype": "Everyman",
+        "score": 35,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Magician",
+        "score": 35,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Everyman at 35."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-old-spice",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "[brand] antiperspirant, deodorant, body wash, hair and beard care. We make a ton of great things designed for men, loved by everyone. Shop your favorite [brand] products at a retailer near you. [brand] Red Collection Deodorant for Men, Swagger Scent. [brand] Men's Body Wash Pump, Swagger Scent of Confidence, 987 ml (33.4 fl Oz). [brand] Red Collection Deodorant for Men, Captain Scent. [brand] Men's Antiperspirant & Deodorant Fiji with Palm Tree.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 71,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "We make a ton of great things designed for men, loved by everyone",
+        "archetype": "Everyman",
+        "marker": "broad belonging appeal",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Swagger Scent of Confidence",
+        "archetype": "Hero",
+        "marker": "promise of earned confidence",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Captain Scent",
+        "archetype": "Hero",
+        "marker": "leadership and command imagery",
+        "strength": 1
+      },
+      {
+        "id": "e4",
+        "phrase": "Men's Antiperspirant & Deodorant Fiji with Palm Tree",
+        "archetype": "Innocent",
+        "marker": "tropical paradise imagery",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 22,
+      "Everyman": 38,
+      "Hero": 34,
+      "Rebel": 4,
+      "Explorer": 12,
+      "Sage": 3,
+      "Magician": 5,
+      "Lover": 8,
+      "Jester": 6,
+      "Caregiver": 5,
+      "Creator": 3,
+      "Ruler": 18
+    },
+    "top_two": [
+      {
+        "archetype": "Everyman",
+        "score": 38,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Hero",
+        "score": 34,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Everyman at 38."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

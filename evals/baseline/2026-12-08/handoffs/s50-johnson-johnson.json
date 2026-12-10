@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-johnson-johnson",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Welcome to the official event app powered by [brand] MedTech. Designed exclusively for [brand] MedTech educational event attendees, this app is your all-access pass to an unforgettable experience. Download the app and enhance your event experience by exploring Agendas, sessions, and all the essential information about the event.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 48,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Welcome to the official event app",
+        "archetype": "Everyman",
+        "marker": "welcoming belonging framing",
+        "strength": 1
+      },
+      {
+        "id": "e2",
+        "phrase": "Designed exclusively for [brand] MedTech educational event attendees",
+        "archetype": "Ruler",
+        "marker": "exclusive access framing",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "your all-access pass to an unforgettable experience",
+        "archetype": "Explorer",
+        "marker": "promise of unlimited experience",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "enhance your event experience",
+        "archetype": "Magician",
+        "marker": "transformation promise",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 5,
+      "Everyman": 25,
+      "Hero": 8,
+      "Rebel": 2,
+      "Explorer": 30,
+      "Sage": 12,
+      "Magician": 22,
+      "Lover": 6,
+      "Jester": 8,
+      "Caregiver": 10,
+      "Creator": 6,
+      "Ruler": 28
+    },
+    "top_two": [
+      {
+        "archetype": "Explorer",
+        "score": 30,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Ruler",
+        "score": 28,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Explorer at 30."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

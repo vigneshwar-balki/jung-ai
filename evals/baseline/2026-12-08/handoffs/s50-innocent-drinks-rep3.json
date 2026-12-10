@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-innocent-drinks-rep3",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "We're [brand] and we make natural, tasty little drinks. Find out more about our big dreams to help people and the planet. give us a follow. Since we started doing business back in 1999, we've been committed to doing it in the right way – standing up for what matters and leaving things better than we find them. We've been a proud B Corp since 2018, meaning we're officially using business as a force for good. And we put people and the planet at the heart of everything we do, like giving 10% of our profits to good causes and building our all-electric drinks factory, the Blender. People say we're weirdly obsessed with fruit and veg.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 116,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "natural, tasty little drinks",
+        "archetype": "Innocent",
+        "marker": "simple wholesome product tone",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Find out more about our big dreams to help people and the planet",
+        "archetype": "Caregiver",
+        "marker": "stated aim to help others",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "standing up for what matters and leaving things better than we find them",
+        "archetype": "Hero",
+        "marker": "principled action for good",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "we put people and the planet at the heart of everything we do",
+        "archetype": "Caregiver",
+        "marker": "people-first care commitment",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "giving 10% of our profits to good causes",
+        "archetype": "Caregiver",
+        "marker": "generous giving to others",
+        "strength": 2
+      },
+      {
+        "id": "e6",
+        "phrase": "weirdly obsessed with fruit and veg",
+        "archetype": "Jester",
+        "marker": "self-deprecating playful quirk",
+        "strength": 3
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 30,
+      "Everyman": 12,
+      "Hero": 38,
+      "Rebel": 8,
+      "Explorer": 10,
+      "Sage": 18,
+      "Magician": 14,
+      "Lover": 8,
+      "Jester": 32,
+      "Caregiver": 72,
+      "Creator": 18,
+      "Ruler": 10
+    },
+    "top_two": [
+      {
+        "archetype": "Caregiver",
+        "score": 72,
+        "confidence": "high"
+      },
+      {
+        "archetype": "Hero",
+        "score": 38,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Caregiver leads at 72, 34 points ahead of Hero."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

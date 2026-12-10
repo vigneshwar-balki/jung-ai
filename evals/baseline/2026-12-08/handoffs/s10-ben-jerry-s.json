@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s10-ben-jerry-s",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Official site for [brand] super premium ice cream, frozen yogurt, sorbet, and non-dairy. Peace, Love, & Ice Cream. Order All Your Favorites for Dough-livery! Find your closest retailer or delivery partner today. Find your favorite flavors at a Scoop Shop near you. We build awareness and support for the social & environmental issues that we feel strongly about. Find out how you can help. Join us in demanding that Congress act — because every person deserves to live with safety, dignity, and equal protection under the law. Let’s go for a dip!",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": "Jester"
+  },
+  "extractor": {
+    "word_count": 92,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Peace, Love, & Ice Cream.",
+        "archetype": "Lover",
+        "marker": "love and peace slogan",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Order All Your Favorites for Dough-livery!",
+        "archetype": "Jester",
+        "marker": "playful pun wording",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Join us in demanding that Congress act",
+        "archetype": "Rebel",
+        "marker": "anti-establishment demand for change",
+        "strength": 3
+      },
+      {
+        "id": "e4",
+        "phrase": "every person deserves to live with safety, dignity, and equal protection",
+        "archetype": "Caregiver",
+        "marker": "promise of protection",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "We build awareness and support for the social & environmental issues",
+        "archetype": "Caregiver",
+        "marker": "cause-driven care for others",
+        "strength": 2
+      },
+      {
+        "id": "e6",
+        "phrase": "Let’s go for a dip!",
+        "archetype": "Jester",
+        "marker": "playful invitation to enjoy",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 18,
+      "Everyman": 22,
+      "Hero": 12,
+      "Rebel": 42,
+      "Explorer": 10,
+      "Sage": 8,
+      "Magician": 6,
+      "Lover": 38,
+      "Jester": 52,
+      "Caregiver": 58,
+      "Creator": 8,
+      "Ruler": 10
+    },
+    "top_two": [
+      {
+        "archetype": "Caregiver",
+        "score": 58,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Jester",
+        "score": 52,
+        "confidence": "medium"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "Caregiver (58) leads Jester (52) by 6 and Jester leads Rebel (42) by 10, so neither one nor two archetypes clearly lead."
+  },
+  "coach": {
+    "intended_archetype": "Jester",
+    "match": "partial",
+    "flagged_phrases": [
+      {
+        "evidence_id": "e1",
+        "phrase": "Peace, Love, & Ice Cream.",
+        "pulls_toward": "Lover",
+        "reason": "\"Peace, Love, & Ice Cream\" is a sentiment slogan about love and peace, which leans toward the Lover's pursuit of connection rather than the Jester's lighthearted fun. It is a brief, tonal shift."
+      },
+      {
+        "evidence_id": "e3",
+        "phrase": "Join us in demanding that Congress act",
+        "pulls_toward": "Rebel",
+        "reason": "Demanding that Congress act is a confrontational call against the establishment, which is the Rebel's push to overturn what isn't working. The Jester's tone is playful and carefree, not combative."
+      },
+      {
+        "evidence_id": "e4",
+        "phrase": "every person deserves to live with safety, dignity, and equal protection",
+        "pulls_toward": "Caregiver",
+        "reason": "Promising that every person deserves safety, dignity, and equal protection is a pledge to protect others, which is the Caregiver's core motive. The Jester does not make protective promises; it focuses on enjoyment."
+      },
+      {
+        "evidence_id": "e5",
+        "phrase": "We build awareness and support for the social & environmental issues",
+        "pulls_toward": "Caregiver",
+        "reason": "Describing work to build awareness and support for social and environmental issues centers on caring for causes and others. The Jester is about living in the moment, so this serious mission-driven framing pulls the copy away."
+      }
+    ],
+    "summary": "The copy opens with playful wording and fun invitations that fit the Jester, but much of it shifts into serious social advocacy and care for others. The result is a mixed voice in which the cause-driven passages compete with the intended lighthearted tone."
+  }
+}

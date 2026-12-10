@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s1-innocent-drinks",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "We're [brand] and we make natural, tasty little drinks. Find out more about our big dreams to help people and the planet. give us a follow. Since we started doing business back in 1999, we've been committed to doing it in the right way – standing up for what matters and leaving things better than we find them. We've been a proud B Corp since 2018, meaning we're officially using business as a force for good. And we put people and the planet at the heart of everything we do, like giving 10% of our profits to good causes and building our all-electric drinks factory, the Blender. People say we're weirdly obsessed with fruit and veg.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": "Innocent"
+  },
+  "extractor": {
+    "word_count": 116,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "natural, tasty little drinks",
+        "archetype": "Innocent",
+        "marker": "simple natural pleasure",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Find out more about our big dreams",
+        "archetype": "Magician",
+        "marker": "aspirational big dreams",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "standing up for what matters and leaving things better than we find them",
+        "archetype": "Hero",
+        "marker": "principled stance on values",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "we put people and the planet at the heart of everything we do",
+        "archetype": "Caregiver",
+        "marker": "care for people and planet",
+        "strength": 3
+      },
+      {
+        "id": "e5",
+        "phrase": "giving 10% of our profits to good causes",
+        "archetype": "Caregiver",
+        "marker": "giving back to causes",
+        "strength": 2
+      },
+      {
+        "id": "e6",
+        "phrase": "People say we're weirdly obsessed with fruit and veg.",
+        "archetype": "Jester",
+        "marker": "playful self-deprecating humor",
+        "strength": 3
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 42,
+      "Everyman": 18,
+      "Hero": 38,
+      "Rebel": 8,
+      "Explorer": 10,
+      "Sage": 14,
+      "Magician": 34,
+      "Lover": 12,
+      "Jester": 38,
+      "Caregiver": 74,
+      "Creator": 20,
+      "Ruler": 6
+    },
+    "top_two": [
+      {
+        "archetype": "Caregiver",
+        "score": 74,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Innocent",
+        "score": 42,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Caregiver leads at 74, 32 points ahead of Innocent."
+  },
+  "coach": {
+    "intended_archetype": "Innocent",
+    "match": "partial",
+    "flagged_phrases": [
+      {
+        "evidence_id": "e4",
+        "phrase": "we put people and the planet at the heart of everything we do",
+        "pulls_toward": "Caregiver",
+        "reason": "Putting people and the planet at the heart of everything signals protective care for others, which is the Caregiver motive. Innocent focuses on simple goodness and pleasure, not on guarding people and the planet."
+      },
+      {
+        "evidence_id": "e5",
+        "phrase": "giving 10% of our profits to good causes",
+        "pulls_toward": "Caregiver",
+        "reason": "Giving 10% of profits to causes frames the brand as a giver that provides for others. Innocent would more naturally talk about the goodness of the product itself than about redistributing its profits."
+      },
+      {
+        "evidence_id": "e3",
+        "phrase": "standing up for what matters and leaving things better than we find them",
+        "pulls_toward": "Hero",
+        "reason": "Standing up for what matters and holding a principled line on values casts the brand as a moral champion. Innocent sounds unselfconsciously good rather than taking a stance."
+      },
+      {
+        "evidence_id": "e2",
+        "phrase": "Find out more about our big dreams",
+        "pulls_toward": "Magician",
+        "reason": "Big dreams to help people and the planet points toward transformation and making the impossible real. Innocent stays with the pleasure of the simple, present thing rather than an aspirational vision."
+      }
+    ],
+    "summary": "The copy reads more as a Caregiver brand with some Innocent warmth, mainly from the natural, tasty drinks line and the playful fruit-and-veg remark. Its weight falls on values, planet and people, and giving back, which pulls it away from the simple, uncomplicated goodness of Innocent."
+  }
+}

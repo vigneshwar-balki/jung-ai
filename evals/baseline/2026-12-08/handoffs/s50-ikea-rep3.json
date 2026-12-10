@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-ikea-rep3",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Get inspired and make the most of your home. Discover new products, visualize your dream space and enjoy easier shopping — from anywhere. Find more than you'd imagine in the [brand] app: • Discover offers, new product launches and personalized recommendations • Save your favorite items to lists, so you can find everything in one place • Find your way through the store with easy-to-follow navigation • Collect points to unlock and enjoy rewards • Scan as you shop in-store and enjoy a faster checkout • Design your dream kitchen with interactive planners • Scan your room and add products to visualise them in your space • Enjoy speedy and secure payments when you shop in the app • Track",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 120,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "visualize your dream space",
+        "archetype": "Magician",
+        "marker": "dream-realizing promise",
+        "strength": 3
+      },
+      {
+        "id": "e2",
+        "phrase": "Design your dream kitchen with interactive planners",
+        "archetype": "Creator",
+        "marker": "tools for personal creation",
+        "strength": 3
+      },
+      {
+        "id": "e3",
+        "phrase": "Scan your room and add products to visualise them in your space",
+        "archetype": "Creator",
+        "marker": "hands-on space shaping",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Find more than you'd imagine in the [brand] app",
+        "archetype": "Explorer",
+        "marker": "promise of hidden discovery",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "Enjoy speedy and secure payments when you shop in the app",
+        "archetype": "Caregiver",
+        "marker": "security promise of protection",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 8,
+      "Everyman": 12,
+      "Hero": 5,
+      "Rebel": 3,
+      "Explorer": 30,
+      "Sage": 6,
+      "Magician": 42,
+      "Lover": 14,
+      "Jester": 6,
+      "Caregiver": 22,
+      "Creator": 58,
+      "Ruler": 12
+    },
+    "top_two": [
+      {
+        "archetype": "Creator",
+        "score": 58,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Magician",
+        "score": 42,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Creator leads at 58, 16 points ahead of Magician."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

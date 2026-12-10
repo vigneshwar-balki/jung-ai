@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-four-seasons-rep3",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Discover luxury hotels and resorts worldwide with [brand] Hotels and Resorts. Plan your dream vacation, wedding, or business trip in style. Whether staying for business or leisure, discover our most inspiring properties all around the world. Our luxury villas and residences are available to purchase in the world’s most sought-after destinations. Experience the best of both worlds and explore our remarkable collection of luxury vacation homes. Discover a world that doesn’t just welcome you – but that truly knows you. Across our global collection of destinations, we invite you to experience a more personal, intuitive level of service and care where every moment is tailored to you.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 107,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Discover a world that doesn’t just welcome you – but that truly knows you.",
+        "archetype": "Caregiver",
+        "marker": "personal recognition promise",
+        "strength": 3
+      },
+      {
+        "id": "e2",
+        "phrase": "experience a more personal, intuitive level of service and care",
+        "archetype": "Caregiver",
+        "marker": "tailored attentive service",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Plan your dream vacation, wedding, or business trip in style.",
+        "archetype": "Magician",
+        "marker": "dream fulfillment promise",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "in the world’s most sought-after destinations",
+        "archetype": "Ruler",
+        "marker": "exclusivity and prestige claim",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "discover our most inspiring properties all around the world",
+        "archetype": "Explorer",
+        "marker": "worldwide discovery invitation",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 8,
+      "Everyman": 10,
+      "Hero": 5,
+      "Rebel": 2,
+      "Explorer": 30,
+      "Sage": 8,
+      "Magician": 32,
+      "Lover": 22,
+      "Jester": 4,
+      "Caregiver": 62,
+      "Creator": 6,
+      "Ruler": 44
+    },
+    "top_two": [
+      {
+        "archetype": "Caregiver",
+        "score": 62,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Ruler",
+        "score": 44,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Caregiver leads at 62, 18 points ahead of Ruler."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

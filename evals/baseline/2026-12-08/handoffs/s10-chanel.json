@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s10-chanel",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Enter the world of the House with the [brand] Fashion App. - Step behind-the-scenes of [brand] creation with videos, photos and latest news - Unlock the savoir-faire of the House in the Haute Couture, Métiers d’art and Ready-to-Wear collections - Explore a detailed view of looks, bags, small leather goods, shoes and more - Save your favourite Ready-to-Wear looks and accessories into wishlists - Try on sunglasses from the latest collections - Get notified about upcoming shows and events - Be informed about the arrival of collections in boutiques",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": "Lover"
+  },
+  "extractor": {
+    "word_count": 89,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Enter the world of the House with the [brand] Fashion App.",
+        "archetype": "Ruler",
+        "marker": "exclusive insider access",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Step behind-the-scenes of [brand] creation with videos, photos and latest news",
+        "archetype": "Creator",
+        "marker": "access to creative process",
+        "strength": 3
+      },
+      {
+        "id": "e3",
+        "phrase": "Unlock the savoir-faire of the House",
+        "archetype": "Creator",
+        "marker": "mastery of craft knowledge",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Save your favourite Ready-to-Wear looks and accessories into wishlists",
+        "archetype": "Lover",
+        "marker": "personal desire and indulgence",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 3,
+      "Everyman": 5,
+      "Hero": 5,
+      "Rebel": 3,
+      "Explorer": 14,
+      "Sage": 22,
+      "Magician": 20,
+      "Lover": 60,
+      "Jester": 5,
+      "Caregiver": 3,
+      "Creator": 66,
+      "Ruler": 45
+    },
+    "top_two": [
+      {
+        "archetype": "Creator",
+        "score": 66,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Lover",
+        "score": 60,
+        "confidence": "medium"
+      }
+    ],
+    "label": "Mixed",
+    "label_reason": "Creator (66) and Lover (60) are 6 points apart and both are well ahead of Ruler (45)."
+  },
+  "coach": {
+    "intended_archetype": "Lover",
+    "match": "partial",
+    "flagged_phrases": [
+      {
+        "evidence_id": "e1",
+        "phrase": "Enter the world of the House with the [brand] Fashion App.",
+        "pulls_toward": "Ruler",
+        "reason": "\"Exclusive insider access\" to the House signals Ruler's privileged, authoritative status rather than Lover's pleasure in desire and sensation. The Lover's focus is on indulging the senses, not on being admitted to an inner circle."
+      },
+      {
+        "evidence_id": "e2",
+        "phrase": "Step behind-the-scenes of [brand] creation with videos, photos and latest news",
+        "pulls_toward": "Creator",
+        "reason": "Going \"behind-the-scenes\" of how the creations are made shifts attention to the process, which is Creator's concern. The Lover invites the reader to desire the pieces, not to study how they are produced."
+      },
+      {
+        "evidence_id": "e3",
+        "phrase": "Unlock the savoir-faire of the House",
+        "pulls_toward": "Creator",
+        "reason": "\"Savoir-faire\" and unlocking the House's craft knowledge emphasize technical mastery, which belongs to Creator. A Lover voice would emphasize the sensory pleasure of the pieces instead."
+      }
+    ],
+    "summary": "The copy partly reads as Lover, through the wishlists and try-on features that invite personal desire. Its emphasis on behind-the-scenes process and craft knowledge leans toward Creator, which pulls against the intended archetype."
+  }
+}

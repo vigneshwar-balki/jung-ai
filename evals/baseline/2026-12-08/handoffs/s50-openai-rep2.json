@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-openai-rep2",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Introducing ChatGPT for iOS: [brand] latest advancements at your fingertips. This official app is free, syncs your history across devices, and brings you the latest from [brand], including the new image generator. With ChatGPT in your pocket, you’ll find: · Image generation–Generate original images from a description, or transform existing ones with a few simple words. · Advanced Voice Mode–Tap the soundwave icon to have a real-time convo on the go. Settle a dinner table debate, or practice a new language. · Photo upload—Snap or upload a picture to transcribe a handwritten recipe or get info about a landmark. · Creative inspiration—Find custom birthday gift ideas or create a personalized greeting card.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 112,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "transform existing ones with a few simple words",
+        "archetype": "Magician",
+        "marker": "effortless transformation promise",
+        "strength": 3
+      },
+      {
+        "id": "e2",
+        "phrase": "at your fingertips",
+        "archetype": "Magician",
+        "marker": "effortless access to power",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "have a real-time convo on the go",
+        "archetype": "Everyman",
+        "marker": "casual conversational companion tone",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "create a personalized greeting card",
+        "archetype": "Creator",
+        "marker": "personal creation invitation",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "Settle a dinner table debate",
+        "archetype": "Jester",
+        "marker": "playful everyday fun",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 10,
+      "Everyman": 38,
+      "Hero": 8,
+      "Rebel": 5,
+      "Explorer": 12,
+      "Sage": 14,
+      "Magician": 62,
+      "Lover": 10,
+      "Jester": 26,
+      "Caregiver": 12,
+      "Creator": 44,
+      "Ruler": 18
+    },
+    "top_two": [
+      {
+        "archetype": "Magician",
+        "score": 62,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Creator",
+        "score": 44,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Magician leads at 62, 18 points ahead of Creator."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

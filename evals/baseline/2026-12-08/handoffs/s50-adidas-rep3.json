@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-adidas-rep3",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "YOUR [brand] - MORE THAN A SHOPPING EXPERIENCE. [brand] puts you closer to the action with instant access to fashion releases, products, sports apparel, and sneakers. Discover exclusive online deals on clothes, shoes, and gear. Shop online, get athlete inspiration, stories, and app exclusives – all available on [brand]. Running, training, basketball, baseball, soccer or golf? The [brand] app has what you need and more. Whether you’re putting time in on the court, the gym, the golf course, or the track, [brand] brings you the shoes and apparel to elevate your sport and your style. [brand] brings you exclusive savings and deals on sneakers, sportswear, sports gear, and men's and women’s clothing. Online shopping for streetwear?",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 116,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "puts you closer to the action",
+        "archetype": "Hero",
+        "marker": "immersion in action",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "putting time in on the court",
+        "archetype": "Hero",
+        "marker": "effort and commitment framing",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "brings you the shoes and apparel to elevate your sport and your style",
+        "archetype": "Hero",
+        "marker": "performance elevation promise",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "get athlete inspiration, stories, and app exclusives",
+        "archetype": "Hero",
+        "marker": "athlete role model appeal",
+        "strength": 1
+      },
+      {
+        "id": "e5",
+        "phrase": "instant access to fashion releases",
+        "archetype": "Ruler",
+        "marker": "privileged early access",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 4,
+      "Everyman": 12,
+      "Hero": 72,
+      "Rebel": 6,
+      "Explorer": 10,
+      "Sage": 5,
+      "Magician": 8,
+      "Lover": 6,
+      "Jester": 5,
+      "Caregiver": 3,
+      "Creator": 8,
+      "Ruler": 28
+    },
+    "top_two": [
+      {
+        "archetype": "Hero",
+        "score": 72,
+        "confidence": "high"
+      },
+      {
+        "archetype": "Ruler",
+        "score": 28,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Hero leads at 72, 44 points ahead of Ruler."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

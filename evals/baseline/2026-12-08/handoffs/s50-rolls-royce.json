@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-rolls-royce",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Inspiring Greatness – [brand] Motor Cars is an everlasting expression of the exceptional. From the world’s pinnacle motor car Phantom to the bold attitude of Black Badge and beyond. Explore the world of [brand]. Dynamic. Powerful. Potent. Presenting the most capable [brand] yet. Choose from our exclusive collections or collaborate with our craftspeople and designers to create a [brand] wholly unique to you. This is [brand] Bespoke. A pre-owned [brand] features the same unrivalled attention to detail as a motor car leaving Goodwood today. Search for a pre-owned [brand] with Provenance. rolls-roycemotorcars.com is currently not available in your language. We have switched to English and apologise for any inconvenience this may have caused.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 113,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Inspiring Greatness – [brand] Motor Cars is an everlasting expression of the exceptional.",
+        "archetype": "Ruler",
+        "marker": "prestige and exclusivity claim",
+        "strength": 3
+      },
+      {
+        "id": "e2",
+        "phrase": "Dynamic. Powerful. Potent.",
+        "archetype": "Hero",
+        "marker": "strength and capability language",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Presenting the most capable [brand] yet.",
+        "archetype": "Hero",
+        "marker": "superiority claim",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "collaborate with our craftspeople and designers to create a [brand] wholly unique to you",
+        "archetype": "Creator",
+        "marker": "bespoke co-creation invitation",
+        "strength": 3
+      },
+      {
+        "id": "e5",
+        "phrase": "the bold attitude of Black Badge and beyond",
+        "archetype": "Rebel",
+        "marker": "bold attitude positioning",
+        "strength": 1
+      },
+      {
+        "id": "e6",
+        "phrase": "Explore the world of [brand].",
+        "archetype": "Explorer",
+        "marker": "invitation to explore",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 4,
+      "Everyman": 8,
+      "Hero": 50,
+      "Rebel": 18,
+      "Explorer": 28,
+      "Sage": 14,
+      "Magician": 16,
+      "Lover": 10,
+      "Jester": 3,
+      "Caregiver": 10,
+      "Creator": 62,
+      "Ruler": 82
+    },
+    "top_two": [
+      {
+        "archetype": "Ruler",
+        "score": 82,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Creator",
+        "score": 62,
+        "confidence": "medium"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Ruler leads at 82, 20 points ahead of Creator."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

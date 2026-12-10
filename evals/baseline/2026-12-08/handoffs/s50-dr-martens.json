@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-dr-martens",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "The [brand] Black Friday & Cyber Sale is on. Get up to 50% off boots, shoes and more. Exclusions and T&Cs apply. We were unable to keep your session, please login again. Timely offers. Timeless fits. The DM’s Cyber Sale is on. Exclusions apply. For the ones who treat themselves: spend $300 or more and get a free gift, while supplies last. Exclusions and T&Cs apply. Jadon DesertRodeo 8 Eye Leather & Suede Platform Boots. Start saving your favorite items to your wishlist by clicking the heart icon.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 88,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "For the ones who treat themselves",
+        "archetype": "Lover",
+        "marker": "self-indulgence invitation",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Start saving your favorite items to your wishlist by clicking the heart icon",
+        "archetype": "Lover",
+        "marker": "desire and favorites language",
+        "strength": 1
+      },
+      {
+        "id": "e3",
+        "phrase": "spend $300 or more and get a free gift, while supplies last",
+        "archetype": "Caregiver",
+        "marker": "generous reward offer",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 3,
+      "Everyman": 8,
+      "Hero": 4,
+      "Rebel": 2,
+      "Explorer": 5,
+      "Sage": 2,
+      "Magician": 3,
+      "Lover": 34,
+      "Jester": 6,
+      "Caregiver": 8,
+      "Creator": 5,
+      "Ruler": 10
+    },
+    "top_two": [
+      {
+        "archetype": "Lover",
+        "score": 34,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Ruler",
+        "score": 10,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Lover at 34."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

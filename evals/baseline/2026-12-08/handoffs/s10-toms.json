@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s10-toms",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "[brand].com. By creating an account, you will be automatically enrolled in our [brand] Rewards Program and you agree to our:. Faux fur lined boots for every cold-weather day. In Water Resistant Chocolate Brown Nubuck Leather w/ Faux Fur. In Water Resistant Forged Iron Suede w/ Faux Fur. Your [brand] purchase helps support children’s education, health and well-being, giving kids everywhere the gift of better tomorrows. 408,000 lives were positively impacted just by you shopping with [brand]. Learn more about how you helped make a difference. Send in your gently worn shoes, clothing and accessories in exchange for [brand].com credit via our partnership with thredUP. Looking to buy shoes online that provide comfort and style?",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": "Caregiver"
+  },
+  "extractor": {
+    "word_count": 114,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "giving kids everywhere the gift of better tomorrows",
+        "archetype": "Caregiver",
+        "marker": "promise of a better future",
+        "strength": 3
+      },
+      {
+        "id": "e2",
+        "phrase": "Your [brand] purchase helps support children’s education, health and well-being",
+        "archetype": "Caregiver",
+        "marker": "nurturing care for others",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "408,000 lives were positively impacted just by you shopping with [brand]",
+        "archetype": "Caregiver",
+        "marker": "collective impact credit",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Faux fur lined boots for every cold-weather day.",
+        "archetype": "Everyman",
+        "marker": "universal everyday appeal",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 8,
+      "Everyman": 18,
+      "Hero": 4,
+      "Rebel": 2,
+      "Explorer": 5,
+      "Sage": 4,
+      "Magician": 3,
+      "Lover": 6,
+      "Jester": 2,
+      "Caregiver": 72,
+      "Creator": 3,
+      "Ruler": 4
+    },
+    "top_two": [
+      {
+        "archetype": "Caregiver",
+        "score": 72,
+        "confidence": "high"
+      },
+      {
+        "archetype": "Everyman",
+        "score": 18,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Caregiver leads at 72, 54 points ahead of Everyman."
+  },
+  "coach": {
+    "intended_archetype": "Caregiver",
+    "match": "match",
+    "flagged_phrases": [
+      {
+        "evidence_id": "e4",
+        "phrase": "Faux fur lined boots for every cold-weather day.",
+        "pulls_toward": "Everyman",
+        "reason": "\"For every cold-weather day\" stresses universal everyday use for all buyers, which speaks to belonging rather than protecting or nurturing. The Caregiver voice is about caring for others, not about broad product appeal."
+      }
+    ],
+    "summary": "The copy reads clearly as Caregiver, focused on children's education, health, and better futures, with the impact statements reinforcing that care. The one product line leans toward Everyman's broad, everyday appeal, but it is a minor and isolated departure."
+  }
+}

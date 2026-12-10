@@ -1,0 +1,82 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-chanel-rep3",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Enter the world of the House with the [brand] Fashion App. - Step behind-the-scenes of [brand] creation with videos, photos and latest news - Unlock the savoir-faire of the House in the Haute Couture, Métiers d’art and Ready-to-Wear collections - Explore a detailed view of looks, bags, small leather goods, shoes and more - Save your favourite Ready-to-Wear looks and accessories into wishlists - Try on sunglasses from the latest collections - Get notified about upcoming shows and events - Be informed about the arrival of collections in boutiques",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 89,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Enter the world of the House with the [brand] Fashion App.",
+        "archetype": "Lover",
+        "marker": "invitation into exclusive world",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Step behind-the-scenes of [brand] creation with videos, photos and latest news",
+        "archetype": "Creator",
+        "marker": "access to making process",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Unlock the savoir-faire of the House in the Haute Couture, Métiers d’art and Ready-to-Wear collections",
+        "archetype": "Creator",
+        "marker": "mastery of craftsmanship",
+        "strength": 3
+      },
+      {
+        "id": "e4",
+        "phrase": "Save your favourite Ready-to-Wear looks and accessories into wishlists",
+        "archetype": "Lover",
+        "marker": "desire and wishlisting",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 5,
+      "Everyman": 6,
+      "Hero": 5,
+      "Rebel": 2,
+      "Explorer": 8,
+      "Sage": 18,
+      "Magician": 12,
+      "Lover": 50,
+      "Jester": 4,
+      "Caregiver": 3,
+      "Creator": 55,
+      "Ruler": 25
+    },
+    "top_two": [
+      {
+        "archetype": "Creator",
+        "score": 55,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Lover",
+        "score": 50,
+        "confidence": "medium"
+      }
+    ],
+    "label": "Mixed",
+    "label_reason": "Creator (55) and Lover (50) are 5 points apart and both are well ahead of Ruler (25)."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

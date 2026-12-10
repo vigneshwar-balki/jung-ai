@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-ikea-rep2",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Get inspired and make the most of your home. Discover new products, visualize your dream space and enjoy easier shopping — from anywhere. Find more than you'd imagine in the [brand] app: • Discover offers, new product launches and personalized recommendations • Save your favorite items to lists, so you can find everything in one place • Find your way through the store with easy-to-follow navigation • Collect points to unlock and enjoy rewards • Scan as you shop in-store and enjoy a faster checkout • Design your dream kitchen with interactive planners • Scan your room and add products to visualise them in your space • Enjoy speedy and secure payments when you shop in the app • Track",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 120,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "visualize your dream space",
+        "archetype": "Magician",
+        "marker": "dream-fulfilment promise",
+        "strength": 3
+      },
+      {
+        "id": "e2",
+        "phrase": "Find more than you'd imagine in the [brand] app",
+        "archetype": "Magician",
+        "marker": "promise of hidden wonder",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Scan your room and add products to visualise them in your space",
+        "archetype": "Magician",
+        "marker": "transforming space through tools",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Design your dream kitchen with interactive planners",
+        "archetype": "Creator",
+        "marker": "invitation to design",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "Get inspired and make the most of your home",
+        "archetype": "Creator",
+        "marker": "inspiration as invitation",
+        "strength": 2
+      },
+      {
+        "id": "e6",
+        "phrase": "Enjoy speedy and secure payments when you shop in the app",
+        "archetype": "Caregiver",
+        "marker": "promise of security",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 8,
+      "Everyman": 12,
+      "Hero": 5,
+      "Rebel": 3,
+      "Explorer": 14,
+      "Sage": 10,
+      "Magician": 68,
+      "Lover": 6,
+      "Jester": 4,
+      "Caregiver": 18,
+      "Creator": 46,
+      "Ruler": 10
+    },
+    "top_two": [
+      {
+        "archetype": "Magician",
+        "score": 68,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Creator",
+        "score": 46,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Magician leads at 68, 22 points ahead of Creator."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

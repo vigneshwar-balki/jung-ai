@@ -1,0 +1,735 @@
+{
+ "model": [
+  "claude-haiku-5-5"
+ ],
+ "model_calls": {
+  "total_real_calls": 140,
+  "budget": 160,
+  "by_run_prefix": {
+   "dev": 3,
+   "smoke": 3,
+   "s1": 3,
+   "s10": 30,
+   "s50": 101
+  },
+  "outcomes": {
+   "ok": 140
+  },
+  "second_attempts": 0,
+  "malformed_reply_notes": 0,
+  "runs_with_a_dropped_phrase": 2,
+  "phrases_dropped": 2,
+  "cost_usd_reported_by_cli_sum": 0.0841,
+  "cost_usd_reported_by_cli_per_request_3_calls_mean": 0.00187
+ },
+ "requests": {
+  "total": 61,
+  "status": {
+   "ok": 61
+  },
+  "contract_pass": 61,
+  "distinct_brands": 37,
+  "evidence_phrases_per_run": {
+   "min": 3,
+   "median": 5,
+   "max": 7
+  },
+  "evidence_phrases_kept_total": 302
+ },
+ "timing_by_stage": {
+  "s1": {
+   "stage": "s1",
+   "via": "python",
+   "requests": 1,
+   "concurrency": 1,
+   "wall_seconds": 15.05,
+   "requests_per_minute": 4.0,
+   "per_request_seconds": {
+    "min": 15.05,
+    "median": 15.05,
+    "max": 15.05,
+    "mean": 15.05
+   },
+   "status_counts": {
+    "ok": 1
+   },
+   "contract_pass": 1,
+   "contract_fail": 0,
+   "finished": "2026-12-08T10:23:37"
+  },
+  "s10": {
+   "stage": "s10",
+   "via": "python",
+   "requests": 10,
+   "concurrency": 4,
+   "wall_seconds": 43.21,
+   "requests_per_minute": 13.9,
+   "per_request_seconds": {
+    "min": 10.19,
+    "median": 13.629999999999999,
+    "max": 15.39,
+    "mean": 13.46
+   },
+   "status_counts": {
+    "ok": 10
+   },
+   "contract_pass": 10,
+   "contract_fail": 0,
+   "finished": "2026-12-08T10:24:21"
+  },
+  "s50": {
+   "stage": "s50",
+   "via": "python",
+   "requests": 50,
+   "concurrency": 4,
+   "wall_seconds": 113.54,
+   "requests_per_minute": 26.4,
+   "per_request_seconds": {
+    "min": 6.57,
+    "median": 8.48,
+    "max": 13.8,
+    "mean": 8.75
+   },
+   "status_counts": {
+    "ok": 50
+   },
+   "contract_pass": 50,
+   "contract_fail": 0,
+   "finished": "2026-12-08T10:26:14"
+  }
+ },
+ "timing_by_agent_seconds": {
+  "extractor": {
+   "calls": 61,
+   "median_seconds": 8.63,
+   "max_seconds": 12.43
+  },
+  "scorer": {
+   "calls": 61,
+   "median_seconds": 4.49,
+   "max_seconds": 5.67
+  },
+  "coach": {
+   "calls": 12,
+   "median_seconds": 6.835,
+   "max_seconds": 9.68
+  }
+ },
+ "s50_requests_2_calls_median_seconds": 8.46,
+ "agreement_with_reference_labels": {
+  "note": "Agreement with one strategist's labels for the brand as a whole. Not accuracy.",
+  "brands": 37,
+  "top_matches_reference": 15,
+  "top_matches_reference_percent": 40.5,
+  "reference_in_top_two": 21,
+  "reference_in_top_two_percent": 56.8,
+  "per_reference_archetype": {
+   "Innocent": {
+    "brands": 3,
+    "top_matches_reference": 0,
+    "reference_in_top_two": 1,
+    "tool_top": [
+     "innocent drinks: Caregiver",
+     "The Honest Company: Caregiver",
+     "Coca-Cola: Everyman"
+    ]
+   },
+   "Everyman": {
+    "brands": 3,
+    "top_matches_reference": 2,
+    "reference_in_top_two": 2,
+    "tool_top": [
+     "IKEA: Creator",
+     "Target: Everyman",
+     "eBay: Everyman"
+    ]
+   },
+   "Hero": {
+    "brands": 3,
+    "top_matches_reference": 2,
+    "reference_in_top_two": 2,
+    "tool_top": [
+     "Adidas: Hero",
+     "FedEx: Ruler",
+     "Nike: Hero"
+    ]
+   },
+   "Rebel": {
+    "brands": 3,
+    "top_matches_reference": 0,
+    "reference_in_top_two": 0,
+    "tool_top": [
+     "Harley-Davidson: Everyman",
+     "Converse: Jester",
+     "Dr. Martens: Lover"
+    ]
+   },
+   "Explorer": {
+    "brands": 3,
+    "top_matches_reference": 3,
+    "reference_in_top_two": 3,
+    "tool_top": [
+     "Lonely Planet: Explorer",
+     "Patagonia: Explorer",
+     "REI: Explorer"
+    ]
+   },
+   "Sage": {
+    "brands": 3,
+    "top_matches_reference": 2,
+    "reference_in_top_two": 2,
+    "tool_top": [
+     "The Economist: Sage",
+     "TED: Sage",
+     "Google: Hero"
+    ]
+   },
+   "Magician": {
+    "brands": 3,
+    "top_matches_reference": 1,
+    "reference_in_top_two": 1,
+    "tool_top": [
+     "OpenAI: Magician",
+     "Polaroid: Creator",
+     "Dyson: Creator"
+    ]
+   },
+   "Lover": {
+    "brands": 3,
+    "top_matches_reference": 1,
+    "reference_in_top_two": 2,
+    "tool_top": [
+     "Chanel: Creator",
+     "Victoria's Secret: Explorer",
+     "Godiva: Lover"
+    ]
+   },
+   "Jester": {
+    "brands": 3,
+    "top_matches_reference": 1,
+    "reference_in_top_two": 2,
+    "tool_top": [
+     "Ben & Jerry's: Caregiver",
+     "Old Spice: Everyman",
+     "Cards Against Humanity: Jester"
+    ]
+   },
+   "Caregiver": {
+    "brands": 4,
+    "top_matches_reference": 1,
+    "reference_in_top_two": 1,
+    "tool_top": [
+     "TOMS: Caregiver",
+     "Hallmark: Magician",
+     "Volvo: Explorer",
+     "Johnson & Johnson: Explorer"
+    ]
+   },
+   "Creator": {
+    "brands": 3,
+    "top_matches_reference": 0,
+    "reference_in_top_two": 3,
+    "tool_top": [
+     "Pinterest: Magician",
+     "LEGO: Everyman",
+     "Adobe: Hero"
+    ]
+   },
+   "Ruler": {
+    "brands": 3,
+    "top_matches_reference": 2,
+    "reference_in_top_two": 2,
+    "tool_top": [
+     "Rolls-Royce: Ruler",
+     "Louis Vuitton: Lover",
+     "Four Seasons: Ruler"
+    ]
+   }
+  },
+  "tool_top_archetype_counts": {
+   "Caregiver": 4,
+   "Creator": 4,
+   "Hero": 4,
+   "Everyman": 6,
+   "Explorer": 6,
+   "Sage": 2,
+   "Magician": 3,
+   "Ruler": 3,
+   "Jester": 2,
+   "Lover": 3
+  },
+  "by_source_of_copy": {
+   "home_page": {
+    "brands": 24,
+    "top_matches_reference": 10,
+    "reference_in_top_two": 12
+   },
+   "app_store": {
+    "brands": 13,
+    "top_matches_reference": 5,
+    "reference_in_top_two": 9
+   }
+  }
+ },
+ "label_distribution": {
+  "first_runs_37_brands": {
+   "Single": 13,
+   "Confused": 22,
+   "Mixed": 2
+  },
+  "all_61_requests": {
+   "Single": 27,
+   "Confused": 30,
+   "Mixed": 4
+  }
+ },
+ "threshold_facts_first_runs": {
+  "top_score": {
+   "min": 20,
+   "median": 52,
+   "max": 84
+  },
+  "lead_over_second": {
+   "min": 0,
+   "median": 10,
+   "max": 64
+  },
+  "second_over_third": {
+   "min": 1,
+   "median": 5,
+   "max": 36
+  },
+  "top_score_under_50": 15,
+  "top_score_50_or_more": 22,
+  "lead_within_5_points_of_the_15_point_line": 8,
+  "confused_because_top_under_50": 15,
+  "confused_with_top_50_or_more_and_two_close_gaps": 7,
+  "confidence_of_top_archetype": {
+   "medium": 17,
+   "high": 5,
+   "low": 15
+  }
+ },
+ "coach": {
+  "runs_with_intent": 12,
+  "match": {
+   "partial": 7,
+   "mismatch": 2,
+   "match": 3
+  },
+  "flags_total": 39
+ },
+ "consistency": {
+  "texts": 12,
+  "runs_each": 3,
+  "same_top_archetype_all_3": 8,
+  "same_label_all_3": 7,
+  "same_top_and_label_all_3": 6,
+  "median_largest_score_swing": 20.0,
+  "max_largest_score_swing": 36,
+  "per_text": [
+   {
+    "brand": "innocent drinks",
+    "top_by_run": [
+     "Caregiver",
+     "Caregiver",
+     "Caregiver"
+    ],
+    "label_by_run": [
+     "Single",
+     "Single",
+     "Single"
+    ],
+    "top_score_by_run": [
+     74,
+     78,
+     72
+    ],
+    "lead_over_second_by_run": [
+     32,
+     40,
+     34
+    ],
+    "same_top": true,
+    "same_label": true,
+    "largest_score_swing_any_archetype": 20,
+    "mean_score_swing_across_12": 7.7,
+    "evidence_count_by_run": [
+     6,
+     7,
+     6
+    ]
+   },
+   {
+    "brand": "IKEA",
+    "top_by_run": [
+     "Creator",
+     "Magician",
+     "Creator"
+    ],
+    "label_by_run": [
+     "Confused",
+     "Single",
+     "Single"
+    ],
+    "top_score_by_run": [
+     52,
+     68,
+     58
+    ],
+    "lead_over_second_by_run": [
+     10,
+     22,
+     16
+    ],
+    "same_top": false,
+    "same_label": false,
+    "largest_score_swing_any_archetype": 26,
+    "mean_score_swing_across_12": 7.6,
+    "evidence_count_by_run": [
+     4,
+     6,
+     5
+    ]
+   },
+   {
+    "brand": "Adidas",
+    "top_by_run": [
+     "Hero",
+     "Hero",
+     "Hero"
+    ],
+    "label_by_run": [
+     "Single",
+     "Single",
+     "Single"
+    ],
+    "top_score_by_run": [
+     72,
+     72,
+     72
+    ],
+    "lead_over_second_by_run": [
+     48,
+     50,
+     44
+    ],
+    "same_top": true,
+    "same_label": true,
+    "largest_score_swing_any_archetype": 16,
+    "mean_score_swing_across_12": 4,
+    "evidence_count_by_run": [
+     6,
+     5,
+     5
+    ]
+   },
+   {
+    "brand": "Harley-Davidson",
+    "top_by_run": [
+     "Everyman",
+     "Creator",
+     "Creator"
+    ],
+    "label_by_run": [
+     "Confused",
+     "Confused",
+     "Confused"
+    ],
+    "top_score_by_run": [
+     42,
+     50,
+     46
+    ],
+    "lead_over_second_by_run": [
+     2,
+     8,
+     4
+    ],
+    "same_top": false,
+    "same_label": true,
+    "largest_score_swing_any_archetype": 17,
+    "mean_score_swing_across_12": 4.8,
+    "evidence_count_by_run": [
+     6,
+     6,
+     6
+    ]
+   },
+   {
+    "brand": "Lonely Planet",
+    "top_by_run": [
+     "Explorer",
+     "Explorer",
+     "Explorer"
+    ],
+    "label_by_run": [
+     "Confused",
+     "Mixed",
+     "Single"
+    ],
+    "top_score_by_run": [
+     66,
+     62,
+     68
+    ],
+    "lead_over_second_by_run": [
+     14,
+     7,
+     23
+    ],
+    "same_top": true,
+    "same_label": false,
+    "largest_score_swing_any_archetype": 28,
+    "mean_score_swing_across_12": 6,
+    "evidence_count_by_run": [
+     5,
+     4,
+     4
+    ]
+   },
+   {
+    "brand": "The Economist",
+    "top_by_run": [
+     "Sage",
+     "Sage",
+     "Sage"
+    ],
+    "label_by_run": [
+     "Single",
+     "Single",
+     "Single"
+    ],
+    "top_score_by_run": [
+     82,
+     88,
+     80
+    ],
+    "lead_over_second_by_run": [
+     64,
+     66,
+     62
+    ],
+    "same_top": true,
+    "same_label": true,
+    "largest_score_swing_any_archetype": 10,
+    "mean_score_swing_across_12": 4.3,
+    "evidence_count_by_run": [
+     4,
+     4,
+     4
+    ]
+   },
+   {
+    "brand": "OpenAI",
+    "top_by_run": [
+     "Magician",
+     "Magician",
+     "Magician"
+    ],
+    "label_by_run": [
+     "Confused",
+     "Single",
+     "Confused"
+    ],
+    "top_score_by_run": [
+     48,
+     62,
+     42
+    ],
+    "lead_over_second_by_run": [
+     4,
+     18,
+     4
+    ],
+    "same_top": true,
+    "same_label": false,
+    "largest_score_swing_any_archetype": 20,
+    "mean_score_swing_across_12": 8.8,
+    "evidence_count_by_run": [
+     5,
+     5,
+     6
+    ]
+   },
+   {
+    "brand": "Chanel",
+    "top_by_run": [
+     "Creator",
+     "Ruler",
+     "Creator"
+    ],
+    "label_by_run": [
+     "Mixed",
+     "Confused",
+     "Mixed"
+    ],
+    "top_score_by_run": [
+     66,
+     58,
+     55
+    ],
+    "lead_over_second_by_run": [
+     6,
+     6,
+     5
+    ],
+    "same_top": false,
+    "same_label": false,
+    "largest_score_swing_any_archetype": 33,
+    "mean_score_swing_across_12": 9.2,
+    "evidence_count_by_run": [
+     4,
+     5,
+     4
+    ]
+   },
+   {
+    "brand": "Ben & Jerry's",
+    "top_by_run": [
+     "Caregiver",
+     "Caregiver",
+     "Caregiver"
+    ],
+    "label_by_run": [
+     "Confused",
+     "Confused",
+     "Confused"
+    ],
+    "top_score_by_run": [
+     58,
+     55,
+     60
+    ],
+    "lead_over_second_by_run": [
+     6,
+     7,
+     5
+    ],
+    "same_top": true,
+    "same_label": true,
+    "largest_score_swing_any_archetype": 36,
+    "mean_score_swing_across_12": 9.4,
+    "evidence_count_by_run": [
+     6,
+     6,
+     6
+    ]
+   },
+   {
+    "brand": "TOMS",
+    "top_by_run": [
+     "Caregiver",
+     "Caregiver",
+     "Caregiver"
+    ],
+    "label_by_run": [
+     "Single",
+     "Single",
+     "Single"
+    ],
+    "top_score_by_run": [
+     72,
+     72,
+     72
+    ],
+    "lead_over_second_by_run": [
+     54,
+     54,
+     52
+    ],
+    "same_top": true,
+    "same_label": true,
+    "largest_score_swing_any_archetype": 4,
+    "mean_score_swing_across_12": 2.1,
+    "evidence_count_by_run": [
+     4,
+     5,
+     3
+    ]
+   },
+   {
+    "brand": "Pinterest",
+    "top_by_run": [
+     "Magician",
+     "Magician",
+     "Magician"
+    ],
+    "label_by_run": [
+     "Confused",
+     "Confused",
+     "Confused"
+    ],
+    "top_score_by_run": [
+     52,
+     58,
+     66
+    ],
+    "lead_over_second_by_run": [
+     2,
+     13,
+     14
+    ],
+    "same_top": true,
+    "same_label": true,
+    "largest_score_swing_any_archetype": 18,
+    "mean_score_swing_across_12": 6.1,
+    "evidence_count_by_run": [
+     6,
+     5,
+     5
+    ]
+   },
+   {
+    "brand": "Four Seasons",
+    "top_by_run": [
+     "Ruler",
+     "Caregiver",
+     "Caregiver"
+    ],
+    "label_by_run": [
+     "Confused",
+     "Single",
+     "Single"
+    ],
+    "top_score_by_run": [
+     58,
+     62,
+     62
+    ],
+    "lead_over_second_by_run": [
+     6,
+     18,
+     18
+    ],
+    "same_top": false,
+    "same_label": false,
+    "largest_score_swing_any_archetype": 30,
+    "mean_score_swing_across_12": 7.8,
+    "evidence_count_by_run": [
+     5,
+     5,
+     5
+    ]
+   }
+  ],
+  "texts_that_changed_label": [
+   "IKEA",
+   "Lonely Planet",
+   "OpenAI",
+   "Chanel",
+   "Four Seasons"
+  ],
+  "texts_that_changed_top": [
+   "IKEA",
+   "Harley-Davidson",
+   "Chanel",
+   "Four Seasons"
+  ],
+  "labels_seen_in_36_runs": {
+   "Single": 18,
+   "Confused": 15,
+   "Mixed": 3
+  }
+ }
+}

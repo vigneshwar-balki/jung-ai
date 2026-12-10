@@ -1,0 +1,108 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s10-lonely-planet",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "[brand] has helped people explore the world for over 50 years. View travel guides, expert tips, and itineraries for every budget and travel style. Love travel? Discover, plan and book your perfect trip with expert advice, travel guides, destination information and inspiration from [brand].",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": "Explorer"
+  },
+  "extractor": {
+    "word_count": 44,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "helped people explore the world for over 50 years",
+        "archetype": "Explorer",
+        "marker": "exploration as core mission",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Love travel?",
+        "archetype": "Lover",
+        "marker": "passion-driven enthusiasm",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "for every budget and travel style",
+        "archetype": "Everyman",
+        "marker": "inclusive appeal to all",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "with expert advice, travel guides, destination information and inspiration",
+        "archetype": "Sage",
+        "marker": "authority through expertise",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "Discover, plan and book your perfect trip",
+        "archetype": "Magician",
+        "marker": "dream-trip promise",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 8,
+      "Everyman": 42,
+      "Hero": 6,
+      "Rebel": 2,
+      "Explorer": 66,
+      "Sage": 52,
+      "Magician": 30,
+      "Lover": 38,
+      "Jester": 5,
+      "Caregiver": 10,
+      "Creator": 12,
+      "Ruler": 14
+    },
+    "top_two": [
+      {
+        "archetype": "Explorer",
+        "score": 66,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Sage",
+        "score": 52,
+        "confidence": "medium"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "Explorer (66) leads Sage (52) by 14 and Sage leads Everyman (42) by 10, so neither one nor two archetypes clearly lead."
+  },
+  "coach": {
+    "intended_archetype": "Explorer",
+    "match": "partial",
+    "flagged_phrases": [
+      {
+        "evidence_id": "e2",
+        "phrase": "Love travel?",
+        "pulls_toward": "Lover",
+        "reason": "\"Love travel?\" is an enthusiastic, passion-led hook that speaks to a fan of travel. The Explorer's pull is toward the unknown and self-discovery, not toward loving the activity itself."
+      },
+      {
+        "evidence_id": "e3",
+        "phrase": "for every budget and travel style",
+        "pulls_toward": "Everyman",
+        "reason": "\"For every budget and travel style\" stresses that the brand welcomes everyone. The Explorer voice is more about striking out on your own path than about fitting every kind of traveler."
+      },
+      {
+        "evidence_id": "e4",
+        "phrase": "with expert advice, travel guides, destination information and inspiration",
+        "pulls_toward": "Sage",
+        "reason": "Positioning the brand through \"expert advice\" and guides presents it as the authority on travel. The Explorer speaks from the road and invites the reader along, rather than lecturing from expertise."
+      }
+    ],
+    "summary": "The copy opens with the Explorer idea of exploring the world, but the rest leans on service features: expert advice, guides, and broad inclusivity. It reads more like a trusted travel-planning resource than an Explorer calling the reader to set off."
+  }
+}

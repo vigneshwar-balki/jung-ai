@@ -1,0 +1,20 @@
+{
+ "stage": "s1",
+ "via": "python",
+ "requests": 1,
+ "concurrency": 1,
+ "wall_seconds": 15.05,
+ "requests_per_minute": 4.0,
+ "per_request_seconds": {
+  "min": 15.05,
+  "median": 15.05,
+  "max": 15.05,
+  "mean": 15.05
+ },
+ "status_counts": {
+  "ok": 1
+ },
+ "contract_pass": 1,
+ "contract_fail": 0,
+ "finished": "2026-12-08T10:23:37"
+}

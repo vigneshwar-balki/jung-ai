@@ -1,0 +1,114 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-four-seasons",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Discover luxury hotels and resorts worldwide with [brand] Hotels and Resorts. Plan your dream vacation, wedding, or business trip in style. Whether staying for business or leisure, discover our most inspiring properties all around the world. Our luxury villas and residences are available to purchase in the world’s most sought-after destinations. Experience the best of both worlds and explore our remarkable collection of luxury vacation homes. Discover a world that doesn’t just welcome you – but that truly knows you. Across our global collection of destinations, we invite you to experience a more personal, intuitive level of service and care where every moment is tailored to you.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": "Ruler"
+  },
+  "extractor": {
+    "word_count": 107,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Plan your dream vacation, wedding, or business trip in style.",
+        "archetype": "Magician",
+        "marker": "dream fulfillment promise",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Discover a world that doesn’t just welcome you – but that truly knows you.",
+        "archetype": "Lover",
+        "marker": "intimate personal recognition",
+        "strength": 3
+      },
+      {
+        "id": "e3",
+        "phrase": "a more personal, intuitive level of service and care",
+        "archetype": "Caregiver",
+        "marker": "personalized care promise",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "discover our most inspiring properties all around the world",
+        "archetype": "Explorer",
+        "marker": "worldwide discovery invitation",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "available to purchase in the world’s most sought-after destinations",
+        "archetype": "Ruler",
+        "marker": "exclusivity and prestige signal",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 5,
+      "Everyman": 8,
+      "Hero": 4,
+      "Rebel": 2,
+      "Explorer": 42,
+      "Sage": 8,
+      "Magician": 30,
+      "Lover": 52,
+      "Jester": 4,
+      "Caregiver": 48,
+      "Creator": 6,
+      "Ruler": 58
+    },
+    "top_two": [
+      {
+        "archetype": "Ruler",
+        "score": 58,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Lover",
+        "score": 52,
+        "confidence": "medium"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "Ruler (58) leads Lover (52) by 6 and Lover leads Caregiver (48) by 4, so neither one nor two archetypes clearly lead."
+  },
+  "coach": {
+    "intended_archetype": "Ruler",
+    "match": "partial",
+    "flagged_phrases": [
+      {
+        "evidence_id": "e1",
+        "phrase": "Plan your dream vacation, wedding, or business trip in style.",
+        "pulls_toward": "Magician",
+        "reason": "The promise to make a dream vacation or wedding come true speaks to wish fulfillment, which is Magician territory. A Ruler voice would stress authority, status, and the standard of success rather than making dreams real."
+      },
+      {
+        "evidence_id": "e2",
+        "phrase": "Discover a world that doesn’t just welcome you – but that truly knows you.",
+        "pulls_toward": "Lover",
+        "reason": "Saying the brand 'truly knows you' emphasizes intimate personal connection, which is Lover territory. A Ruler voice would project command and prestige rather than closeness."
+      },
+      {
+        "evidence_id": "e3",
+        "phrase": "a more personal, intuitive level of service and care",
+        "pulls_toward": "Caregiver",
+        "reason": "Promising 'a more personal, intuitive level of service and care' centers nurturing attentiveness, which is Caregiver territory. A Ruler voice would frame service as the mark of an elite standard, not as tender care."
+      },
+      {
+        "evidence_id": "e4",
+        "phrase": "discover our most inspiring properties all around the world",
+        "pulls_toward": "Explorer",
+        "reason": "The invitation to discover properties around the world frames the reader as an explorer seeking new places. A Ruler voice would present the collection as established and dominant, not as something to be discovered."
+      }
+    ],
+    "summary": "The copy's luxury and prestige language points toward Ruler, but it is split across several other archetypes, mainly Lover and Caregiver. The intimacy and personal-care promises pull against the authoritative, status-driven tone the brand intends."
+  }
+}

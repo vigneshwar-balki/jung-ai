@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-fedex",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Use the [brand].com site to login to your [brand] account, get your tracking status, find a [brand] near you, learn more about how to become a better shipper, get online print offers, or get inspiration for your small business needs. Login to your account or learn more about how to become a better shipper, printing offers, or get inspiration for your small business. Ship, manage, track, deliver. Enjoy simple, predictable retail flat-rate overnight and 2-Day shipping with [brand] One Rate. Now that's a power move. Explore [brand] One Rate. US Supreme Court Tariff Update. See how this may impact you. Whether you’re shipping across the U.S. or the world, we offer reliable shipping at the speed you need.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 118,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Now that's a power move.",
+        "archetype": "Ruler",
+        "marker": "dominance and power swagger",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Enjoy simple, predictable retail flat-rate overnight and 2-Day shipping with [brand] One Rate.",
+        "archetype": "Innocent",
+        "marker": "simplicity and predictability promise",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "we offer reliable shipping at the speed you need",
+        "archetype": "Caregiver",
+        "marker": "dependable service promise",
+        "strength": 1
+      },
+      {
+        "id": "e4",
+        "phrase": "get inspiration for your small business needs",
+        "archetype": "Creator",
+        "marker": "inspiration for makers",
+        "strength": 1
+      },
+      {
+        "id": "e5",
+        "phrase": "learn more about how to become a better shipper",
+        "archetype": "Sage",
+        "marker": "self-improvement education offer",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 22,
+      "Everyman": 10,
+      "Hero": 8,
+      "Rebel": 3,
+      "Explorer": 6,
+      "Sage": 18,
+      "Magician": 5,
+      "Lover": 2,
+      "Jester": 7,
+      "Caregiver": 16,
+      "Creator": 14,
+      "Ruler": 26
+    },
+    "top_two": [
+      {
+        "archetype": "Ruler",
+        "score": 26,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Innocent",
+        "score": 22,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Ruler at 26."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

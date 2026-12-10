@@ -1,0 +1,107 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s10-ikea",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Get inspired and make the most of your home. Discover new products, visualize your dream space and enjoy easier shopping — from anywhere. Find more than you'd imagine in the [brand] app: • Discover offers, new product launches and personalized recommendations • Save your favorite items to lists, so you can find everything in one place • Find your way through the store with easy-to-follow navigation • Collect points to unlock and enjoy rewards • Scan as you shop in-store and enjoy a faster checkout • Design your dream kitchen with interactive planners • Scan your room and add products to visualise them in your space • Enjoy speedy and secure payments when you shop in the app • Track",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": "Everyman"
+  },
+  "extractor": {
+    "word_count": 120,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Discover new products, visualize your dream space and enjoy easier shopping — from anywhere.",
+        "archetype": "Magician",
+        "marker": "dream-making promise",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Find more than you'd imagine in the [brand] app",
+        "archetype": "Explorer",
+        "marker": "discovery and surprise promise",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Design your dream kitchen with interactive planners",
+        "archetype": "Creator",
+        "marker": "hands-on design tools",
+        "strength": 3
+      },
+      {
+        "id": "e4",
+        "phrase": "Scan your room and add products to visualise them in your space",
+        "archetype": "Creator",
+        "marker": "imaginative visualization tools",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 5,
+      "Everyman": 12,
+      "Hero": 4,
+      "Rebel": 2,
+      "Explorer": 30,
+      "Sage": 8,
+      "Magician": 42,
+      "Lover": 10,
+      "Jester": 5,
+      "Caregiver": 8,
+      "Creator": 52,
+      "Ruler": 14
+    },
+    "top_two": [
+      {
+        "archetype": "Creator",
+        "score": 52,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Magician",
+        "score": 42,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "Creator (52) leads Magician (42) by 10 and Magician leads Explorer (30) by 12, so neither one nor two archetypes clearly lead."
+  },
+  "coach": {
+    "intended_archetype": "Everyman",
+    "match": "mismatch",
+    "flagged_phrases": [
+      {
+        "evidence_id": "e1",
+        "phrase": "Discover new products, visualize your dream space and enjoy easier shopping — from anywhere.",
+        "pulls_toward": "Magician",
+        "reason": "Promises that dreams will come true through the app, a Magician aim. Everyman speaks to shared, everyday needs rather than fulfilling aspirations."
+      },
+      {
+        "evidence_id": "e2",
+        "phrase": "Find more than you'd imagine in the [brand] app",
+        "pulls_toward": "Explorer",
+        "reason": "Stresses discovery and surprise (\"more than you'd imagine\"), which points to Explorer. Everyman would present the app as a familiar, reliable place for everyone."
+      },
+      {
+        "evidence_id": "e3",
+        "phrase": "Design your dream kitchen with interactive planners",
+        "pulls_toward": "Creator",
+        "reason": "Centers on hands-on design tools for building a dream kitchen, a Creator focus on making something. Everyman would stress ease of use for ordinary people, not craft."
+      },
+      {
+        "evidence_id": "e4",
+        "phrase": "Scan your room and add products to visualise them in your space",
+        "pulls_toward": "Creator",
+        "reason": "Frames the app around imaginative visualization of products in your room, a Creator emphasis on envisioning and shaping. Everyman would describe the same feature in plain, practical terms."
+      }
+    ],
+    "summary": "The copy reads as a feature list built around design tools, dream spaces, and discovery. Against Everyman's plain, welcoming, belonging-focused intent, it sounds more creative and aspirational than inclusive."
+  }
+}

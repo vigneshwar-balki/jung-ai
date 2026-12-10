@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-louis-vuitton",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "A – AN INSPIRING DIGITAL COMPANION Explore [brand] news and products in an immersive way Discover the ideal gift for every special moment or celebration Watch and relive the latest fashion shows Find products that caught your eye Enjoy monthly product selections just for you Explore cafés and restaurants around you and easily reserve a table B – AN IMMERSIVE SHOPPING EXPERIENCE Discover [brand] creations in detail, from the latest collections to the Maison’s most iconic pieces Get notified when the Maison unveils a new release or a collaboration Order your favorite products directly from the app Try on collections virtually Find the nearest stores around you and discover the services they offer Purchase through a simplified checkout",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 118,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "AN INSPIRING DIGITAL COMPANION",
+        "archetype": "Caregiver",
+        "marker": "supportive companion positioning",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "Find products that caught your eye",
+        "archetype": "Lover",
+        "marker": "sensory desire invitation",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Enjoy monthly product selections just for you",
+        "archetype": "Lover",
+        "marker": "personal indulgence promise",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Discover the ideal gift for every special moment or celebration",
+        "archetype": "Lover",
+        "marker": "celebratory gifting emotion",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "Discover [brand] creations in detail, from the latest collections to the Maison’s most iconic pieces",
+        "archetype": "Creator",
+        "marker": "legacy of iconic creations",
+        "strength": 2
+      },
+      {
+        "id": "e6",
+        "phrase": "Try on collections virtually",
+        "archetype": "Magician",
+        "marker": "transformative experience promise",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 6,
+      "Everyman": 8,
+      "Hero": 4,
+      "Rebel": 3,
+      "Explorer": 12,
+      "Sage": 5,
+      "Magician": 30,
+      "Lover": 52,
+      "Jester": 6,
+      "Caregiver": 18,
+      "Creator": 34,
+      "Ruler": 22
+    },
+    "top_two": [
+      {
+        "archetype": "Lover",
+        "score": 52,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Creator",
+        "score": 34,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Lover leads at 52, 18 points ahead of Creator."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s10-harley-davidson",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Extra $30 Off $200+ Apparel & Gifts. Plus Up to 50% Off select items*. West Coast style meets Milwaukee performance. Go farther faster, and RIDE. The new Lunar Divide collection demands your attention. An ongoing collection of [brand] motorcycles inspired by our community and passionate riders. This time, highlighting the art we wear and ride. The ultimate expressions of [brand] performance, comfort, and design. From Parts & Accessories and riding gear to garage essentials and everyday apparel, [brand] has gifts for every kind of rider—and every way they bring the ride into their life. Customize your motorcycle with parts and accessories that bring your vision to life.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": "Rebel"
+  },
+  "extractor": {
+    "word_count": 107,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Go farther faster, and RIDE.",
+        "archetype": "Explorer",
+        "marker": "forward-motion freedom call",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "The new Lunar Divide collection demands your attention.",
+        "archetype": "Hero",
+        "marker": "bold demand for attention",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "Customize your motorcycle with parts and accessories that bring your vision to life.",
+        "archetype": "Creator",
+        "marker": "vision-to-reality promise",
+        "strength": 3
+      },
+      {
+        "id": "e4",
+        "phrase": "An ongoing collection of [brand] motorcycles inspired by our community and passionate riders.",
+        "archetype": "Everyman",
+        "marker": "community belonging emphasis",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "The ultimate expressions of [brand] performance, comfort, and design.",
+        "archetype": "Ruler",
+        "marker": "claim to top-tier excellence",
+        "strength": 2
+      },
+      {
+        "id": "e6",
+        "phrase": "has gifts for every kind of rider",
+        "archetype": "Everyman",
+        "marker": "inclusive all-riders welcome",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 4,
+      "Everyman": 42,
+      "Hero": 30,
+      "Rebel": 10,
+      "Explorer": 38,
+      "Sage": 5,
+      "Magician": 12,
+      "Lover": 8,
+      "Jester": 6,
+      "Caregiver": 5,
+      "Creator": 40,
+      "Ruler": 35
+    },
+    "top_two": [
+      {
+        "archetype": "Everyman",
+        "score": 42,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Creator",
+        "score": 40,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Everyman at 42."
+  },
+  "coach": {
+    "intended_archetype": "Rebel",
+    "match": "mismatch",
+    "flagged_phrases": [
+      {
+        "evidence_id": "e1",
+        "phrase": "Go farther faster, and RIDE.",
+        "pulls_toward": "Explorer",
+        "reason": "\"Go farther faster\" is a call to forward motion and personal freedom, which is the Explorer's pull. A Rebel would push against something that isn't working rather than simply urging the rider onward."
+      },
+      {
+        "evidence_id": "e2",
+        "phrase": "The new Lunar Divide collection demands your attention.",
+        "pulls_toward": "Hero",
+        "reason": "\"Demands your attention\" is a bold claim of importance, which leans toward the Hero's assertive stance. A Rebel's boldness would usually show up as defiance of convention, and nothing here is defiant."
+      },
+      {
+        "evidence_id": "e3",
+        "phrase": "Customize your motorcycle with parts and accessories that bring your vision to life.",
+        "pulls_toward": "Creator",
+        "reason": "The vision-to-reality promise centers on building and realizing something, which is the Creator's pull. A Rebel's focus is on tearing down what isn't working, not on making a personal vision come true."
+      },
+      {
+        "evidence_id": "e4",
+        "phrase": "An ongoing collection of [brand] motorcycles inspired by our community and passionate riders.",
+        "pulls_toward": "Everyman",
+        "reason": "Stressing the community and passionate riders emphasizes belonging, which is the Everyman's pull. A Rebel stands apart from the group rather than being inspired by it."
+      },
+      {
+        "evidence_id": "e5",
+        "phrase": "The ultimate expressions of [brand] performance, comfort, and design.",
+        "pulls_toward": "Ruler",
+        "reason": "Calling the products \"the ultimate expressions\" of performance, comfort, and design claims top-tier excellence, which is the Ruler's pull. A Rebel is more likely to challenge the standard of excellence than to claim it."
+      }
+    ],
+    "summary": "The copy reads as an upbeat, inclusive product catalog that stresses community, performance, and craft rather than challenging convention. It shows little of the Rebel's defiance or overturning of the status quo."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-openai-rep3",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Introducing ChatGPT for iOS: [brand] latest advancements at your fingertips. This official app is free, syncs your history across devices, and brings you the latest from [brand], including the new image generator. With ChatGPT in your pocket, you’ll find: · Image generation–Generate original images from a description, or transform existing ones with a few simple words. · Advanced Voice Mode–Tap the soundwave icon to have a real-time convo on the go. Settle a dinner table debate, or practice a new language. · Photo upload—Snap or upload a picture to transcribe a handwritten recipe or get info about a landmark. · Creative inspiration—Find custom birthday gift ideas or create a personalized greeting card.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 112,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Generate original images from a description",
+        "archetype": "Creator",
+        "marker": "original creation promise",
+        "strength": 3
+      },
+      {
+        "id": "e2",
+        "phrase": "transform existing ones with a few simple words",
+        "archetype": "Magician",
+        "marker": "effortless transformation promise",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "latest advancements at your fingertips",
+        "archetype": "Magician",
+        "marker": "effortless access promise",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "have a real-time convo on the go",
+        "archetype": "Everyman",
+        "marker": "casual everyday familiarity",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "Settle a dinner table debate",
+        "archetype": "Everyman",
+        "marker": "relatable everyday framing",
+        "strength": 1
+      },
+      {
+        "id": "e6",
+        "phrase": "create a personalized greeting card",
+        "archetype": "Creator",
+        "marker": "personal creative output",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 5,
+      "Everyman": 35,
+      "Hero": 5,
+      "Rebel": 3,
+      "Explorer": 8,
+      "Sage": 12,
+      "Magician": 42,
+      "Lover": 10,
+      "Jester": 6,
+      "Caregiver": 8,
+      "Creator": 38,
+      "Ruler": 10
+    },
+    "top_two": [
+      {
+        "archetype": "Magician",
+        "score": 42,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Creator",
+        "score": 38,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Magician at 42."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

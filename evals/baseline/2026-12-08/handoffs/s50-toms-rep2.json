@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-toms-rep2",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "[brand].com. By creating an account, you will be automatically enrolled in our [brand] Rewards Program and you agree to our:. Faux fur lined boots for every cold-weather day. In Water Resistant Chocolate Brown Nubuck Leather w/ Faux Fur. In Water Resistant Forged Iron Suede w/ Faux Fur. Your [brand] purchase helps support children’s education, health and well-being, giving kids everywhere the gift of better tomorrows. 408,000 lives were positively impacted just by you shopping with [brand]. Learn more about how you helped make a difference. Send in your gently worn shoes, clothing and accessories in exchange for [brand].com credit via our partnership with thredUP. Looking to buy shoes online that provide comfort and style?",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 114,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "giving kids everywhere the gift of better tomorrows",
+        "archetype": "Caregiver",
+        "marker": "nurturing promise for children",
+        "strength": 3
+      },
+      {
+        "id": "e2",
+        "phrase": "Your [brand] purchase helps support children’s education, health and well-being",
+        "archetype": "Caregiver",
+        "marker": "purpose-driven care for others",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "408,000 lives were positively impacted just by you shopping with [brand]",
+        "archetype": "Caregiver",
+        "marker": "collective impact claim",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Faux fur lined boots for every cold-weather day",
+        "archetype": "Caregiver",
+        "marker": "everyday protection promise",
+        "strength": 1
+      },
+      {
+        "id": "e5",
+        "phrase": "Looking to buy shoes online that provide comfort and style?",
+        "archetype": "Caregiver",
+        "marker": "comfort-focused shopping promise",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 12,
+      "Everyman": 18,
+      "Hero": 5,
+      "Rebel": 0,
+      "Explorer": 4,
+      "Sage": 3,
+      "Magician": 4,
+      "Lover": 10,
+      "Jester": 2,
+      "Caregiver": 72,
+      "Creator": 3,
+      "Ruler": 6
+    },
+    "top_two": [
+      {
+        "archetype": "Caregiver",
+        "score": 72,
+        "confidence": "high"
+      },
+      {
+        "archetype": "Everyman",
+        "score": 18,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Caregiver leads at 72, 54 points ahead of Everyman."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-the-honest-company",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "Shop [brand] for innovative formulas and designs on beauty, baby, cleaning products, and more. [brand] started with one core belief – personal care shouldn't be complicated. But let’s be real, it usually is. And finding products that actually work (and you feel good about you and your family using) often means scrutinizing labels, researching ingredients, and navigating what should be simple. We knew there had to be a better way. So we built it. From day one, our purpose has been to make life a little easier, and a lot more joyful, with thoughtfully crafted baby and personal care essentials you can trust. No compromises. No guesswork. No label decoding marathons.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 111,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "personal care shouldn't be complicated",
+        "archetype": "Innocent",
+        "marker": "simplicity promise",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "there had to be a better way",
+        "archetype": "Rebel",
+        "marker": "rejects the status quo",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "So we built it.",
+        "archetype": "Creator",
+        "marker": "self-built solution",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "thoughtfully crafted baby and personal care essentials you can trust",
+        "archetype": "Caregiver",
+        "marker": "trust-based protection promise",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "make life a little easier, and a lot more joyful",
+        "archetype": "Jester",
+        "marker": "joy-focused lightness",
+        "strength": 2
+      },
+      {
+        "id": "e6",
+        "phrase": "you feel good about you and your family using",
+        "archetype": "Caregiver",
+        "marker": "family protection framing",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 30,
+      "Everyman": 12,
+      "Hero": 8,
+      "Rebel": 35,
+      "Explorer": 6,
+      "Sage": 10,
+      "Magician": 12,
+      "Lover": 5,
+      "Jester": 28,
+      "Caregiver": 62,
+      "Creator": 38,
+      "Ruler": 10
+    },
+    "top_two": [
+      {
+        "archetype": "Caregiver",
+        "score": 62,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Creator",
+        "score": 38,
+        "confidence": "low"
+      }
+    ],
+    "label": "Single",
+    "label_reason": "Caregiver leads at 62, 24 points ahead of Creator."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

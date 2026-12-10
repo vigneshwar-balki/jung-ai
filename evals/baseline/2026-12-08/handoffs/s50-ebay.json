@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-ebay",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "It's all here For over 30 years, [brand] has been a leading online shopping destination and the trusted marketplace where millions of buyers and sellers connect every day. Whether you're looking to buy vintage fashion, electronics, shoes, clothes, rare, or hard-to-find items, you can get them on the [brand] shopping app. Discover collectibles, luxury handbags, jewelry, watches, trading cards, home goods, auto parts, refurbished tech, and everyday essentials. Whether you're shopping for vintage, pre-loved, or brand-new finds, millions of listings from trusted sellers make it easy to find exactly what you're looking for. Stream it live Experience the thrill of [brand] Live.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 102,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "a leading online shopping destination",
+        "archetype": "Ruler",
+        "marker": "market leadership claim",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "It's all here",
+        "archetype": "Ruler",
+        "marker": "claim of complete abundance",
+        "strength": 1
+      },
+      {
+        "id": "e3",
+        "phrase": "the trusted marketplace where millions of buyers and sellers connect every day",
+        "archetype": "Everyman",
+        "marker": "community connection and belonging",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "Experience the thrill of [brand] Live",
+        "archetype": "Jester",
+        "marker": "excitement and live enjoyment",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "make it easy to find exactly what you're looking for",
+        "archetype": "Caregiver",
+        "marker": "promise of effortless service",
+        "strength": 1
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 8,
+      "Everyman": 62,
+      "Hero": 6,
+      "Rebel": 3,
+      "Explorer": 18,
+      "Sage": 10,
+      "Magician": 12,
+      "Lover": 5,
+      "Jester": 34,
+      "Caregiver": 22,
+      "Creator": 6,
+      "Ruler": 58
+    },
+    "top_two": [
+      {
+        "archetype": "Everyman",
+        "score": 62,
+        "confidence": "medium"
+      },
+      {
+        "archetype": "Ruler",
+        "score": 58,
+        "confidence": "medium"
+      }
+    ],
+    "label": "Mixed",
+    "label_reason": "Everyman (62) and Ruler (58) are 4 points apart and both are well ahead of Jester (34)."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}

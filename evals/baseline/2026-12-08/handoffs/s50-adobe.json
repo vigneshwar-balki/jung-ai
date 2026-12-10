@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "run_id": "s50-adobe",
+  "status": "ok",
+  "error": null,
+  "input": {
+    "copy": "[brand] Express is the quick and easy app to create on-brand content that helps your business stand out and make an impact. Whether you're a beginner or a seasoned creator, [brand] Express empowers you and your team to make high-quality marketing and business materials while maintaining brand consistency. VIDEO MADE EASY Looking for the best free video editor? [brand] Express makes video editing simple. Use customizable templates, upload clips from your camera roll, trim and combine footage, add text, music, transitions, and sound effects. Automatically add captions, reframe for social channels, and remove background noise -- all in one place.",
+    "whose_brand": "organization",
+    "copy_type": "website",
+    "intended_archetype": null
+  },
+  "extractor": {
+    "word_count": 100,
+    "enough_signal": true,
+    "evidence": [
+      {
+        "id": "e1",
+        "phrase": "Whether you're a beginner or a seasoned creator",
+        "archetype": "Everyman",
+        "marker": "inclusive belonging for all levels",
+        "strength": 2
+      },
+      {
+        "id": "e2",
+        "phrase": "empowers you and your team to make high-quality marketing and business materials",
+        "archetype": "Hero",
+        "marker": "empowerment through capability",
+        "strength": 2
+      },
+      {
+        "id": "e3",
+        "phrase": "helps your business stand out and make an impact",
+        "archetype": "Hero",
+        "marker": "promise of standing out",
+        "strength": 2
+      },
+      {
+        "id": "e4",
+        "phrase": "makes video editing simple",
+        "archetype": "Innocent",
+        "marker": "keep it simple promise",
+        "strength": 2
+      },
+      {
+        "id": "e5",
+        "phrase": "while maintaining brand consistency",
+        "archetype": "Ruler",
+        "marker": "control and standards language",
+        "strength": 2
+      }
+    ]
+  },
+  "scorer": {
+    "scores": {
+      "Innocent": 30,
+      "Everyman": 35,
+      "Hero": 45,
+      "Rebel": 5,
+      "Explorer": 8,
+      "Sage": 10,
+      "Magician": 20,
+      "Lover": 5,
+      "Jester": 5,
+      "Caregiver": 10,
+      "Creator": 40,
+      "Ruler": 25
+    },
+    "top_two": [
+      {
+        "archetype": "Hero",
+        "score": 45,
+        "confidence": "low"
+      },
+      {
+        "archetype": "Creator",
+        "score": 40,
+        "confidence": "low"
+      }
+    ],
+    "label": "Confused",
+    "label_reason": "No archetype reaches 50. The highest is Hero at 45."
+  },
+  "coach": {
+    "intended_archetype": null,
+    "match": "not_checked",
+    "flagged_phrases": [],
+    "summary": "No intended archetype was given, so nothing was compared."
+  }
+}
