@@ -1,0 +1,391 @@
+# streamlit_app.py
+#
+# Entry point for Streamlit Cloud deployment.
+#
+# Why this file lives at the repo root:
+#   Streamlit Cloud adds the directory containing the entry file to sys.path.
+#   Placing this file at the repo root means `import jungai` and `import app`
+#   both resolve without any path manipulation — the same layout that works
+#   for local `streamlit run streamlit_app.py`.
+
+import datetime
+import os
+
+import streamlit as st
+
+from app.ui.components import confidence_bar, phrase_excerpt, result_label
+from jungai.client import AuthError, BudgetExceeded, RateLimited, get_client
+from jungai.limits import (
+    DAILY_CAP,
+    MAX_CHARS,
+    MIN_WORDS,
+    SESSION_CAP,
+    check_copy,
+    check_daily_cap,
+    check_session_cap,
+)
+from jungai.pipeline import AnalysisFailed, analyze
+from jungai.schema import AnalysisRequest, Archetype, VoiceLabel
+
+
+# ---------------------------------------------------------------------------
+# Shared daily counter — resets at midnight, shared across all sessions.
+# st.cache_resource keeps this dict alive across reruns in the same process.
+# ---------------------------------------------------------------------------
+
+
+@st.cache_resource
+def _daily_counter() -> dict:
+    """Single mutable dict shared across all Streamlit sessions."""
+    return {"date": str(datetime.date.today()), "count": 0}
+
+
+def _daily_count() -> int:
+    ctr = _daily_counter()
+    if ctr["date"] != str(datetime.date.today()):
+        ctr["date"] = str(datetime.date.today())
+        ctr["count"] = 0
+    return ctr["count"]
+
+
+def _increment_daily() -> None:
+    ctr = _daily_counter()
+    today = str(datetime.date.today())
+    if ctr["date"] != today:
+        ctr["date"] = today
+        ctr["count"] = 0
+    ctr["count"] += 1
+
+
+# ---------------------------------------------------------------------------
+# Session state initialisation
+# ---------------------------------------------------------------------------
+
+
+def _init() -> None:
+    defaults: dict = {
+        "screen": "paste",
+        "copy_text": "",
+        "whose_brand": "organization",
+        "copy_type": "",
+        "intended_archetype": None,
+        "result": None,
+        "error_msg": None,
+        "analysis_count": 0,
+    }
+    for key, val in defaults.items():
+        if key not in st.session_state:
+            st.session_state[key] = val
+
+
+# ---------------------------------------------------------------------------
+# Screen: paste
+# ---------------------------------------------------------------------------
+
+
+def _screen_paste() -> None:
+    st.title("Jung AI")
+    st.caption("Understand the archetypal voice in your brand copy.")
+
+    whose_brand: str = st.radio(
+        "Whose brand is this?",
+        options=["personal", "organization"],
+        format_func=str.capitalize,
+        index=0 if st.session_state["whose_brand"] == "personal" else 1,
+        horizontal=True,
+    )
+
+    copy_type: str = st.text_input(
+        "Copy type",
+        value=st.session_state["copy_type"],
+        placeholder="e.g. homepage hero, LinkedIn About, tagline",
+        help="Gives the model context about the channel.",
+    )
+
+    # Intended archetype — optional dropdown; first option is "none".
+    archetype_options: list[Archetype | None] = [None] + list(Archetype)
+    archetype_labels: list[str] = ["(none — skip)"] + [a.value for a in Archetype]
+    current_intended = st.session_state["intended_archetype"]
+    try:
+        intended_index = archetype_options.index(current_intended)
+    except ValueError:
+        intended_index = 0
+
+    intended_sel: int = st.selectbox(
+        "Intended archetype (optional)",
+        options=range(len(archetype_options)),
+        format_func=lambda i: archetype_labels[i],
+        index=intended_index,
+        help="Choose the archetype you think this copy expresses.",
+    )
+    intended_archetype: Archetype | None = archetype_options[intended_sel]
+
+    copy_text: str = st.text_area(
+        "Paste your brand copy",
+        value=st.session_state["copy_text"],
+        height=200,
+        placeholder=f"Paste at least {MIN_WORDS} words of brand copy here.",
+    )
+
+    # Live word / character counter below the text area.
+    word_count = len(copy_text.split()) if copy_text.strip() else 0
+    char_count = len(copy_text)
+    st.caption(f"{word_count} word(s) · {char_count:,} / {MAX_CHARS:,} characters")
+
+    # Limit checks — evaluate all three so the most urgent warning is shown.
+    copy_ok, copy_reason = check_copy(copy_text)
+    session_ok, session_reason = check_session_cap(st.session_state["analysis_count"])
+    daily_ok, daily_reason = check_daily_cap(_daily_count())
+
+    disabled = not (copy_ok and session_ok and daily_ok)
+
+    # Show warnings in priority order: hard caps first, copy length second.
+    if not session_ok:
+        st.warning(session_reason)
+    elif not daily_ok:
+        st.warning(daily_reason)
+    elif copy_text.strip() and not copy_ok:
+        st.warning(copy_reason)
+
+    st.caption(
+        "What happens to your copy: it is sent to the model provider for "
+        "analysis and is not stored by JungAI."
+    )
+
+    if st.button("Analyze", disabled=disabled, type="primary"):
+        st.session_state.update(
+            {
+                "screen": "analyzing",
+                "copy_text": copy_text,
+                "whose_brand": whose_brand,
+                "copy_type": copy_type or "unspecified",
+                "intended_archetype": intended_archetype,
+                "error_msg": None,
+                "result": None,
+            }
+        )
+        st.rerun()
+
+
+# ---------------------------------------------------------------------------
+# Screen: analyzing
+# ---------------------------------------------------------------------------
+
+
+def _screen_analyzing() -> None:
+    st.title("Jung AI")
+
+    request = AnalysisRequest(
+        copy_text=st.session_state["copy_text"],
+        whose_brand=st.session_state["whose_brand"],
+        copy_type=st.session_state["copy_type"] or "unspecified",
+        intended_archetype=st.session_state["intended_archetype"],
+    )
+
+    with st.spinner("Scoring your copy against 12 archetypes…"):
+        try:
+            client = get_client("anthropic")
+            result = analyze(request, client)
+            # Increment counters only on success.
+            _increment_daily()
+            st.session_state["analysis_count"] += 1
+            st.session_state.update({"screen": "result", "result": result})
+
+        except AnalysisFailed:
+            st.session_state.update(
+                {
+                    "screen": "error",
+                    "error_msg": (
+                        "We couldn't get a reliable reading. Please try again."
+                    ),
+                }
+            )
+        except RateLimited:
+            st.session_state.update(
+                {
+                    "screen": "error",
+                    "error_msg": (
+                        "The model is busy right now. "
+                        "Wait a moment and try again."
+                    ),
+                }
+            )
+        except BudgetExceeded:
+            st.session_state.update(
+                {
+                    "screen": "error",
+                    "error_msg": (
+                        "Analysis limit reached for today. "
+                        "Please try again tomorrow."
+                    ),
+                }
+            )
+        except (AuthError, EnvironmentError):
+            st.session_state.update(
+                {
+                    "screen": "error",
+                    "error_msg": "Authentication error. Please contact support.",
+                }
+            )
+        except Exception:
+            # Catch-all: surface a friendly message, never exception details.
+            st.session_state.update(
+                {
+                    "screen": "error",
+                    "error_msg": "Something went wrong. Please try again.",
+                }
+            )
+
+    st.rerun()
+
+
+# ---------------------------------------------------------------------------
+# Screen: result
+# ---------------------------------------------------------------------------
+
+
+def _screen_result() -> None:
+    result = st.session_state["result"]
+
+    st.title("Jung AI — Result")
+
+    result_label(result.label)
+    st.write(result.label_reason)
+
+    # --- Not-enough-signal path: no archetype named. ---
+    if result.label == VoiceLabel.NOT_ENOUGH_SIGNAL:
+        st.info(
+            f"Try a longer passage — at least {MIN_WORDS} words. "
+            "Very short or generic copy doesn't carry enough archetypal signal "
+            "for a confident reading."
+        )
+        if st.button("Analyze more copy", type="primary"):
+            st.session_state["screen"] = "paste"
+            st.rerun()
+        return
+
+    # --- Primary archetype ---
+    primary = result.primary
+    assert primary is not None  # schema guarantees this for non-NES labels
+
+    st.subheader(f"Primary: {primary.archetype.value}")
+    confidence_bar(primary.score, result.confidence, result.confidence_reason)
+    st.write(primary.rationale)
+
+    # --- Secondary archetype ---
+    secondary = result.secondary
+    assert secondary is not None
+
+    st.subheader(f"Secondary: {secondary.archetype.value}")
+    clamped = max(0, min(100, secondary.score))
+    st.progress(clamped / 100, text=f"Score: {clamped} / 100")
+    st.write(secondary.rationale)
+
+    # --- Intended archetype comparison ---
+    if result.intended_match is not None:
+        intended = st.session_state["intended_archetype"]
+        st.divider()
+        if result.intended_match == "match":
+            st.success(
+                f"Your copy expresses **{intended.value}** as intended — "
+                f"it matches the primary voice."
+            )
+        elif result.intended_match == "secondary":
+            st.info(
+                f"**{intended.value}** is present as the secondary voice, "
+                f"but **{primary.archetype.value}** leads."
+            )
+        else:
+            st.warning(
+                f"**{intended.value}** wasn't detected. "
+                f"The dominant voice is **{primary.archetype.value}**."
+            )
+
+    # --- Phrase excerpt with marked evidence ---
+    all_spans = list(primary.evidence) + list(secondary.evidence)
+    if all_spans:
+        st.divider()
+        st.subheader("Evidence in your copy")
+        phrase_excerpt(st.session_state["copy_text"], all_spans)
+
+    # --- Dropped evidence footnote ---
+    if result.dropped_evidence > 0:
+        n = result.dropped_evidence
+        st.caption(
+            f"{n} quoted phrase(s) could not be verified verbatim in your copy "
+            "and were excluded from scoring."
+        )
+
+    st.divider()
+    if st.button("Analyze more copy", type="primary"):
+        st.session_state["screen"] = "paste"
+        st.rerun()
+
+
+# ---------------------------------------------------------------------------
+# Screen: error
+# ---------------------------------------------------------------------------
+
+
+def _screen_error() -> None:
+    st.title("Jung AI")
+    msg = st.session_state.get("error_msg") or "Something went wrong. Please try again."
+    st.error(msg)
+
+    col1, col2 = st.columns(2)
+    with col1:
+        if st.button("Try again", type="primary"):
+            # Preserve copy so the user doesn't have to re-paste.
+            st.session_state["screen"] = "paste"
+            st.rerun()
+    with col2:
+        if st.button("Start over"):
+            st.session_state.update(
+                {
+                    "screen": "paste",
+                    "copy_text": "",
+                    "whose_brand": "organization",
+                    "copy_type": "",
+                    "intended_archetype": None,
+                }
+            )
+            st.rerun()
+
+
+# ---------------------------------------------------------------------------
+# Main — called on every Streamlit script rerun.
+# ---------------------------------------------------------------------------
+
+
+def main() -> None:
+    st.set_page_config(
+        page_title="Jung AI",
+        page_icon="\U0001f52e",  # 🔮
+        layout="centered",
+    )
+
+    # Inject API key from Streamlit secrets into the env variable that
+    # get_client("anthropic") reads.  Never display or log the key.
+    if "ANTHROPIC_API_KEY" not in os.environ:
+        try:
+            os.environ["ANTHROPIC_API_KEY"] = st.secrets["ANTHROPIC_API_KEY"]
+        except (KeyError, FileNotFoundError):
+            pass  # get_client will raise EnvironmentError and the error screen handles it
+
+    _init()
+
+    screen = st.session_state["screen"]
+    if screen == "paste":
+        _screen_paste()
+    elif screen == "analyzing":
+        _screen_analyzing()
+    elif screen == "result":
+        _screen_result()
+    elif screen == "error":
+        _screen_error()
+    else:
+        st.session_state["screen"] = "paste"
+        st.rerun()
+
+
+main()
