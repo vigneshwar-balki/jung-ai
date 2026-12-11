@@ -19,14 +19,15 @@ Environment variables
 JUNGAI_CLIENT        "anthropic" | "fake"  (default: "anthropic")
 ANTHROPIC_API_KEY    Required when mode is "anthropic".
 JUNGAI_MODEL         Anthropic model ID    (default: "claude-haiku-5-5")
-JUNGAI_CALL_BUDGET   Max API calls per process (default: 50)
+JUNGAI_CALL_BUDGET   Max API calls per UTC day (default: 1500)
 """
 
+import datetime
 import os
 import threading
 import time
 from collections import deque
-from typing import Protocol, runtime_checkable
+from typing import Callable, Protocol, runtime_checkable
 
 import anthropic as _sdk
 
@@ -53,7 +54,7 @@ class ModelTimeout(ModelError):
 
 
 class BudgetExceeded(ModelError):
-    """The process-level call budget (JUNGAI_CALL_BUDGET) is used up."""
+    """The daily API-call budget (JUNGAI_CALL_BUDGET) is used up for today."""
 
 
 # ---------------------------------------------------------------------------
@@ -71,32 +72,62 @@ class ModelClient(Protocol):
 
 
 # ---------------------------------------------------------------------------
-# Process-global call budget (thread-safe)
+# Daily call budget (thread-safe, resets at UTC midnight)
 # ---------------------------------------------------------------------------
+#
+# Why daily, not per-process:
+#   Streamlit Cloud runs one long-lived process that serves every visitor.
+#   A per-process budget would be exhausted after a handful of analyses and
+#   block the entire app until a manual restart.  A daily budget aligns with
+#   the user-facing daily cap in jungai/limits.py and self-heals at UTC midnight
+#   with no operator intervention.
+
+
+def _utc_today() -> str:
+    """Return today's UTC date as YYYY-MM-DD.  Overridden in tests."""
+    return datetime.date.today().isoformat()
 
 
 _budget_lock = threading.Lock()
-_budget_calls = 0
+# State dict: {"date": YYYY-MM-DD, "count": int}.
+# Empty string for "date" ensures the first call resets to real today.
+_budget_state: dict[str, object] = {"date": "", "count": 0}
 
 
-def _check_and_increment_budget(limit: int) -> None:
-    """Increment the global call counter; raise BudgetExceeded if at limit."""
-    global _budget_calls
+def _check_and_increment_budget(
+    limit: int,
+    _today: Callable[[], str] = _utc_today,
+) -> None:
+    """
+    Increment the daily call counter; raise BudgetExceeded if at the limit.
+
+    Resets automatically when the UTC date changes — no restart needed.
+    The budget counts API *attempts*, so a complete() that retries uses two slots.
+
+    Args:
+        limit:  Maximum calls allowed per UTC day (from JUNGAI_CALL_BUDGET).
+        _today: Callable returning the current date string.  Inject a fake in
+                tests to verify date-rollover behaviour without real waiting.
+    """
+    global _budget_state
     with _budget_lock:
-        if _budget_calls >= limit:
+        today = _today()
+        if _budget_state["date"] != today:
+            _budget_state = {"date": today, "count": 0}
+        if _budget_state["count"] >= limit:
             raise BudgetExceeded(
-                f"Call budget of {limit} has been used up "
+                f"Daily call budget of {limit} has been used up "
                 f"(JUNGAI_CALL_BUDGET={limit}). "
-                "Restart the process or raise the budget to continue."
+                "It resets automatically at UTC midnight."
             )
-        _budget_calls += 1
+        _budget_state["count"] = int(_budget_state["count"]) + 1
 
 
 def _reset_budget_for_tests() -> None:
-    """Reset the global call counter to zero.  For tests only."""
-    global _budget_calls
+    """Reset the daily call counter.  For tests only."""
+    global _budget_state
     with _budget_lock:
-        _budget_calls = 0
+        _budget_state = {"date": "", "count": 0}
 
 
 # ---------------------------------------------------------------------------
@@ -117,7 +148,7 @@ class AnthropicClient:
 
     def __init__(self, api_key: str) -> None:
         self._model = os.environ.get("JUNGAI_MODEL", "claude-haiku-5-5")
-        self._budget = int(os.environ.get("JUNGAI_CALL_BUDGET", "50"))
+        self._budget = int(os.environ.get("JUNGAI_CALL_BUDGET", "1500"))
         self._client = _sdk.Anthropic(api_key=api_key)
 
     def complete(self, prompt: str, *, max_tokens: int, timeout: float) -> str:

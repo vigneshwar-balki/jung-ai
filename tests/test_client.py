@@ -168,6 +168,62 @@ class TestBudgetGuard:
 
 
 # ---------------------------------------------------------------------------
+# Budget guard — daily reset behaviour (clock injected, no real waiting)
+# ---------------------------------------------------------------------------
+
+
+class TestBudgetGuardDaily:
+    def setup_method(self) -> None:
+        _reset_budget_for_tests()
+
+    def test_budget_resets_when_date_changes(self) -> None:
+        """Exhausting the budget on day 1 does not block calls on day 2."""
+        day1 = lambda: "2026-01-01"
+        day2 = lambda: "2026-01-02"
+        for _ in range(3):
+            _check_and_increment_budget(3, day1)
+        with pytest.raises(BudgetExceeded):
+            _check_and_increment_budget(3, day1)   # day1 is exhausted
+        # Switching to day2 must not raise — counter resets.
+        _check_and_increment_budget(3, day2)
+
+    def test_budget_does_not_reset_same_day(self) -> None:
+        """Counter persists within the same UTC day."""
+        same_day = lambda: "2026-06-15"
+        for _ in range(3):
+            _check_and_increment_budget(3, same_day)
+        with pytest.raises(BudgetExceeded):
+            _check_and_increment_budget(3, same_day)
+
+    def test_new_day_starts_fresh_count(self) -> None:
+        """After rollover, the full budget is available again."""
+        day1 = lambda: "2026-03-01"
+        day2 = lambda: "2026-03-02"
+        for _ in range(5):
+            _check_and_increment_budget(5, day1)
+        # day1 exhausted; day2 should allow exactly 5 more calls
+        for _ in range(5):
+            _check_and_increment_budget(5, day2)
+        with pytest.raises(BudgetExceeded):
+            _check_and_increment_budget(5, day2)
+
+    def test_error_message_mentions_midnight(self) -> None:
+        """BudgetExceeded message tells the user when it resets."""
+        clock = lambda: "2026-01-01"
+        with pytest.raises(BudgetExceeded, match="midnight"):
+            for _ in range(4):
+                _check_and_increment_budget(3, clock)
+
+    def test_multiple_date_rollovers(self) -> None:
+        """Budget resets correctly across more than two date changes."""
+        for day in ["2026-01-01", "2026-01-02", "2026-01-03"]:
+            clock = lambda d=day: d
+            _check_and_increment_budget(1, clock)   # first call: ok
+            with pytest.raises(BudgetExceeded):
+                _check_and_increment_budget(1, clock)  # second call: blocked
+
+
+# ---------------------------------------------------------------------------
 # AnthropicClient.complete
 # ---------------------------------------------------------------------------
 
