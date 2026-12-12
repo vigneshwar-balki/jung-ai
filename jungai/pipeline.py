@@ -244,6 +244,37 @@ def _score_one(
 
 
 # ---------------------------------------------------------------------------
+# Evidence deduplication
+# ---------------------------------------------------------------------------
+
+
+def _dedup_subsumed_spans(spans: list[EvidenceSpan]) -> list[EvidenceSpan]:
+    """
+    Remove spans whose phrase is a verbatim substring of a longer span's phrase.
+
+    When a model returns both "tasty little drinks" and "natural, tasty little
+    drinks" for the same archetype, only the longer phrase carries new
+    information — the shorter one is entirely contained in it.  Keeping both
+    would inflate the evidence count and cause the UI to show a redundant tag.
+
+    Args:
+        spans: Verified spans for a single archetype (phrases are unique).
+
+    Returns:
+        A new list with contained-phrase spans removed; order is preserved.
+    """
+    result: list[EvidenceSpan] = []
+    for span in spans:
+        subsumed = any(
+            other.phrase != span.phrase and span.phrase in other.phrase
+            for other in spans
+        )
+        if not subsumed:
+            result.append(span)
+    return result
+
+
+# ---------------------------------------------------------------------------
 # Rationale builder
 # ---------------------------------------------------------------------------
 
@@ -349,6 +380,13 @@ def analyze(
     spans_by_arch: dict[Archetype, list[EvidenceSpan]] = {}
     for span in verified_spans:
         spans_by_arch.setdefault(span.archetype, []).append(span)
+
+    # Within each archetype, drop spans whose phrase is contained in a longer
+    # sibling span — the longer phrase already covers the shorter evidence.
+    spans_by_arch = {
+        arch: _dedup_subsumed_spans(arch_spans)
+        for arch, arch_spans in spans_by_arch.items()
+    }
 
     # --- Scoring ---------------------------------------------------------
 

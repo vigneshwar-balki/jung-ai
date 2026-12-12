@@ -318,17 +318,20 @@ def confidence_band(
     majority_agree = agreement_fraction >= 2 / 3
     gap_clear = gap >= thresholds.M_SINGLE
 
+    _readings = lambda n: "reading" if n == 1 else "readings"
+    _phrases = lambda n: "phrase" if n == 1 else "phrases"
+
     if all_agree and gap_clear and verified_span_count >= 2:
         reason = (
-            f"High: all {k} reading(s) agreed, "
+            f"High: all {k} {_readings(k)} agreed, "
             f"{top_archetype.value} leads by {gap} points, "
-            f"and {verified_span_count} phrase(s) support it."
+            f"and {verified_span_count} {_phrases(verified_span_count)} support it."
         )
         return ConfidenceBand.HIGH, reason
 
     if majority_agree and gap_clear:
         reason = (
-            f"Medium: {agreements}/{k} reading(s) agreed, "
+            f"Medium: {agreements}/{k} {_readings(agreements)} agreed, "
             f"{top_archetype.value} leads by {gap} points."
         )
         return ConfidenceBand.MEDIUM, reason
@@ -336,13 +339,13 @@ def confidence_band(
     # Low: fell through all higher bands.
     parts: list[str] = []
     if not majority_agree:
-        parts.append(f"only {agreements}/{k} reading(s) agreed")
+        parts.append(f"only {agreements}/{k} {_readings(agreements)} agreed")
     if not gap_clear:
         parts.append(
             f"gap to second place is {gap} (below the {thresholds.M_SINGLE}-point threshold)"
         )
     if verified_span_count < 2:
-        parts.append(f"only {verified_span_count} verified phrase(s)")
+        parts.append(f"only {verified_span_count} verified {_phrases(verified_span_count)}")
     reason = "Low: " + "; ".join(parts) + "."
     return ConfidenceBand.LOW, reason
 

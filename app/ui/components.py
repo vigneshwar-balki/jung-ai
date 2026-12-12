@@ -84,28 +84,45 @@ def phrase_excerpt(copy_text: str, spans: list[EvidenceSpan]) -> None:
         )
         return
 
-    # Assign A, B, C … to unique phrases in first-appearance order.
-    letter_map: dict[str, str] = {}
-    next_idx = 0
+    # Collect unique phrases and find their first position in the copy.
+    seen: set[str] = set()
+    candidates: list[tuple[int, int, str]] = []  # (start, end, phrase)
     for span in spans:
-        if span.phrase not in letter_map and next_idx < len(ascii_uppercase):
-            letter_map[span.phrase] = ascii_uppercase[next_idx]
-            next_idx += 1
+        if span.phrase not in seen:
+            seen.add(span.phrase)
+            pos = copy_text.find(span.phrase)
+            if pos >= 0:
+                candidates.append((pos, pos + len(span.phrase), span.phrase))
 
-    # Collect (start, end, letter) for each phrase's first occurrence.
-    intervals: list[tuple[int, int, str]] = []
-    for phrase, letter in letter_map.items():
-        pos = copy_text.find(phrase)
-        if pos >= 0:
-            intervals.append((pos, pos + len(phrase), letter))
+    # Remove phrases that are entirely contained within a longer candidate —
+    # the longer phrase is strictly more informative and should take the tag.
+    phrases_in_candidates = {phrase for _, _, phrase in candidates}
+    candidates = [
+        (s, e, p)
+        for s, e, p in candidates
+        if not any(
+            other != p and p in other
+            for other in phrases_in_candidates
+        )
+    ]
 
-    # Sort by start; drop any that overlap an already-accepted interval.
-    intervals.sort()
-    accepted: list[tuple[int, int, str]] = []
-    for start, end, letter in intervals:
-        if accepted and start < accepted[-1][1]:
+    # Sort by position in copy, then by length descending so the longer phrase
+    # wins when two start at the same offset.
+    candidates.sort(key=lambda t: (t[0], -(t[1] - t[0])))
+
+    # Drop remaining overlaps (keep the earlier / longer one already sorted).
+    accepted_phrases: list[tuple[int, int, str]] = []
+    for start, end, phrase in candidates:
+        if accepted_phrases and start < accepted_phrases[-1][1]:
             continue
-        accepted.append((start, end, letter))
+        accepted_phrases.append((start, end, phrase))
+
+    # Assign A, B, C … in position order (order of appearance in the copy).
+    accepted: list[tuple[int, int, str]] = [
+        (s, e, ascii_uppercase[i])
+        for i, (s, e, _) in enumerate(accepted_phrases)
+        if i < len(ascii_uppercase)
+    ]
 
     # Build the HTML output piece by piece.
     parts: list[str] = []
