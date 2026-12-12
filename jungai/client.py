@@ -158,6 +158,11 @@ class AnthropicClient:
         On a retriable failure (429, 529, timeout) the call is retried once
         after _RETRY_DELAY seconds.  If the retry also fails the wrapped
         error is raised.  Auth errors are raised immediately (no retry).
+
+        Extended-thinking models (e.g. claude-3-7-sonnet) prepend a
+        ThinkingBlock before the TextBlock.  We collect only the blocks
+        whose type is "text" so ThinkingBlocks, RedactedThinkingBlocks,
+        and any future non-text block types are silently skipped.
         """
         last_exc: Exception | None = None
 
@@ -175,7 +180,26 @@ class AnthropicClient:
                     messages=[{"role": "user", "content": prompt}],
                     timeout=timeout,
                 )
-                return response.content[0].text
+
+                # A truncated response means max_tokens was too low.  Raising
+                # immediately lets the pipeline's failure handling apply rather
+                # than trying to parse cut-off JSON.
+                if response.stop_reason == "max_tokens":
+                    raise ModelError(
+                        "Response truncated (stop_reason=max_tokens). "
+                        "Raise JUNGAI_CALL_BUDGET or shorten the prompt."
+                    )
+
+                # Collect text from TextBlocks only; skip ThinkingBlocks and
+                # other non-text content types that may appear in the response.
+                text = "".join(
+                    block.text
+                    for block in response.content
+                    if block.type == "text"
+                )
+                if not text:
+                    raise ModelError("No text in model response.")
+                return text
 
             except _sdk.AuthenticationError as e:
                 # Auth errors won't fix themselves — raise immediately.

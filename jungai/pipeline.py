@@ -10,9 +10,12 @@ Design doc §5.2 (request flow), §8 (scoring method), §9 (reliability).
 
 import json
 import logging
+import os
 import random
 import re
+import sys
 import time
+import traceback
 from concurrent.futures import ThreadPoolExecutor
 from typing import Literal
 
@@ -50,7 +53,7 @@ PROMPT_VERSION = "score_v1"
 # Module-level tuning constants
 # ---------------------------------------------------------------------------
 
-_MAX_TOKENS = 1500
+_MAX_TOKENS = 4000  # Thinking tokens count toward max_tokens, so the JSON needs headroom.
 _TIMEOUT = 30.0
 _MIN_VALID_RUNS = 2  # pipeline stops and raises AnalysisFailed below this
 
@@ -194,6 +197,12 @@ def _score_one(
         raise  # propagate immediately; don't silently drop
 
     except Exception as exc:
+        if os.environ.get("JUNGAI_DEBUG") == "1":
+            print(
+                f"[JUNGAI_DEBUG] run={run_idx} attempt=1 {type(exc).__name__}\n"
+                + traceback.format_exc(),
+                file=sys.stderr,
+            )
         logger.warning(
             "stage=score run=%d attempt=1 status=error error_type=%s latency=%.1fs",
             run_idx,
@@ -219,6 +228,12 @@ def _score_one(
         raise
 
     except Exception as exc:
+        if os.environ.get("JUNGAI_DEBUG") == "1":
+            print(
+                f"[JUNGAI_DEBUG] run={run_idx} attempt=2 {type(exc).__name__}\n"
+                + traceback.format_exc(),
+                file=sys.stderr,
+            )
         logger.warning(
             "stage=score run=%d attempt=2 status=error error_type=%s latency=%.1fs",
             run_idx,

@@ -6,12 +6,15 @@ All tests use FakeClient or mock the SDK — no API key, no network.
 Coverage:
   FakeClient     success, exception queued, prompt recording, empty queue,
                  Protocol isinstance check
-  Budget guard   within budget, exceeded, error message
+  Budget guard   within budget, exceeded, error message, daily reset
   AnthropicClient.complete
                  success, retry-then-success (rate limit), retry-then-success
                  (timeout), retry exhausted → RateLimited, retry exhausted
                  → ModelTimeout, auth error no retry, overloaded retried,
                  budget exceeded mid-flight
+  Content-block handling
+                 ThinkingBlock + TextBlock → text extracted, only ThinkingBlock
+                 → ModelError, stop_reason max_tokens → ModelError("truncated")
   get_client     "fake" mode, "anthropic" with key, missing key message,
                  unknown mode, default falls through to anthropic
 """
@@ -86,10 +89,40 @@ def _make_anthropic_client(budget: int = 50) -> AnthropicClient:
     return client
 
 
-def _mock_response(text: str = "result") -> MagicMock:
-    resp = MagicMock()
-    resp.content = [MagicMock(text=text)]
-    return resp
+def _mock_response(text: str = "result") -> _sdk.types.Message:
+    """Return a real SDK Message with a single TextBlock.
+
+    Using real SDK objects (not MagicMock) ensures the content-block type
+    filter ``block.type == "text"`` in AnthropicClient.complete is exercised
+    correctly — a MagicMock would silently bypass that check.
+    """
+    return _sdk.types.Message(
+        id="msg_test",
+        type="message",
+        role="assistant",
+        content=[_sdk.types.TextBlock(type="text", text=text)],
+        model="claude-haiku-5-5",
+        stop_reason="end_turn",
+        stop_sequence=None,
+        usage=_sdk.types.Usage(input_tokens=10, output_tokens=5),
+    )
+
+
+def _sdk_message(
+    content: list,
+    stop_reason: str = "end_turn",
+) -> _sdk.types.Message:
+    """Build a real SDK Message with arbitrary content blocks and stop_reason."""
+    return _sdk.types.Message(
+        id="msg_test",
+        type="message",
+        role="assistant",
+        content=content,
+        model="claude-haiku-5-5",
+        stop_reason=stop_reason,
+        stop_sequence=None,
+        usage=_sdk.types.Usage(input_tokens=10, output_tokens=20),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -343,6 +376,52 @@ class TestAnthropicClientComplete:
         c._client.messages.create.side_effect = [_timeout_error(), _timeout_error()]
         with patch("jungai.client.time.sleep"):
             with pytest.raises(ModelTimeout, match="30.0"):
+                c.complete("p", max_tokens=100, timeout=30.0)
+
+
+# ---------------------------------------------------------------------------
+# Content-block handling (ThinkingBlock, truncation)
+# ---------------------------------------------------------------------------
+
+
+class TestContentBlocks:
+    def setup_method(self) -> None:
+        _reset_budget_for_tests()
+
+    def test_thinking_then_text_returns_text(self) -> None:
+        """ThinkingBlock + TextBlock: only the TextBlock text is returned."""
+        c = _make_anthropic_client()
+        c._client.messages.create.return_value = _sdk_message([
+            _sdk.types.ThinkingBlock(
+                type="thinking", thinking="my reasoning", signature="sig"
+            ),
+            _sdk.types.TextBlock(type="text", text='{"result": "ok"}'),
+        ])
+        with patch("jungai.client.time.sleep"):
+            result = c.complete("p", max_tokens=4000, timeout=30.0)
+        assert result == '{"result": "ok"}'
+
+    def test_only_thinking_block_raises_model_error(self) -> None:
+        """A response with no TextBlock raises ModelError."""
+        c = _make_anthropic_client()
+        c._client.messages.create.return_value = _sdk_message([
+            _sdk.types.ThinkingBlock(
+                type="thinking", thinking="my reasoning", signature="sig"
+            ),
+        ])
+        with patch("jungai.client.time.sleep"):
+            with pytest.raises(ModelError, match="No text"):
+                c.complete("p", max_tokens=4000, timeout=30.0)
+
+    def test_max_tokens_stop_reason_raises_model_error(self) -> None:
+        """stop_reason=max_tokens raises ModelError before text is extracted."""
+        c = _make_anthropic_client()
+        c._client.messages.create.return_value = _sdk_message(
+            [_sdk.types.TextBlock(type="text", text='{"partial":')],
+            stop_reason="max_tokens",
+        )
+        with patch("jungai.client.time.sleep"):
+            with pytest.raises(ModelError, match="[Tt]runcated"):
                 c.complete("p", max_tokens=100, timeout=30.0)
 
 
