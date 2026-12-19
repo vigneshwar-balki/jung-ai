@@ -374,14 +374,6 @@ def _screen_paste() -> None:
             "very short copy may not carry enough signal."
         )
         st.caption("Try a sample:")
-        if st.button("Try a sample (Maya's copy)", key="sample_maya"):
-            st.session_state.update({
-                "copy_text": _SAMPLE_MAYA,
-                "whose_brand": "personal",
-                "copy_type": "Portfolio bio",
-                "brand_name": "Maya",
-            })
-            st.rerun()
         if st.button("My LinkedIn About", key="sample_linkedin"):
             st.session_state.update({
                 "copy_text": _SAMPLE_LINKEDIN,
