@@ -266,21 +266,31 @@ def _screen_result() -> None:
 
     st.write(result.label_reason)
 
-    # --- Primary archetype ---
+    # --- Primary and secondary archetypes ---
     primary = result.primary
     assert primary is not None  # schema guarantees this for non-NES labels
-
-    st.subheader(f"Primary: {primary.archetype.value}")
-    confidence_bar(primary.score, result.confidence, result.confidence_reason)
-    st.write(primary.rationale)
-
-    # --- Secondary archetype ---
     secondary = result.secondary
     assert secondary is not None
 
-    st.subheader(f"Secondary: {secondary.archetype.value}")
-    confidence_bar(secondary.score, rank="secondary")
-    st.write(secondary.rationale)
+    if result.label == VoiceLabel.MIXED:
+        # Figma 8:129 — side-by-side A / B layout for Mixed results.
+        col1, col2 = st.columns(2)
+        with col1:
+            st.subheader(f"A — {primary.archetype.value}")
+            confidence_bar(primary.score, result.confidence, result.confidence_reason)
+            st.write(primary.rationale)
+        with col2:
+            st.subheader(f"B — {secondary.archetype.value}")
+            confidence_bar(secondary.score, rank="secondary")
+            st.write(secondary.rationale)
+    else:
+        st.subheader(f"Primary: {primary.archetype.value}")
+        confidence_bar(primary.score, result.confidence, result.confidence_reason)
+        st.write(primary.rationale)
+
+        st.subheader(f"Secondary: {secondary.archetype.value}")
+        confidence_bar(secondary.score, rank="secondary")
+        st.write(secondary.rationale)
 
     # --- Intended archetype comparison ---
     if result.intended_match is not None:
