@@ -184,7 +184,7 @@ def _screen_analyzing() -> None:
 
     with st.spinner("Scoring your copy against 12 archetypes…"):
         try:
-            client = get_client("anthropic")
+            client = get_client()
             result = analyze(request, client)
             # Increment counters only on success.
             _increment_daily()

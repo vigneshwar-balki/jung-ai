@@ -484,3 +484,13 @@ class TestGetClient:
         monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
         with pytest.raises(EnvironmentError):
             get_client()
+
+    def test_jungai_client_unset_defaults_to_anthropic_client(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        """With JUNGAI_CLIENT unset and an API key present, get_client() returns AnthropicClient."""
+        monkeypatch.delenv("JUNGAI_CLIENT", raising=False)
+        monkeypatch.setenv("ANTHROPIC_API_KEY", "sk-test-not-real")
+        with patch("jungai.client._sdk.Anthropic"):
+            c = get_client()
+        assert isinstance(c, AnthropicClient)
