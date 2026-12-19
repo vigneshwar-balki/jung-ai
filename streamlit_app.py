@@ -209,7 +209,7 @@ def _tool_header(screen: str) -> None:
     uri = _logo_mark_uri()
     if uri:
         logo_img = (
-            f'<img src="{uri}" width="28" height="28" alt="" aria-hidden="true"'
+            f'<img src="{uri}" width="32" height="32" alt="" aria-hidden="true"'
             f' style="vertical-align:middle;margin-right:6px;">'
         )
     else:
