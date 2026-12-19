@@ -79,6 +79,7 @@ def _increment_daily() -> None:
 # Chosen to exercise four distinct result paths:
 #   MAYA  — Maya's consulting brand copy (Figma wireframe specifies this sample);
 #            Hero-toned voice that typically scores Single or Mixed → Hero/Sage.
+#   LINKEDIN — A personal LinkedIn About section in an Explorer voice.
 #   SINGLE — Outdoor gear brand in an Explorer Single voice (~65 words, clear lead).
 #   MIXED  — Fitness-tech brand where Hero and Magician compete (~68 words).
 #   SHORT  — A returns policy (< MIN_WORDS) demonstrating Not enough signal.
@@ -91,6 +92,16 @@ _SAMPLE_MAYA = (
     "Jung AI gives you a reading of your copy against all twelve archetypal "
     "voices, so you know whether it sounds like you, not just whether it "
     "sounds good."
+)
+
+_SAMPLE_LINKEDIN = (
+    "I spend my days helping people figure out what they actually want to do "
+    "with their lives — then finding the courage to go do it. For fifteen years "
+    "I've worked as a career coach, mostly with people at a crossroads: changing "
+    "industries, returning after a break, or stepping into leadership for the "
+    "first time. I believe the best career advice is the kind that makes you "
+    "stop waiting for permission. My clients don't just find new jobs. They "
+    "find themselves."
 )
 
 _SAMPLE_SINGLE = (
@@ -154,6 +165,7 @@ def _init() -> None:
         "copy_text": "",
         "whose_brand": "organization",
         "copy_type": "",
+        "brand_name": "",
         "intended_archetype": None,
         "result": None,
         "error_msg": None,
@@ -200,131 +212,190 @@ def _tool_header(screen: str) -> None:
 def _screen_paste() -> None:
     _tool_header("paste")
 
-    whose_brand: str = st.radio(
-        "Whose brand is this?",
-        options=["personal", "organization"],
-        format_func=str.capitalize,
-        index=0 if st.session_state["whose_brand"] == "personal" else 1,
-        horizontal=True,
+    # Title + intro (Figma exact strings)
+    st.title("What archetype does your copy express?")
+    st.write(
+        "Paste copy and JungAI will score it against all 12 archetypes. "
+        "It works for personal and organizational brands."
     )
-
-    _ct_options = _COPY_TYPE_OPTIONS[whose_brand]
-    _ct_current = st.session_state["copy_type"]
-    _ct_idx = _ct_options.index(_ct_current) if _ct_current in _ct_options else 0
-    copy_type: str = st.selectbox(
-        "Copy type",
-        options=_ct_options,
-        index=_ct_idx,
-        help="Gives the model context about the channel.",
-    )
-
-    # Intended archetype — optional dropdown; first option is "none".
-    archetype_options: list[Archetype | None] = [None] + list(Archetype)
-    archetype_labels: list[str] = ["(none — skip)"] + [a.value for a in Archetype]
-    current_intended = st.session_state["intended_archetype"]
-    try:
-        intended_index = archetype_options.index(current_intended)
-    except ValueError:
-        intended_index = 0
-
-    intended_sel: int = st.selectbox(
-        "Intended archetype (optional)",
-        options=range(len(archetype_options)),
-        format_func=lambda i: archetype_labels[i],
-        index=intended_index,
-        help="Choose the archetype you think this copy expresses.",
-    )
-    intended_archetype: Archetype | None = archetype_options[intended_sel]
-
-    # --- Sample copy buttons ---
-    # Each sample also sets copy_type so the prompt has sensible context.
-    st.caption("Try a sample:")
-    s_col1, s_col2, s_col3, s_col4 = st.columns(4)
-    if s_col1.button("Maya's copy", help="Brand consultant pitch — expected: Single or Mixed"):
-        st.session_state["copy_text"] = _SAMPLE_MAYA
-        st.session_state["whose_brand"] = "personal"
-        st.session_state["copy_type"] = "Portfolio bio"
-        st.rerun()
-    if s_col2.button("Single voice", help="Outdoor gear brand — expected: Single → Explorer"):
-        st.session_state["copy_text"] = _SAMPLE_SINGLE
-        st.session_state["whose_brand"] = "organization"
-        st.session_state["copy_type"] = "Website"
-        st.rerun()
-    if s_col3.button("Mixed voices", help="Fitness-tech brand — expected: Mixed → Hero + Magician"):
-        st.session_state["copy_text"] = _SAMPLE_MIXED
-        st.session_state["whose_brand"] = "organization"
-        st.session_state["copy_type"] = "Website"
-        st.rerun()
-    if s_col4.button(
-        "Not enough signal",
-        help="Returns policy snippet (< 40 words) — expected: Not enough signal",
-    ):
-        st.session_state["copy_text"] = _SAMPLE_SHORT
-        st.session_state["whose_brand"] = "organization"
-        st.session_state["copy_type"] = "Website"
+    if st.button("What are the 12 archetypes?", key="ref_from_paste_top"):
+        st.session_state["reference_from"] = "paste"
+        st.session_state["screen"] = "reference"
         st.rerun()
 
-    copy_text: str = st.text_area(
-        "Paste your brand copy",
-        value=st.session_state["copy_text"],
-        height=200,
-        placeholder=f"Paste at least {MIN_WORDS} words of brand copy here.",
-    )
+    st.divider()
 
-    # Live word / character counter below the text area.
-    # Counter text turns accent color (#7a0000) when the character limit is exceeded
-    # so the over-limit state is immediately visible (design doc §11.3).
-    word_count = len(copy_text.split()) if copy_text.strip() else 0
-    char_count = len(copy_text)
-    if char_count > MAX_CHARS:
-        counter_html = (
-            f'<span style="color:var(--color-accent,#7a0000);font-size:0.875rem;">'
-            f"{word_count} word(s) \u00b7 {char_count:,} / {MAX_CHARS:,} characters"
-            f"</span>"
+    # --- Main form column + side panel ---
+    form_col, side_col = st.columns([2, 1], gap="large")
+
+    with form_col:
+        # Whose brand? — Figma labels
+        whose_brand: str = st.radio(
+            "Whose brand?",
+            options=["personal", "organization"],
+            format_func=lambda v: "Me (personal brand)" if v == "personal" else "My organization",
+            index=0 if st.session_state["whose_brand"] == "personal" else 1,
+            horizontal=True,
+            help="The questions are worded for your choice. The scoring is the same for both.",
         )
-        st.markdown(counter_html, unsafe_allow_html=True)
-    else:
-        st.caption(f"{word_count} word(s) \u00b7 {char_count:,} / {MAX_CHARS:,} characters")
+        st.caption("The questions are worded for your choice. The scoring is the same for both.")
 
-    # Limit checks — evaluate all three so the most urgent warning is shown.
-    copy_ok, copy_reason = check_copy(copy_text)
-    session_ok, session_reason = check_session_cap(st.session_state["analysis_count"])
-    daily_ok, daily_reason = check_daily_cap(_daily_count())
+        # What are you testing? — Copy available; rest planned
+        st.markdown("**What are you testing?**")
+        st.markdown(
+            '<div class="jungai-panel-muted" style="margin-bottom:8px;">'
+            '<label style="display:block;margin-bottom:4px;">'
+            '<input type="radio" checked disabled style="margin-right:6px;">Copy</label>'
+            '<label style="display:block;color:#8a8780;margin-bottom:2px;">'
+            '<input type="radio" disabled style="margin-right:6px;">Images &nbsp;<em>· Planned</em></label>'
+            '<label style="display:block;color:#8a8780;margin-bottom:2px;">'
+            '<input type="radio" disabled style="margin-right:6px;">Visual identity &nbsp;<em>· Planned</em></label>'
+            '<label style="display:block;color:#8a8780;">'
+            '<input type="radio" disabled style="margin-right:6px;">Video and sound &nbsp;<em>· Planned</em></label>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
+        st.caption(
+            "Copy is available now. Images, visual identity, and video and sound are planned."
+        )
 
-    disabled = not (copy_ok and session_ok and daily_ok)
+        # Name field
+        brand_name: str = st.text_input(
+            "Name",
+            value=st.session_state["brand_name"],
+            placeholder="Your name, or your company or product",
+        )
 
-    # Show warnings in priority order: hard caps first, copy length second.
-    if not session_ok:
-        st.warning(session_reason)
-    elif not daily_ok:
-        st.warning(daily_reason)
-    elif copy_text.strip() and not copy_ok:
-        st.warning(copy_reason)
+        # What kind of copy is it? — Figma label + per-track helper
+        _ct_options = _COPY_TYPE_OPTIONS[whose_brand]
+        _ct_current = st.session_state["copy_type"]
+        _ct_idx = _ct_options.index(_ct_current) if _ct_current in _ct_options else 0
+        copy_type: str = st.selectbox(
+            "What kind of copy is it?",
+            options=_ct_options,
+            index=_ct_idx,
+            help=(
+                "Me: LinkedIn headline or About section, résumé summary, portfolio bio, "
+                "cover letter. My organization: website, ad, social post, mission statement, email."
+            ),
+        )
 
-    st.caption(
-        "What happens to your copy: it is sent to the model provider for "
-        "analysis and is not stored by JungAI."
-    )
+        # Paste your copy + counter
+        copy_text: str = st.text_area(
+            "Paste your copy",
+            value=st.session_state["copy_text"],
+            height=200,
+            placeholder="Paste text here",
+        )
+        char_count = len(copy_text)
+        if char_count > MAX_CHARS:
+            st.markdown(
+                f'<span style="color:var(--color-accent,#7a0000);font-size:0.875rem;">'
+                f"{char_count:,} / {MAX_CHARS:,}"
+                f"</span>",
+                unsafe_allow_html=True,
+            )
+        else:
+            st.caption(f"{char_count:,} / {MAX_CHARS:,}")
 
-    btn_col, ref_col = st.columns([3, 1])
-    with btn_col:
-        if st.button("Analyze", disabled=disabled, type="primary"):
+        # Which archetype do you intend? — Figma label + "Not sure / skip"
+        archetype_options: list[Archetype | None] = [None] + list(Archetype)
+        archetype_labels: list[str] = ["Not sure / skip"] + [a.value for a in Archetype]
+        current_intended = st.session_state["intended_archetype"]
+        try:
+            intended_index = archetype_options.index(current_intended)
+        except ValueError:
+            intended_index = 0
+
+        intended_sel: int = st.selectbox(
+            "Which archetype do you intend? (optional)",
+            options=range(len(archetype_options)),
+            format_func=lambda i: archetype_labels[i],
+            index=intended_index,
+        )
+        intended_archetype: Archetype | None = archetype_options[intended_sel]
+        # Quiz link — disabled until quiz is built
+        st.caption("Not sure? Take the quiz — coming soon")
+
+        # Limit checks
+        copy_ok, copy_reason = check_copy(copy_text)
+        session_ok, session_reason = check_session_cap(st.session_state["analysis_count"])
+        daily_ok, daily_reason = check_daily_cap(_daily_count())
+        disabled = not (copy_ok and session_ok and daily_ok)
+
+        if not session_ok:
+            st.warning(session_reason)
+        elif not daily_ok:
+            st.warning(daily_reason)
+        elif copy_text.strip() and not copy_ok:
+            st.warning(copy_reason)
+
+        if st.button("Analyze my copy", disabled=disabled, type="primary"):
             st.session_state.update(
                 {
                     "screen": "analyzing",
                     "copy_text": copy_text,
                     "whose_brand": whose_brand,
                     "copy_type": copy_type,
+                    "brand_name": brand_name,
                     "intended_archetype": intended_archetype,
                     "error_msg": None,
                     "result": None,
                 }
             )
             st.rerun()
-    with ref_col:
-        if st.button("The 12 archetypes"):
-            st.session_state["reference_from"] = "paste"
-            st.session_state["screen"] = "reference"
+
+        st.caption("Personal copy isn't saved.")
+
+    with side_col:
+        st.markdown("**What to paste**")
+        st.markdown(
+            "Use real, published copy. More text gives a clearer read; "
+            "very short copy may not carry enough signal."
+        )
+        st.caption("Try a sample:")
+        if st.button("Try a sample (Maya's copy)", key="sample_maya"):
+            st.session_state.update({
+                "copy_text": _SAMPLE_MAYA,
+                "whose_brand": "personal",
+                "copy_type": "Portfolio bio",
+                "brand_name": "Maya",
+            })
+            st.rerun()
+        if st.button("My LinkedIn About", key="sample_linkedin"):
+            st.session_state.update({
+                "copy_text": _SAMPLE_LINKEDIN,
+                "whose_brand": "personal",
+                "copy_type": "LinkedIn About",
+                "brand_name": "",
+            })
+            st.rerun()
+        if st.button("Single voice", key="sample_single",
+                     help="Outdoor gear brand — expected: Single → Explorer"):
+            st.session_state.update({
+                "copy_text": _SAMPLE_SINGLE,
+                "whose_brand": "organization",
+                "copy_type": "Website",
+                "brand_name": "",
+            })
+            st.rerun()
+        if st.button("Mixed voices", key="sample_mixed",
+                     help="Fitness-tech brand — expected: Mixed → Hero + Magician"):
+            st.session_state.update({
+                "copy_text": _SAMPLE_MIXED,
+                "whose_brand": "organization",
+                "copy_type": "Website",
+                "brand_name": "",
+            })
+            st.rerun()
+        if st.button("Not enough signal", key="sample_short",
+                     help="Returns policy snippet — expected: Not enough signal"):
+            st.session_state.update({
+                "copy_text": _SAMPLE_SHORT,
+                "whose_brand": "organization",
+                "copy_type": "Website",
+                "brand_name": "",
+            })
             st.rerun()
 
 
