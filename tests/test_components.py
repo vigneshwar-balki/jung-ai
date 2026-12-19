@@ -2,6 +2,8 @@
 Tests for app/ui/components.py.
 
 Coverage:
+  build_style_tag  wraps CSS in <style> tags; pure function, no Streamlit dep.
+  load_theme_tag   reads theme.css and delegates to build_style_tag.
   phrase_excerpt   ordered tags (A=first in copy regardless of span list order),
                    contained-phrase deduplication (longer wins),
                    overlapping non-contained phrases (earlier wins),
@@ -14,12 +16,77 @@ with no-ops so the functions can be called outside a Streamlit runtime.
 """
 
 import html
+from pathlib import Path
 from unittest.mock import patch, MagicMock
 
 import pytest
 
 from jungai.schema import Archetype, ConfidenceBand, EvidenceSpan, VoiceLabel
 from jungai.scoring import Thresholds, confidence_band
+
+
+# ---------------------------------------------------------------------------
+# build_style_tag and load_theme_tag — pure helpers, no Streamlit needed
+# ---------------------------------------------------------------------------
+
+
+class TestBuildStyleTag:
+    """build_style_tag returns a well-formed <style> tag."""
+
+    def test_starts_with_style_open_tag(self) -> None:
+        from app.ui.components import build_style_tag
+        result = build_style_tag("body { color: red; }")
+        assert result.startswith("<style>")
+
+    def test_ends_with_style_close_tag(self) -> None:
+        from app.ui.components import build_style_tag
+        result = build_style_tag("body { color: red; }")
+        assert result.endswith("</style>")
+
+    def test_css_content_preserved_verbatim(self) -> None:
+        from app.ui.components import build_style_tag
+        css = ":root { --color-bg-page: #ffffff; --color-accent: #7a0000; }"
+        result = build_style_tag(css)
+        assert css in result
+
+    def test_empty_css_still_valid_tags(self) -> None:
+        from app.ui.components import build_style_tag
+        result = build_style_tag("")
+        assert result == "<style></style>"
+
+
+class TestLoadThemeTag:
+    """load_theme_tag reads the actual theme.css and returns a valid style tag."""
+
+    _CSS_PATH = Path(__file__).parent.parent / "app" / "ui" / "theme.css"
+
+    def test_returns_string_for_existing_file(self) -> None:
+        from app.ui.components import load_theme_tag
+        result = load_theme_tag(self._CSS_PATH)
+        assert result is not None
+
+    def test_starts_with_style_tag(self) -> None:
+        from app.ui.components import load_theme_tag
+        result = load_theme_tag(self._CSS_PATH)
+        assert result is not None and result.startswith("<style>")
+
+    def test_ends_with_style_close_tag(self) -> None:
+        from app.ui.components import load_theme_tag
+        result = load_theme_tag(self._CSS_PATH)
+        assert result is not None and result.endswith("</style>")
+
+    def test_contains_color_css_variables(self) -> None:
+        from app.ui.components import load_theme_tag
+        result = load_theme_tag(self._CSS_PATH)
+        assert result is not None
+        assert "--color-bg-page" in result
+        assert "--color-accent" in result
+        assert "--color-data-fill" in result
+
+    def test_returns_none_for_missing_file(self) -> None:
+        from app.ui.components import load_theme_tag
+        result = load_theme_tag(Path("/no/such/file/theme.css"))
+        assert result is None
 
 
 # ---------------------------------------------------------------------------

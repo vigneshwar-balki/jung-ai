@@ -1,12 +1,15 @@
 """
 Reusable Streamlit UI fragments for the JungAI app.
 
-result_label(label)
-    Renders the VoiceLabel as a styled H2 heading.
+build_style_tag(css)
+    Pure helper: wraps a CSS string in a <style> tag ready for injection.
+    No Streamlit dependency — importable and testable without a running server.
 
-confidence_bar(score, band, reason)
-    Renders a labelled progress bar for an archetype score plus the
-    confidence band name and its reason sentence as a caption.
+result_label(label)
+    Renders the VoiceLabel as a styled pill badge.
+
+confidence_bar(score, band, reason, *, rank)
+    Renders a custom HTML score bar for an archetype.
 
 phrase_excerpt(copy_text, spans)
     Renders the pasted copy as inline HTML with verified evidence phrases
@@ -19,11 +22,41 @@ Accessibility contract:
 """
 
 import html
+from pathlib import Path
 from string import ascii_uppercase
 
 import streamlit as st
 
 from jungai.schema import ConfidenceBand, EvidenceSpan, VoiceLabel
+
+
+# ---------------------------------------------------------------------------
+# build_style_tag — pure, no Streamlit dependency
+# ---------------------------------------------------------------------------
+
+
+def build_style_tag(css: str) -> str:
+    """Return css wrapped in a <style> tag, ready for st.markdown injection.
+
+    Pure function — no Streamlit calls, no I/O.  Callers (streamlit_app.py)
+    pass the result straight to st.markdown(..., unsafe_allow_html=True).
+
+    Keeping the string-building separate from the Streamlit call lets tests
+    verify the output format without mocking st.markdown.
+    """
+    return f"<style>{css}</style>"
+
+
+def load_theme_tag(css_path: Path) -> str | None:
+    """Read the CSS file at css_path and return it wrapped in a <style> tag.
+
+    Returns None when the file does not exist so the caller can skip the
+    injection gracefully rather than raising.
+    """
+    if not css_path.is_file():
+        return None
+    css = css_path.read_text(encoding="utf-8")
+    return build_style_tag(css)
 
 
 # ---------------------------------------------------------------------------

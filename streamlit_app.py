@@ -15,7 +15,13 @@ from pathlib import Path
 
 import streamlit as st
 
-from app.ui.components import confidence_bar, phrase_excerpt, result_label
+from app.ui.components import (
+    build_style_tag,
+    confidence_bar,
+    load_theme_tag,
+    phrase_excerpt,
+    result_label,
+)
 from jungai.client import AuthError, BudgetExceeded, RateLimited, get_client
 from jungai.limits import (
     DAILY_CAP,
@@ -541,11 +547,16 @@ def _screen_error() -> None:
 
 
 def _inject_theme() -> None:
-    """Load app/ui/theme.css and inject it into the Streamlit page once."""
+    """Load app/ui/theme.css and inject it into the Streamlit page once.
+
+    Uses load_theme_tag() (pure, tested) to build the <style> tag, then
+    passes it to st.markdown with unsafe_allow_html=True so the browser
+    receives a real <style> element rather than visible CSS text.
+    """
     css_path = Path(__file__).parent / "app" / "ui" / "theme.css"
-    if css_path.is_file():
-        css = css_path.read_text(encoding="utf-8")
-        st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+    tag = load_theme_tag(css_path)
+    if tag is not None:
+        st.markdown(tag, unsafe_allow_html=True)
 
 
 def main() -> None:
