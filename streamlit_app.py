@@ -407,17 +407,25 @@ def _screen_paste() -> None:
 def _screen_analyzing() -> None:
     _tool_header("analyzing")
 
-    # ARIA live region — announced immediately by screen readers (WCAG 4.1.3,
-    # design doc §11.5 "Analyzing screen announces progress through a polite
-    # live region").  The spinner text alone is not surfaced to assistive tech.
+    # ARIA live region — screen readers announce progress (WCAG 4.1.3).
     st.markdown(
         '<div role="status" aria-live="polite" aria-atomic="true" '
         'style="position:absolute;width:1px;height:1px;overflow:hidden;'
         'clip:rect(0,0,0,0);white-space:nowrap;">'
-        "Analyzing your copy. This takes about 15 seconds."
+        "Reading your copy against all 12 archetypes. About 10 seconds."
         "</div>",
         unsafe_allow_html=True,
     )
+
+    # Figma exact strings + expected wait
+    st.write("Reading your copy against all 12 archetypes")
+    st.caption("Comparing phrases to the reference data")
+    st.caption("Expected wait: about 10 seconds")
+
+    # Cancel link — returns to paste with copy preserved
+    if st.button("Cancel and edit my copy"):
+        st.session_state["screen"] = "paste"
+        st.rerun()
 
     request = AnalysisRequest(
         copy_text=st.session_state["copy_text"],
@@ -426,7 +434,7 @@ def _screen_analyzing() -> None:
         intended_archetype=st.session_state["intended_archetype"],
     )
 
-    with st.spinner("Scoring your copy against 12 archetypes…"):
+    with st.spinner("Reading your copy against all 12 archetypes…"):
         try:
             client = get_client()
             result = analyze(request, client)
