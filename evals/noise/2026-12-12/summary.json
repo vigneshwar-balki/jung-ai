@@ -1,0 +1,156 @@
+{
+  "schema_version": "noise_v1",
+  "total_brands": 12,
+  "total_readings": 108,
+  "total_triples": 1008,
+  "k1": {
+    "p50_lead_deviation": 6.0,
+    "p90_lead_deviation": 16.0,
+    "max_lead_deviation": 23,
+    "stability_pct": 77.8
+  },
+  "k3": {
+    "p50_lead_deviation": 5.0,
+    "p90_lead_deviation": 13.0,
+    "max_lead_deviation": 21,
+    "stability_pct": 88.4
+  },
+  "recommendation": {
+    "M_SINGLE": 13,
+    "basis": "ceil(P90 of k=3 lead-gap deviation across all brands and triples)"
+  },
+  "per_brand": [
+    {
+      "brand": "innocent drinks",
+      "readings_used": 9,
+      "ref_top": "Caregiver",
+      "ref_lead_gap": 33,
+      "k1_p90_deviation": 23.0,
+      "k1_stability_pct": 100.0,
+      "k3_triples": 84,
+      "k3_p90_deviation": 11.0,
+      "k3_stability_pct": 100.0
+    },
+    {
+      "brand": "IKEA",
+      "readings_used": 9,
+      "ref_top": "Magician",
+      "ref_lead_gap": 23,
+      "k1_p90_deviation": 19.0,
+      "k1_stability_pct": 88.9,
+      "k3_triples": 84,
+      "k3_p90_deviation": 10.0,
+      "k3_stability_pct": 100.0
+    },
+    {
+      "brand": "Adidas",
+      "readings_used": 9,
+      "ref_top": "Hero",
+      "ref_lead_gap": 49,
+      "k1_p90_deviation": 20.0,
+      "k1_stability_pct": 100.0,
+      "k3_triples": 84,
+      "k3_p90_deviation": 14.0,
+      "k3_stability_pct": 100.0
+    },
+    {
+      "brand": "Harley-Davidson",
+      "readings_used": 9,
+      "ref_top": "Everyman",
+      "ref_lead_gap": 5,
+      "k1_p90_deviation": 10.0,
+      "k1_stability_pct": 44.4,
+      "k3_triples": 84,
+      "k3_p90_deviation": 5.0,
+      "k3_stability_pct": 77.4
+    },
+    {
+      "brand": "Lonely Planet",
+      "readings_used": 9,
+      "ref_top": "Explorer",
+      "ref_lead_gap": 33,
+      "k1_p90_deviation": 16.0,
+      "k1_stability_pct": 100.0,
+      "k3_triples": 84,
+      "k3_p90_deviation": 13.0,
+      "k3_stability_pct": 100.0
+    },
+    {
+      "brand": "The Economist",
+      "readings_used": 9,
+      "ref_top": "Sage",
+      "ref_lead_gap": 63,
+      "k1_p90_deviation": 23.0,
+      "k1_stability_pct": 100.0,
+      "k3_triples": 84,
+      "k3_p90_deviation": 16.0,
+      "k3_stability_pct": 100.0
+    },
+    {
+      "brand": "OpenAI",
+      "readings_used": 9,
+      "ref_top": "Creator",
+      "ref_lead_gap": 23,
+      "k1_p90_deviation": 20.0,
+      "k1_stability_pct": 77.8,
+      "k3_triples": 84,
+      "k3_p90_deviation": 13.0,
+      "k3_stability_pct": 100.0
+    },
+    {
+      "brand": "Chanel",
+      "readings_used": 9,
+      "ref_top": "Lover",
+      "ref_lead_gap": 0,
+      "k1_p90_deviation": 20.0,
+      "k1_stability_pct": 44.4,
+      "k3_triples": 84,
+      "k3_p90_deviation": 16.0,
+      "k3_stability_pct": 54.8
+    },
+    {
+      "brand": "Ben & Jerry's",
+      "readings_used": 9,
+      "ref_top": "Caregiver",
+      "ref_lead_gap": 10,
+      "k1_p90_deviation": 7.0,
+      "k1_stability_pct": 66.7,
+      "k3_triples": 84,
+      "k3_p90_deviation": 7.0,
+      "k3_stability_pct": 72.6
+    },
+    {
+      "brand": "TOMS",
+      "readings_used": 9,
+      "ref_top": "Caregiver",
+      "ref_lead_gap": 56,
+      "k1_p90_deviation": 14.0,
+      "k1_stability_pct": 100.0,
+      "k3_triples": 84,
+      "k3_p90_deviation": 7.0,
+      "k3_stability_pct": 100.0
+    },
+    {
+      "brand": "Pinterest",
+      "readings_used": 9,
+      "ref_top": "Magician",
+      "ref_lead_gap": 18,
+      "k1_p90_deviation": 16.0,
+      "k1_stability_pct": 66.7,
+      "k3_triples": 84,
+      "k3_p90_deviation": 16.0,
+      "k3_stability_pct": 82.1
+    },
+    {
+      "brand": "Four Seasons",
+      "readings_used": 9,
+      "ref_top": "Caregiver",
+      "ref_lead_gap": 16,
+      "k1_p90_deviation": 14.0,
+      "k1_stability_pct": 44.4,
+      "k3_triples": 84,
+      "k3_p90_deviation": 16.0,
+      "k3_stability_pct": 73.8
+    }
+  ]
+}
