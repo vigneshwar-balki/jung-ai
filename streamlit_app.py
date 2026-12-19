@@ -38,6 +38,11 @@ from jungai.archetypes import ARCHETYPES
 from jungai.pipeline import AnalysisFailed, analyze
 from jungai.schema import AnalysisRequest, Archetype, ConfidenceBand, VoiceLabel
 
+# ---------------------------------------------------------------------------
+# Site URL placeholder — replace with real URL before launch.
+# ---------------------------------------------------------------------------
+_SITE_URL = "#"
+
 
 # ---------------------------------------------------------------------------
 # Shared daily counter — resets at midnight, shared across all sessions.
@@ -161,13 +166,39 @@ def _init() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Tool header — shared across all tool screens
+# ---------------------------------------------------------------------------
+
+_STEP_LABELS: dict[str, str] = {
+    "paste":      "Step 1 of 3: Paste",
+    "analyzing":  "Step 2 of 3: Analyzing",
+    "result":     "Step 3 of 3: Result",
+    "reference":  "Archetype reference",
+    "error":      "Step 1 of 3: Paste",
+}
+
+
+def _tool_header(screen: str) -> None:
+    """Render the Figma tool header: logo · step label · Back to site."""
+    step_label = _STEP_LABELS.get(screen, "")
+    # Single-row flex layout: left = logo+name, centre = step, right = back link.
+    st.markdown(
+        f'<div class="jungai-tool-header">'
+        f'  <span class="jungai-tool-header__brand">&#9711;&nbsp;JungAI</span>'
+        f'  <span class="jungai-tool-header__step">{html.escape(step_label)}</span>'
+        f'  <a class="jungai-tool-header__back" href="{_SITE_URL}">Back to site</a>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+
+# ---------------------------------------------------------------------------
 # Screen: paste
 # ---------------------------------------------------------------------------
 
 
 def _screen_paste() -> None:
-    st.title("Jung AI")
-    st.caption("Understand the archetypal voice in your brand copy.")
+    _tool_header("paste")
 
     whose_brand: str = st.radio(
         "Whose brand is this?",
@@ -303,7 +334,7 @@ def _screen_paste() -> None:
 
 
 def _screen_analyzing() -> None:
-    st.title("Jung AI")
+    _tool_header("analyzing")
 
     # ARIA live region — announced immediately by screen readers (WCAG 4.1.3,
     # design doc §11.5 "Analyzing screen announces progress through a polite
@@ -443,8 +474,7 @@ def _build_result_text(result) -> str:  # result: AnalysisResult
 
 def _screen_result() -> None:
     result = st.session_state["result"]
-
-    st.title("Jung AI — Result")
+    _tool_header("result")
 
     result_label(result.label)
 
@@ -582,6 +612,7 @@ def _screen_reference() -> None:
     motivation, motto and example brands.  A Back button returns the user
     to whichever screen linked here (paste or result).
     """
+    _tool_header("reference")
     st.title("The 12 Archetypes")
     st.caption(
         "Jungian brand archetypes — based on Margaret Mark and Carol Pearson, "
@@ -622,7 +653,7 @@ def _screen_reference() -> None:
 
 
 def _screen_error() -> None:
-    st.title("Jung AI")
+    _tool_header("error")
     msg = st.session_state.get("error_msg") or "Something went wrong. Please try again."
     st.error(msg)
 
