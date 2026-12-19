@@ -521,32 +521,31 @@ def _screen_result() -> None:
     # --- Archetype wheel — all 12 scores, fixed spoke order ---
     archetype_wheel(result.scores, primary.archetype, secondary.archetype)
 
-    # --- Intended archetype comparison ---
+    # --- Intended archetype comparison (collapsible on phone) ---
     if result.intended_match is not None:
         intended = st.session_state["intended_archetype"]
-        st.divider()
-        if result.intended_match == "match":
-            st.success(
-                f"Your copy expresses **{intended.value}** as intended — "
-                f"it matches the primary voice."
-            )
-        elif result.intended_match == "secondary":
-            st.info(
-                f"**{intended.value}** is present as the secondary voice, "
-                f"but **{primary.archetype.value}** leads."
-            )
-        else:
-            st.warning(
-                f"**{intended.value}** wasn't detected. "
-                f"The dominant voice is **{primary.archetype.value}**."
-            )
+        with st.expander("Compared with intended archetype", expanded=True):
+            if result.intended_match == "match":
+                st.success(
+                    f"Your copy expresses **{intended.value}** as intended — "
+                    f"it matches the primary voice."
+                )
+            elif result.intended_match == "secondary":
+                st.info(
+                    f"**{intended.value}** is present as the secondary voice, "
+                    f"but **{primary.archetype.value}** leads."
+                )
+            else:
+                st.warning(
+                    f"**{intended.value}** wasn't detected. "
+                    f"The dominant voice is **{primary.archetype.value}**."
+                )
 
-    # --- Phrase excerpt with marked evidence ---
+    # --- Phrase excerpt with marked evidence (collapsible on phone) ---
     all_spans = list(primary.evidence) + list(secondary.evidence)
     if all_spans:
-        st.divider()
-        st.subheader("Evidence in your copy")
-        phrase_excerpt(st.session_state["copy_text"], all_spans)
+        with st.expander("Evidence in your copy", expanded=True):
+            phrase_excerpt(st.session_state["copy_text"], all_spans)
 
     # --- Dropped evidence footnote ---
     if result.dropped_evidence > 0:

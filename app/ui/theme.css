@@ -164,17 +164,32 @@ html, body, [class*="css"] {
 }
 
 /* -------------------------------------------------------------------------
- * Selectbox — square corners
+ * Selectbox — square corners + Inter font
  *
- * Streamlit 1.68 uses React Aria for the selectbox (not BaseWeb), and the
- * trigger container has no data-testid.  Emotion-generated classes always
- * start with "st-emotion-cache-" — that prefix is stable across builds and
- * is the best hook available.  Scoped under data-testid="stSelectbox" so
- * this only affects the selectbox, not any other emotion-styled element.
+ * Streamlit 1.68 uses React Aria for the selectbox (not BaseWeb).  The
+ * trigger container carries an emotion-cache class (stable "st-emotion-cache-"
+ * prefix).  We also target the native button, combobox role, and option list
+ * so the font applies to both the trigger and the dropdown panel.
  * ------------------------------------------------------------------------- */
 
-[data-testid="stSelectbox"] [class*="st-emotion-cache"] {
+[data-testid="stSelectbox"] [class*="st-emotion-cache"],
+[data-testid="stSelectbox"] button,
+[data-testid="stSelectbox"] [role="combobox"],
+[data-testid="stSelectbox"] [role="option"],
+[data-testid="stSelectbox"] [role="listbox"] {
   border-radius: 0 !important;
+  font-family: var(--font-family) !important;
+}
+
+/* Radio button labels */
+[data-testid="stRadio"] label {
+  font-family: var(--font-family) !important;
+}
+
+/* Widget labels (st.text_input, st.selectbox, st.radio etc.) */
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] label {
+  font-family: var(--font-family) !important;
 }
 
 /* -------------------------------------------------------------------------
