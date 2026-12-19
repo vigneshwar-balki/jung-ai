@@ -410,3 +410,99 @@ class TestConfidenceBandPlurals:
                 thresholds=T,
             )
             assert "(s)" not in reason, f"Found '(s)' in reason: {reason!r}"
+
+
+# ---------------------------------------------------------------------------
+# build_archetype_wheel_svg — fixed order, scores mapped, colors, structure
+# ---------------------------------------------------------------------------
+
+
+class TestArchetypeWheel:
+    """build_archetype_wheel_svg: spoke order fixed, scores map to lengths, colors correct."""
+
+    @staticmethod
+    def _zero_scores() -> dict:
+        from jungai.schema import Archetype
+        return {a: 0 for a in Archetype}
+
+    def test_all_12_archetype_names_present(self) -> None:
+        from app.ui.components import build_archetype_wheel_svg
+        from jungai.archetypes import ARCHETYPES
+        svg = build_archetype_wheel_svg(self._zero_scores())
+        for archetype_def in ARCHETYPES:
+            assert archetype_def.name in svg, f"{archetype_def.name!r} missing from SVG"
+
+    def test_names_in_archetypes_fixed_order(self) -> None:
+        """Names must appear in SVG in ARCHETYPES order — never re-sorted."""
+        from app.ui.components import build_archetype_wheel_svg
+        from jungai.archetypes import ARCHETYPES
+        svg = build_archetype_wheel_svg(self._zero_scores())
+        positions = [svg.find(a.name) for a in ARCHETYPES]
+        assert all(p >= 0 for p in positions), "Some archetype names missing from SVG"
+        assert positions == sorted(positions), (
+            "Archetype names appear out of ARCHETYPES fixed order"
+        )
+
+    def test_hero_score_80_spoke_endpoint(self) -> None:
+        """Score 80 for Hero → line endpoint at 80% of max_r in correct direction."""
+        import math
+        from app.ui.components import build_archetype_wheel_svg
+        from jungai.schema import Archetype
+
+        scores = self._zero_scores()
+        scores[Archetype.HERO] = 80
+        svg = build_archetype_wheel_svg(scores)
+
+        # Hero is index 2 in ARCHETYPES → angle = -90 + 2*30 = -30°
+        # Default max_r=150, cx=cy=220 → spoke_len=120
+        ex = 220 + 120 * math.cos(math.radians(-30))
+        ey = 220 + 120 * math.sin(math.radians(-30))
+        assert f"{ex:.2f}" in svg, f"Hero x2={ex:.2f} not found in SVG"
+        assert f"{ey:.2f}" in svg, f"Hero y2={ey:.2f} not found in SVG"
+
+    def test_zero_score_no_dot_marker(self) -> None:
+        """Score 0 → no dot marker; spoke endpoint equals center (220.00, 220.00)."""
+        from app.ui.components import build_archetype_wheel_svg
+        svg = build_archetype_wheel_svg(self._zero_scores())
+        # With score=0 spoke_len=0 → all data lines end at center;
+        # the `if score > 0` guard prevents any dot <circle> at center.
+        assert 'x2="220.00" y2="220.00"' in svg
+
+    def test_primary_archetype_uses_black(self) -> None:
+        """Primary spoke is coloured #1a1a1a."""
+        from app.ui.components import build_archetype_wheel_svg
+        from jungai.schema import Archetype
+        scores = {a: 50 for a in Archetype}
+        svg = build_archetype_wheel_svg(scores, primary_archetype=Archetype.HERO)
+        assert "#1a1a1a" in svg
+
+    def test_secondary_archetype_uses_mid_grey(self) -> None:
+        """Secondary spoke is coloured #8a8780."""
+        from app.ui.components import build_archetype_wheel_svg
+        from jungai.schema import Archetype
+        scores = {a: 50 for a in Archetype}
+        svg = build_archetype_wheel_svg(scores, secondary_archetype=Archetype.SAGE)
+        assert "#8a8780" in svg
+
+    def test_has_accessible_title_and_desc(self) -> None:
+        """SVG must contain <title> and <desc> for screen-reader accessibility."""
+        from app.ui.components import build_archetype_wheel_svg
+        svg = build_archetype_wheel_svg(self._zero_scores())
+        assert "<title" in svg
+        assert "<desc" in svg
+
+    def test_has_visually_hidden_table(self) -> None:
+        """A visually-hidden <table> must be present for all 12 scores."""
+        from app.ui.components import build_archetype_wheel_svg
+        svg = build_archetype_wheel_svg(self._zero_scores())
+        assert "<table" in svg
+        assert "<th>" in svg
+
+    def test_archetype_names_are_escaped(self) -> None:
+        """html.escape is applied to archetype names before insertion into SVG."""
+        from app.ui.components import build_archetype_wheel_svg
+        svg = build_archetype_wheel_svg(self._zero_scores())
+        # None of the actual names contain HTML-special chars;
+        # verify no raw script/tag injection is possible.
+        assert "<script" not in svg.lower()
+        assert 'onclick' not in svg

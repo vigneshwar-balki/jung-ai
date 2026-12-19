@@ -23,13 +23,15 @@ Accessibility contract:
 
 import html
 import json
+import math
 import re
 from pathlib import Path
 from string import ascii_uppercase
 
 import streamlit as st
 
-from jungai.schema import ConfidenceBand, EvidenceSpan, VoiceLabel
+from jungai.archetypes import ARCHETYPES
+from jungai.schema import Archetype, ConfidenceBand, EvidenceSpan, VoiceLabel
 
 
 # ---------------------------------------------------------------------------
@@ -305,3 +307,156 @@ def copy_to_clipboard(text: str, label: str = "Copy results") -> None:
         "</script></body></html>"
     )
     _components.html(snippet, height=44)
+
+
+# ---------------------------------------------------------------------------
+# build_archetype_wheel_svg / archetype_wheel
+# ---------------------------------------------------------------------------
+
+
+def build_archetype_wheel_svg(
+    scores: dict,
+    primary_archetype: "Archetype | None" = None,
+    secondary_archetype: "Archetype | None" = None,
+    *,
+    max_r: int = 150,
+    label_r: int = 182,
+    cx: int = 220,
+    cy: int = 220,
+) -> str:
+    """Build an inline SVG archetype wheel (radar/spoke chart).
+
+    Pure function — no Streamlit dependency.
+
+    Spokes follow the ARCHETYPES fixed order and are never re-sorted.
+    Spoke length = max_r * score / 100.
+    Primary archetype → #1a1a1a, secondary → #8a8780, others → #d9d6cf.
+    Labels on every spoke.  Accessible via <title>/<desc> and a visually-
+    hidden table of all 12 scores.  Scales to 100% width on mobile via
+    width="100%" on the SVG root.
+
+    Returns an HTML string: a positioned <div> containing the SVG and the
+    hidden table.
+    """
+    n = len(ARCHETYPES)
+    vw = cx * 2   # 440
+    vh = cy * 2   # 440
+
+    # Concentric reference rings at 25 / 50 / 75 / 100 % of max_r.
+    rings: list[str] = []
+    for pct in [25, 50, 75, 100]:
+        r = max_r * pct / 100
+        stroke_col = "#1a1a1a" if pct == 100 else "#d9d6cf"
+        sw = "0.75" if pct == 100 else "0.5"
+        rings.append(
+            f'<circle cx="{cx}" cy="{cy}" r="{r:.1f}" '
+            f'fill="none" stroke="{stroke_col}" stroke-width="{sw}"/>'
+        )
+
+    # Spoke axis guide-lines (full max_r length, very light, drawn first).
+    axes: list[str] = []
+    for i in range(n):
+        angle_rad = math.radians(-90 + i * 360 / n)
+        ax = cx + max_r * math.cos(angle_rad)
+        ay = cy + max_r * math.sin(angle_rad)
+        axes.append(
+            f'<line x1="{cx}" y1="{cy}" x2="{ax:.2f}" y2="{ay:.2f}" '
+            f'stroke="#ece9e3" stroke-width="0.5"/>'
+        )
+
+    spokes: list[str] = []
+    labels_svg: list[str] = []
+    table_rows: list[str] = []
+
+    for i, archetype_def in enumerate(ARCHETYPES):
+        try:
+            arch_enum = Archetype(archetype_def.name)
+        except ValueError:
+            continue
+
+        score = max(0, min(100, scores.get(arch_enum, 0)))
+        angle_rad = math.radians(-90 + i * 360 / n)
+
+        if primary_archetype is not None and arch_enum == primary_archetype:
+            stroke_col, sw, dot_r = "#1a1a1a", "3", "4"
+        elif secondary_archetype is not None and arch_enum == secondary_archetype:
+            stroke_col, sw, dot_r = "#8a8780", "2", "3"
+        else:
+            stroke_col, sw, dot_r = "#d9d6cf", "1.5", "2.5"
+
+        spoke_len = max_r * score / 100
+        ex = cx + spoke_len * math.cos(angle_rad)
+        ey = cy + spoke_len * math.sin(angle_rad)
+
+        spokes.append(
+            f'<line x1="{cx}" y1="{cy}" x2="{ex:.2f}" y2="{ey:.2f}" '
+            f'stroke="{stroke_col}" stroke-width="{sw}" stroke-linecap="round"/>'
+        )
+        if score > 0:
+            spokes.append(
+                f'<circle cx="{ex:.2f}" cy="{ey:.2f}" r="{dot_r}" '
+                f'fill="{stroke_col}"/>'
+            )
+
+        # Label: text-anchor depends on which side of the wheel.
+        lx = cx + label_r * math.cos(angle_rad)
+        ly = cy + label_r * math.sin(angle_rad)
+        cos_a = math.cos(angle_rad)
+        anchor = "start" if cos_a > 0.15 else ("end" if cos_a < -0.15 else "middle")
+        name_safe = html.escape(archetype_def.name)
+
+        labels_svg.append(
+            f'<text x="{lx:.2f}" y="{ly:.2f}" '
+            f'font-family="Inter, system-ui, sans-serif" font-size="11" '
+            f'fill="#4a4a4a" text-anchor="{anchor}" dominant-baseline="middle">'
+            f'{name_safe}'
+            f'</text>'
+        )
+
+        table_rows.append(
+            f'<tr><td>{name_safe}</td>'
+            f'<td>{html.escape(str(score))}</td></tr>'
+        )
+
+    svg_body = "".join(rings) + "".join(axes) + "".join(spokes) + "".join(labels_svg)
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {vw} {vh}" '
+        f'width="100%" style="max-width:{vw}px;display:block;" '
+        f'role="img" aria-labelledby="jungai-wheel-title" '
+        f'aria-describedby="jungai-wheel-desc">'
+        f'<title id="jungai-wheel-title">Archetype voice wheel</title>'
+        f'<desc id="jungai-wheel-desc">Radar chart of all 12 archetype scores. '
+        f'Primary archetype shown in black, secondary in grey.</desc>'
+        + svg_body
+        + '</svg>'
+    )
+
+    # Visually-hidden table: provides all 12 scores to screen readers.
+    hidden_table = (
+        '<table aria-label="Archetype scores" '
+        'style="position:absolute;width:1px;height:1px;overflow:hidden;'
+        'clip:rect(0,0,0,0);white-space:nowrap;border:0;">'
+        '<thead><tr><th>Archetype</th><th>Score out of 100</th></tr></thead>'
+        '<tbody>'
+        + "".join(table_rows)
+        + '</tbody></table>'
+    )
+
+    return (
+        '<div style="position:relative;margin:16px 0;">'
+        + svg
+        + hidden_table
+        + '</div>'
+    )
+
+
+def archetype_wheel(
+    scores: dict,
+    primary_archetype: "Archetype | None" = None,
+    secondary_archetype: "Archetype | None" = None,
+) -> None:
+    """Render the archetype voice wheel on the result screen."""
+    st.markdown(
+        build_archetype_wheel_svg(scores, primary_archetype, secondary_archetype),
+        unsafe_allow_html=True,
+    )

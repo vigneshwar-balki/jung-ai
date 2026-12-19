@@ -16,6 +16,7 @@ from pathlib import Path
 import streamlit as st
 
 from app.ui.components import (
+    archetype_wheel,
     build_style_tag,
     confidence_bar,
     copy_to_clipboard,
@@ -492,6 +493,7 @@ def _screen_result() -> None:
             with col:
                 st.subheader(arch.value)
                 confidence_bar(result.scores[arch], rank=rank_name)
+        archetype_wheel(result.scores, primary.archetype, secondary.archetype)
         st.info(
             "Several archetypal voices compete in this copy — no single voice leads "
             "clearly. Consider focusing your message around one primary archetype "
@@ -515,6 +517,9 @@ def _screen_result() -> None:
         st.subheader(f"Secondary: {secondary.archetype.value}")
         confidence_bar(secondary.score, rank="secondary")
         st.write(secondary.rationale)
+
+    # --- Archetype wheel — all 12 scores, fixed spoke order ---
+    archetype_wheel(result.scores, primary.archetype, secondary.archetype)
 
     # --- Intended archetype comparison ---
     if result.intended_match is not None:
