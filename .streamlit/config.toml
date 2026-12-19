@@ -11,5 +11,13 @@ textColor = "#1a1a1a"
 font        = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap, sans-serif"
 headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap, sans-serif"
 
+# Type scale — design doc §11: h1 44px/700, h2 36px/700, h3 20px/600.
+# Line-heights (1.15 / 1.2 / 1.35) are set via theme.css injection since
+# Streamlit config does not expose a lineHeight option.
+baseFontSize        = 16
+baseFontWeight      = 400
+headingFontSizes    = ["2.75rem", "2.25rem", "1.25rem"]   # 44 / 36 / 20 px
+headingFontWeights  = [700, 700, 600]
+
 [browser]
 gatherUsageStats = false

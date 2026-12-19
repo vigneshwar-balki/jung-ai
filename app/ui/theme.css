@@ -67,12 +67,40 @@
 }
 
 /* -------------------------------------------------------------------------
- * Base — font
+ * Base — font + type scale (design doc §11)
+ *
+ * Font sizes and weights for h1–h3 are set in config.toml via
+ * headingFontSizes / headingFontWeights.  Line-heights cannot be set there,
+ * so they are overridden here.  Label (14px/600) and caption (13px) overrides
+ * target Streamlit's widget-label and caption containers.
  * ------------------------------------------------------------------------- */
 
 html, body, [class*="css"] {
   font-family: var(--font-family) !important;
   color: var(--color-text-primary);
+}
+
+/* Heading line-heights */
+h1 { line-height: 1.15 !important; }
+h2 { line-height: 1.20 !important; }
+h3 { line-height: 1.35 !important; }
+
+/* Body line-height */
+p { line-height: 1.55; }
+
+/* Labels — 14px / 600 */
+[data-testid="stWidgetLabel"] p,
+[data-testid="stWidgetLabel"] label {
+  font-size: 0.875rem !important;    /* 14px */
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+}
+
+/* Captions — 13px */
+[data-testid="stCaptionContainer"] p,
+[data-testid="stCaptionContainer"] span {
+  font-size: 0.8125rem !important;   /* 13px */
+  line-height: 1.5 !important;
 }
 
 /* -------------------------------------------------------------------------
