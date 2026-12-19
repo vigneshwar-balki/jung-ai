@@ -818,7 +818,8 @@ def _screen_result() -> None:
     st.divider()
     act_col, copy_col, alt_col = st.columns([3, 2, 2])
     with act_col:
-        if st.button("Analyze more copy", type="primary"):
+        if st.button("Analyze more copy", type="primary",
+                     use_container_width=True):
             st.session_state["screen"] = "paste"
             st.rerun()
     with copy_col:
@@ -827,12 +828,14 @@ def _screen_result() -> None:
         # "See a Mixed result" on Single, "See a Single result" on Mixed
         if result.label == VoiceLabel.SINGLE:
             st.button("See a Mixed result", disabled=True,
+                      use_container_width=True,
                       help="Run a Mixed-voice sample to see how Mixed looks.")
         elif result.label == VoiceLabel.MIXED:
             st.button("See a Single result", disabled=True,
+                      use_container_width=True,
                       help="Run a Single-voice sample to see how Single looks.")
         else:
-            if st.button("Revise and re-test"):
+            if st.button("Revise and re-test", use_container_width=True):
                 st.session_state["screen"] = "paste"
                 st.rerun()
 

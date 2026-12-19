@@ -273,14 +273,15 @@ def copy_to_clipboard(text: str, label: str = "Copy results") -> None:
     snippet = (
         "<!DOCTYPE html><html><head><style>"
         "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap');"
-        "body{margin:0;padding:4px 0;}"
+        "body{margin:0;padding:0;display:flex;align-items:center;height:38px;}"
         "#jung-copy-btn{"
         "font-family:'Inter',system-ui,sans-serif;"
         "font-size:14px;font-weight:600;"
         "padding:6px 16px;"
+        "height:38px;box-sizing:border-box;"
         "background:#ffffff;color:#1a1a1a;"
         "border:1px solid #1a1a1a;border-radius:0;"
-        "cursor:pointer;"
+        "cursor:pointer;white-space:nowrap;"
         "}"
         "#jung-copy-btn:hover{background:#f7f5f0;}"
         "</style></head><body>"
@@ -306,7 +307,7 @@ def copy_to_clipboard(text: str, label: str = "Copy results") -> None:
         "}"
         "</script></body></html>"
     )
-    _components.html(snippet, height=44)
+    _components.html(snippet, height=38)
 
 
 # ---------------------------------------------------------------------------
