@@ -704,7 +704,9 @@ def _screen_result() -> None:
             st.write(result.label_reason)
             _confidence_line(result.confidence, result.confidence_reason)
             confidence_bar(primary.score, result.confidence, result.confidence_reason)
-            st.write(primary.rationale)
+            # "Why" — collapsible on phone, open on desktop
+            with st.expander("Why", expanded=True):
+                st.write(primary.rationale)
 
             st.markdown(f"**Second: {secondary.archetype.value}**")
             st.caption(_ARCH_MOTIVATION.get(secondary.archetype.value, ""))
