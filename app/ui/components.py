@@ -30,11 +30,26 @@ from jungai.schema import ConfidenceBand, EvidenceSpan, VoiceLabel
 # result_label
 # ---------------------------------------------------------------------------
 
+_LABEL_CSS_CLASS: dict[VoiceLabel, str] = {
+    VoiceLabel.SINGLE: "jungai-label--single",
+    VoiceLabel.MIXED: "jungai-label--mixed",
+    VoiceLabel.CONFUSED: "jungai-label--confused",
+    VoiceLabel.NOT_ENOUGH_SIGNAL: "jungai-label--not-enough-signal",
+}
+
 
 def result_label(label: VoiceLabel) -> None:
-    """Render the voice label as an H2 heading."""
+    """Render the voice label as a styled pill badge.
+
+    Uses CSS classes defined in app/ui/theme.css — four variants:
+    Single (inverse fill), Mixed (outline), Confused (muted), Not enough signal (muted).
+    Text is ARIA role="status" so screen readers announce the result.
+    """
+    css_class = _LABEL_CSS_CLASS.get(label, "jungai-label--confused")
     st.markdown(
-        f"<h2>{html.escape(label.value)}</h2>",
+        f'<p><span class="jungai-label {html.escape(css_class)}" role="status">'
+        f"{html.escape(label.value)}"
+        f"</span></p>",
         unsafe_allow_html=True,
     )
 
