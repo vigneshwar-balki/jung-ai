@@ -110,6 +110,33 @@ _SAMPLE_SHORT = (
 
 
 # ---------------------------------------------------------------------------
+# Copy type options — depend on whose_brand (PRD §4.1).
+# Personal track: six personal-brand contexts.
+# Organization track: five brand contexts.
+# Sample buttons set a matching option so the selectbox always shows a
+# valid value after the sample is loaded.
+# ---------------------------------------------------------------------------
+
+_COPY_TYPE_OPTIONS: dict[str, list[str]] = {
+    "personal": [
+        "LinkedIn headline",
+        "LinkedIn About",
+        "Résumé summary",
+        "Portfolio bio",
+        "Cover letter",
+        "Social post",
+    ],
+    "organization": [
+        "Website",
+        "Ad",
+        "Social post",
+        "Mission statement",
+        "Email",
+    ],
+}
+
+
+# ---------------------------------------------------------------------------
 # Session state initialisation
 # ---------------------------------------------------------------------------
 
@@ -148,10 +175,13 @@ def _screen_paste() -> None:
         horizontal=True,
     )
 
-    copy_type: str = st.text_input(
+    _ct_options = _COPY_TYPE_OPTIONS[whose_brand]
+    _ct_current = st.session_state["copy_type"]
+    _ct_idx = _ct_options.index(_ct_current) if _ct_current in _ct_options else 0
+    copy_type: str = st.selectbox(
         "Copy type",
-        value=st.session_state["copy_type"],
-        placeholder="e.g. homepage hero, LinkedIn About, tagline",
+        options=_ct_options,
+        index=_ct_idx,
         help="Gives the model context about the channel.",
     )
 
@@ -179,22 +209,26 @@ def _screen_paste() -> None:
     s_col1, s_col2, s_col3, s_col4 = st.columns(4)
     if s_col1.button("Maya's copy", help="Brand consultant pitch — expected: Single or Mixed"):
         st.session_state["copy_text"] = _SAMPLE_MAYA
-        st.session_state["copy_type"] = "consulting brand copy"
+        st.session_state["whose_brand"] = "personal"
+        st.session_state["copy_type"] = "Portfolio bio"
         st.rerun()
     if s_col2.button("Single voice", help="Outdoor gear brand — expected: Single → Explorer"):
         st.session_state["copy_text"] = _SAMPLE_SINGLE
-        st.session_state["copy_type"] = "product page"
+        st.session_state["whose_brand"] = "organization"
+        st.session_state["copy_type"] = "Website"
         st.rerun()
     if s_col3.button("Mixed voices", help="Fitness-tech brand — expected: Mixed → Hero + Magician"):
         st.session_state["copy_text"] = _SAMPLE_MIXED
-        st.session_state["copy_type"] = "homepage hero"
+        st.session_state["whose_brand"] = "organization"
+        st.session_state["copy_type"] = "Website"
         st.rerun()
     if s_col4.button(
         "Not enough signal",
         help="Returns policy snippet (< 40 words) — expected: Not enough signal",
     ):
         st.session_state["copy_text"] = _SAMPLE_SHORT
-        st.session_state["copy_type"] = "returns policy"
+        st.session_state["whose_brand"] = "organization"
+        st.session_state["copy_type"] = "Website"
         st.rerun()
 
     copy_text: str = st.text_area(
