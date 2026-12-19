@@ -2,37 +2,37 @@
   <title id="logo-title">JungAI</title>
   <!--
     Full logo: voice-wheel mark (48×48 area) + wordmark "JungAI".
-    Mark: 12 spokes from centre, white hub ring on top; see logo-mark.svg for detail.
-    Wordmark: Inter 500, 22px, #1A1A1A, vertically centred at y=24.
+    Mark: see logo-mark.svg for spoke detail.
+    Wordmark: Inter 500, 22px, #1A1A1A, vertically centred.
   -->
 
-  <!-- 0  Innocent  — 12 o'clock, r=12 -->
-  <line x1="24" y1="24" x2="24.00" y2="12.00" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="square"/>
-  <!-- 1  Everyman  —  1 o'clock, r=9 -->
-  <line x1="24" y1="24" x2="28.50" y2="16.21" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="square"/>
+  <!-- 0  Innocent  — 12 o'clock, r=9 -->
+  <line x1="24" y1="24" x2="24.00" y2="15.00" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/>
+  <!-- 1  Everyman  —  1 o'clock, r=7 -->
+  <line x1="24" y1="24" x2="27.50" y2="17.94" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/>
   <!-- 2  Hero      —  2 o'clock, r=18 -->
-  <line x1="24" y1="24" x2="39.59" y2="15.00" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="square"/>
-  <!-- 3  Rebel     —  3 o'clock, r=12 -->
-  <line x1="24" y1="24" x2="36.00" y2="24.00" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="square"/>
+  <line x1="24" y1="24" x2="39.59" y2="15.00" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/>
+  <!-- 3  Rebel     —  3 o'clock, r=10 -->
+  <line x1="24" y1="24" x2="34.00" y2="24.00" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/>
   <!-- 4  Explorer  — 4–5 o'clock, r=16 -->
-  <line x1="24" y1="24" x2="37.86" y2="32.00" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="square"/>
-  <!-- 5  Sage      —  5 o'clock, r=9 -->
-  <line x1="24" y1="24" x2="28.50" y2="31.79" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="square"/>
-  <!-- 6  Magician  —  6 o'clock, r=14 -->
-  <line x1="24" y1="24" x2="24.00" y2="38.00" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="square"/>
-  <!-- 7  Lover     — 7–8 o'clock, r=23 · ACCENT (red) · LONGEST -->
-  <line x1="24" y1="24" x2="12.50" y2="43.92" stroke="#7A0000" stroke-width="2.5" stroke-linecap="square"/>
-  <!-- 8  Jester    —  8 o'clock, r=12 -->
-  <line x1="24" y1="24" x2="13.61" y2="30.00" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="square"/>
-  <!-- 9  Caregiver —  9 o'clock, r=9 -->
-  <line x1="24" y1="24" x2="15.00" y2="24.00" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="square"/>
-  <!-- 10 Creator   — 10 o'clock, r=16 -->
-  <line x1="24" y1="24" x2="10.14" y2="16.00" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="square"/>
-  <!-- 11 Ruler     — 11 o'clock, r=11 -->
-  <line x1="24" y1="24" x2="18.50" y2="14.47" stroke="#1A1A1A" stroke-width="2.5" stroke-linecap="square"/>
+  <line x1="24" y1="24" x2="37.86" y2="32.00" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/>
+  <!-- 5  Sage      —  5 o'clock, r=7 -->
+  <line x1="24" y1="24" x2="27.50" y2="30.06" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/>
+  <!-- 6  Magician  —  6 o'clock, r=13 -->
+  <line x1="24" y1="24" x2="24.00" y2="37.00" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/>
+  <!-- 7  Lover     — 7–8 o'clock, r=22 · ACCENT (red) · LONGEST -->
+  <line x1="24" y1="24" x2="13.00" y2="43.05" stroke="#7A0000" stroke-width="3" stroke-linecap="square"/>
+  <!-- 8  Jester    —  8 o'clock, r=10 -->
+  <line x1="24" y1="24" x2="15.34" y2="29.00" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/>
+  <!-- 9  Caregiver —  9 o'clock, r=7 -->
+  <line x1="24" y1="24" x2="17.00" y2="24.00" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/>
+  <!-- 10 Creator   — 10 o'clock, r=14 -->
+  <line x1="24" y1="24" x2="11.88" y2="17.00" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/>
+  <!-- 11 Ruler     — 11 o'clock, r=9 -->
+  <line x1="24" y1="24" x2="19.50" y2="16.21" stroke="#1A1A1A" stroke-width="3" stroke-linecap="square"/>
 
   <!-- Hub ring -->
-  <circle cx="24" cy="24" r="4.5" fill="white" stroke="#1A1A1A" stroke-width="2"/>
+  <circle cx="24" cy="24" r="5" fill="white" stroke="#1A1A1A" stroke-width="2.5"/>
 
   <!-- Wordmark -->
   <text
