@@ -174,22 +174,27 @@ def _screen_paste() -> None:
     intended_archetype: Archetype | None = archetype_options[intended_sel]
 
     # --- Sample copy buttons ---
+    # Each sample also sets copy_type so the prompt has sensible context.
     st.caption("Try a sample:")
     s_col1, s_col2, s_col3, s_col4 = st.columns(4)
     if s_col1.button("Maya's copy", help="Brand consultant pitch — expected: Single or Mixed"):
         st.session_state["copy_text"] = _SAMPLE_MAYA
+        st.session_state["copy_type"] = "consulting brand copy"
         st.rerun()
     if s_col2.button("Single voice", help="Outdoor gear brand — expected: Single → Explorer"):
         st.session_state["copy_text"] = _SAMPLE_SINGLE
+        st.session_state["copy_type"] = "product page"
         st.rerun()
     if s_col3.button("Mixed voices", help="Fitness-tech brand — expected: Mixed → Hero + Magician"):
         st.session_state["copy_text"] = _SAMPLE_MIXED
+        st.session_state["copy_type"] = "homepage hero"
         st.rerun()
     if s_col4.button(
         "Not enough signal",
         help="Returns policy snippet (< 40 words) — expected: Not enough signal",
     ):
         st.session_state["copy_text"] = _SAMPLE_SHORT
+        st.session_state["copy_type"] = "returns policy"
         st.rerun()
 
     copy_text: str = st.text_area(
@@ -242,7 +247,7 @@ def _screen_paste() -> None:
                     "screen": "analyzing",
                     "copy_text": copy_text,
                     "whose_brand": whose_brand,
-                    "copy_type": copy_type or "unspecified",
+                    "copy_type": copy_type,
                     "intended_archetype": intended_archetype,
                     "error_msg": None,
                     "result": None,
@@ -279,7 +284,7 @@ def _screen_analyzing() -> None:
     request = AnalysisRequest(
         copy_text=st.session_state["copy_text"],
         whose_brand=st.session_state["whose_brand"],
-        copy_type=st.session_state["copy_type"] or "unspecified",
+        copy_type=st.session_state["copy_type"],
         intended_archetype=st.session_state["intended_archetype"],
     )
 

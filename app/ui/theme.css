@@ -77,96 +77,112 @@ html, body, [class*="css"] {
 
 /* -------------------------------------------------------------------------
  * Buttons — square corners, inverse fill for primary
+ *
+ * Streamlit 1.68 sets data-testid="stBaseButton-{kind}" on the <button>
+ * element itself (verified from BaseButton.Cgm4HJVd.js).  The old
+ * .stButton > button[kind="primary"] selector targeted a React prop that
+ * never reaches the DOM; this selector is correct and stable.
  * ------------------------------------------------------------------------- */
 
-.stButton > button {
-  border-radius: var(--radius-sm) !important;
+[data-testid="stBaseButton-primary"],
+[data-testid="stBaseButton-secondary"],
+[data-testid="stBaseButton-tertiary"] {
+  border-radius: 0 !important;
   font-family: var(--font-family) !important;
   font-size: var(--font-size-label) !important;
   font-weight: 600 !important;
 }
 
-/* Primary button: inverse fill */
-.stButton > button[kind="primary"],
-.stButton > button[data-testid*="primary"] {
+[data-testid="stBaseButton-primary"] {
   background-color: var(--color-bg-inverse) !important;
   color: var(--color-text-inverse) !important;
   border: 1px solid var(--color-bg-inverse) !important;
 }
 
-.stButton > button[kind="primary"]:hover,
-.stButton > button[data-testid*="primary"]:hover {
+[data-testid="stBaseButton-primary"]:hover {
   background-color: #333333 !important;
   border-color: #333333 !important;
 }
 
-/* Secondary button */
-.stButton > button[kind="secondary"],
-.stButton > button:not([kind="primary"]) {
+[data-testid="stBaseButton-secondary"],
+[data-testid="stBaseButton-tertiary"] {
   background-color: var(--color-bg-page) !important;
   color: var(--color-text-primary) !important;
   border: 1px solid var(--color-border-strong) !important;
 }
 
-/* Focus rings — visible on all interactive elements */
-.stButton > button:focus-visible,
-.stTextInput > div > div > input:focus-visible,
-.stTextArea > div > div > textarea:focus-visible,
-.stSelectbox > div > div > div:focus-visible {
+/* Focus rings on buttons */
+[data-testid="stBaseButton-primary"]:focus-visible,
+[data-testid="stBaseButton-secondary"]:focus-visible,
+[data-testid="stBaseButton-tertiary"]:focus-visible {
   outline: 2px solid var(--color-border-strong) !important;
   outline-offset: 2px !important;
   box-shadow: none !important;
 }
 
 /* -------------------------------------------------------------------------
- * Inputs — square corners, border-strong for 3:1 contrast (WCAG 1.4.11)
+ * Text inputs — square corners, border-strong for 3:1 contrast (WCAG 1.4.11)
+ *
+ * Streamlit 1.68 wraps the native <input> in a styled div that carries the
+ * visible border and border-radius.  That wrapper has
+ * data-testid="stTextInputRootElement" (verified from TextInput.D7-k5EFQ.js).
+ * Targeting the wrapper is more reliable than the native input because it
+ * is the element the user actually sees as the field boundary.
  * ------------------------------------------------------------------------- */
 
-.stTextInput > div > div > input,
-.stTextArea > div > div > textarea {
-  border-radius: var(--radius-sm) !important;
+[data-testid="stTextInputRootElement"] {
+  border-radius: 0 !important;
   border: 1px solid var(--color-border-strong) !important;
-  font-family: var(--font-family) !important;
-  font-size: var(--font-size-body) !important;
   background-color: var(--color-bg-page) !important;
-  color: var(--color-text-primary) !important;
 }
 
-.stTextInput > div > div > input:focus,
-.stTextArea > div > div > textarea:focus {
+[data-testid="stTextInputRootElement"]:focus-within {
+  border-color: var(--color-border-strong) !important;
   outline: 2px solid var(--color-border-strong) !important;
   outline-offset: 2px !important;
   box-shadow: none !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Text area — square corners
+ *
+ * Same pattern as text input; root element is stTextAreaRootElement
+ * (verified from TextArea.CZLn9wZP.js).
+ * ------------------------------------------------------------------------- */
+
+[data-testid="stTextAreaRootElement"] {
+  border-radius: 0 !important;
+  border: 1px solid var(--color-border-strong) !important;
+  background-color: var(--color-bg-page) !important;
+}
+
+[data-testid="stTextAreaRootElement"]:focus-within {
   border-color: var(--color-border-strong) !important;
+  outline: 2px solid var(--color-border-strong) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
 }
 
 /* -------------------------------------------------------------------------
  * Selectbox — square corners
+ *
+ * Streamlit 1.68 uses React Aria for the selectbox (not BaseWeb), and the
+ * trigger container has no data-testid.  Emotion-generated classes always
+ * start with "st-emotion-cache-" — that prefix is stable across builds and
+ * is the best hook available.  Scoped under data-testid="stSelectbox" so
+ * this only affects the selectbox, not any other emotion-styled element.
  * ------------------------------------------------------------------------- */
 
-.stSelectbox > div > div {
-  border-radius: var(--radius-sm) !important;
-}
-
-.stSelectbox > div > div > div {
-  border-radius: var(--radius-sm) !important;
-  font-family: var(--font-family) !important;
-}
-
-/* -------------------------------------------------------------------------
- * Radio buttons — square corners on the wrapper
- * ------------------------------------------------------------------------- */
-
-.stRadio > div {
-  font-family: var(--font-family) !important;
+[data-testid="stSelectbox"] [class*="st-emotion-cache"] {
+  border-radius: 0 !important;
 }
 
 /* -------------------------------------------------------------------------
  * Alert boxes — square corners
  * ------------------------------------------------------------------------- */
 
-div[data-testid="stAlert"] {
-  border-radius: var(--radius-sm) !important;
+[data-testid="stAlert"] {
+  border-radius: 0 !important;
 }
 
 /* -------------------------------------------------------------------------
