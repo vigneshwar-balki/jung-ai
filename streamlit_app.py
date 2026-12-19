@@ -355,6 +355,31 @@ def _screen_result() -> None:
             st.subheader(f"B — {secondary.archetype.value}")
             confidence_bar(secondary.score, rank="secondary")
             st.write(secondary.rationale)
+
+    elif result.label == VoiceLabel.CONFUSED:
+        # Show top three archetypes, explanation, and a path to revise.
+        sorted_archs = sorted(result.scores, key=lambda a: result.scores[a], reverse=True)
+        top3 = sorted_archs[:3]
+        t3_col1, t3_col2, t3_col3 = st.columns(3)
+        for col, arch, rank_name in zip(
+            [t3_col1, t3_col2, t3_col3],
+            top3,
+            ["primary", "secondary", "secondary"],
+        ):
+            with col:
+                st.subheader(arch.value)
+                confidence_bar(result.scores[arch], rank=rank_name)
+        st.info(
+            "Several archetypal voices compete in this copy — no single voice leads "
+            "clearly. Consider focusing your message around one primary archetype "
+            "and revising phrases that pull in a different direction."
+        )
+        if st.button("Revise and re-test", type="primary"):
+            st.session_state["screen"] = "paste"
+            # copy_text is preserved in session state
+            st.rerun()
+        return
+
     else:
         st.subheader(f"Primary: {primary.archetype.value}")
         confidence_bar(primary.score, result.confidence, result.confidence_reason)
