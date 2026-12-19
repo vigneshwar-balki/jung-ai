@@ -267,11 +267,34 @@ p { line-height: 1.55; }
 }
 
 /* -------------------------------------------------------------------------
- * Alert boxes — square corners
+ * Alert boxes — design-system neutral panel (no blue, green or amber)
+ *
+ * Override Streamlit's st.info / st.success / st.warning / st.error so every
+ * alert on result screens uses the design-system palette:
+ *   background #F7F5F0  border #D9D6CF  text #1A1A1A  square corners
+ * The left-border accent and SVG icon colours are also neutralised so no
+ * Streamlit default colour bleeds through.
  * ------------------------------------------------------------------------- */
 
-[data-testid="stAlert"] {
+[data-testid="stAlert"],
+[data-testid="stAlert"] > div:first-child {
+  background: var(--color-bg-subtle) !important;     /* #F7F5F0 */
+  border: 1px solid var(--color-border-default) !important;  /* #D9D6CF */
+  border-left: 1px solid var(--color-border-default) !important;
   border-radius: 0 !important;
+  color: var(--color-text-primary) !important;
+}
+
+[data-testid="stAlert"] p,
+[data-testid="stAlert"] [data-testid="stMarkdownContainer"] p {
+  color: var(--color-text-primary) !important;
+}
+
+/* Neutralise the coloured status icon */
+[data-testid="stAlert"] svg {
+  color: var(--color-text-secondary) !important;
+  fill: var(--color-text-secondary) !important;
+  opacity: 0.6;
 }
 
 /* -------------------------------------------------------------------------
