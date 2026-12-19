@@ -22,6 +22,7 @@ Accessibility contract:
 """
 
 import html
+import re
 from pathlib import Path
 from string import ascii_uppercase
 
@@ -35,16 +36,34 @@ from jungai.schema import ConfidenceBand, EvidenceSpan, VoiceLabel
 # ---------------------------------------------------------------------------
 
 
-def build_style_tag(css: str) -> str:
-    """Return css wrapped in a <style> tag, ready for st.markdown injection.
+def _minify_css(css: str) -> str:
+    """Strip comments and collapse whitespace so the CSS is a single line.
 
-    Pure function — no Streamlit calls, no I/O.  Callers (streamlit_app.py)
-    pass the result straight to st.markdown(..., unsafe_allow_html=True).
+    Why: st.markdown processes content between <style> tags as Markdown.
+    CSS block comments (/* ... */) become Markdown bullets; indented rules
+    become code blocks; newlines create paragraphs.  Removing comments and
+    collapsing all whitespace runs to a single space produces one flat line
+    that Markdown cannot misinterpret as structured text.
 
-    Keeping the string-building separate from the Streamlit call lets tests
-    verify the output format without mocking st.markdown.
+    Steps (order matters):
+      1. Remove /* ... */ comments — non-greedy, DOTALL so they span lines.
+      2. Collapse every whitespace run (spaces, tabs, newlines) to one space.
+      3. Strip leading/trailing whitespace.
     """
-    return f"<style>{css}</style>"
+    no_comments = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
+    return re.sub(r"\s+", " ", no_comments).strip()
+
+
+def build_style_tag(css: str) -> str:
+    """Return minified css wrapped in a <style> tag for st.markdown injection.
+
+    Minifies before wrapping so the injected string is one line with no
+    newlines or comments that Markdown could interpret as bullets or code
+    blocks (see _minify_css for the full explanation).
+
+    Pure function — no Streamlit calls, no I/O.
+    """
+    return f"<style>{_minify_css(css)}</style>"
 
 
 def load_theme_tag(css_path: Path) -> str | None:

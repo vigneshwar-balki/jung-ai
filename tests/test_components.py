@@ -31,7 +31,7 @@ from jungai.scoring import Thresholds, confidence_band
 
 
 class TestBuildStyleTag:
-    """build_style_tag returns a well-formed <style> tag."""
+    """build_style_tag returns a minified, single-line <style> tag."""
 
     def test_starts_with_style_open_tag(self) -> None:
         from app.ui.components import build_style_tag
@@ -43,11 +43,35 @@ class TestBuildStyleTag:
         result = build_style_tag("body { color: red; }")
         assert result.endswith("</style>")
 
-    def test_css_content_preserved_verbatim(self) -> None:
+    def test_no_newlines_in_output(self) -> None:
+        """Output must be a single line so Markdown can't misparse it."""
+        from app.ui.components import build_style_tag
+        css = "body {\n  color: red;\n}\n"
+        result = build_style_tag(css)
+        assert "\n" not in result
+
+    def test_block_comments_removed(self) -> None:
+        """/* ... */ comments must not appear in output."""
+        from app.ui.components import build_style_tag
+        css = "/* a comment */ body { color: red; } /* another */"
+        result = build_style_tag(css)
+        assert "/*" not in result
+        assert "*/" not in result
+
+    def test_multiline_comment_removed(self) -> None:
+        from app.ui.components import build_style_tag
+        css = "/*\n * multi-line\n * comment\n */\nbody { color: red; }"
+        result = build_style_tag(css)
+        assert "/*" not in result
+        assert "multi-line" not in result
+
+    def test_css_tokens_preserved(self) -> None:
+        """Declaration tokens survive minification."""
         from app.ui.components import build_style_tag
         css = ":root { --color-bg-page: #ffffff; --color-accent: #7a0000; }"
         result = build_style_tag(css)
-        assert css in result
+        assert "--color-bg-page" in result
+        assert "--color-accent" in result
 
     def test_empty_css_still_valid_tags(self) -> None:
         from app.ui.components import build_style_tag
@@ -56,7 +80,7 @@ class TestBuildStyleTag:
 
 
 class TestLoadThemeTag:
-    """load_theme_tag reads the actual theme.css and returns a valid style tag."""
+    """load_theme_tag reads theme.css and returns a minified single-line style tag."""
 
     _CSS_PATH = Path(__file__).parent.parent / "app" / "ui" / "theme.css"
 
@@ -75,6 +99,18 @@ class TestLoadThemeTag:
         result = load_theme_tag(self._CSS_PATH)
         assert result is not None and result.endswith("</style>")
 
+    def test_no_newlines_single_line(self) -> None:
+        """The injected string must be one line — no newlines for Markdown to split on."""
+        from app.ui.components import load_theme_tag
+        result = load_theme_tag(self._CSS_PATH)
+        assert result is not None and "\n" not in result
+
+    def test_no_block_comments(self) -> None:
+        """/* comments are stripped so they can't become Markdown bullets."""
+        from app.ui.components import load_theme_tag
+        result = load_theme_tag(self._CSS_PATH)
+        assert result is not None and "/*" not in result
+
     def test_contains_color_css_variables(self) -> None:
         from app.ui.components import load_theme_tag
         result = load_theme_tag(self._CSS_PATH)
@@ -82,6 +118,12 @@ class TestLoadThemeTag:
         assert "--color-bg-page" in result
         assert "--color-accent" in result
         assert "--color-data-fill" in result
+
+    def test_contains_import(self) -> None:
+        """@import for Inter font must survive minification."""
+        from app.ui.components import load_theme_tag
+        result = load_theme_tag(self._CSS_PATH)
+        assert result is not None and "@import" in result
 
     def test_returns_none_for_missing_file(self) -> None:
         from app.ui.components import load_theme_tag
