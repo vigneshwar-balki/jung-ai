@@ -1,6 +1,6 @@
 [theme]
 base = "light"
-primaryColor = "#7a0000"
+primaryColor = "#1a1a1a"   # radios, checkboxes, focus rings use ink; #7a0000 kept for logo accent, over-limit counter, intended-marker emphasis only
 backgroundColor = "#ffffff"
 secondaryBackgroundColor = "#f7f5f0"
 textColor = "#1a1a1a"
