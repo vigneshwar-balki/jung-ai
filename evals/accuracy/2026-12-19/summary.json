@@ -1,7 +1,7 @@
 {
   "date": "2026-12-19",
-  "model_id": "fake",
-  "dry_run": true,
+  "model_id": "claude-haiku-5-5",
+  "dry_run": false,
   "k": 3,
   "gold": {
     "n_total": 40,
@@ -10,20 +10,22 @@
     "n_archetype_items_below_min_words": 3,
     "n_nes_candidates_below_min_words": 3,
     "n_errors": 0,
-    "top1_match_all": 33,
-    "top1_pct_all": 91.7,
-    "top2_match_all": 33,
-    "top2_pct_all": 91.7,
+    "top1_match_all": 15,
+    "top1_pct_all": 41.7,
+    "top2_match_all": 20,
+    "top2_pct_all": 55.6,
     "n_archetype_items_long": 33,
-    "top1_match_long": 33,
-    "top1_pct_long": 100.0,
-    "top2_match_long": 33,
-    "top2_pct_long": 100.0,
+    "top1_match_long": 15,
+    "top1_pct_long": 45.5,
+    "top2_match_long": 20,
+    "top2_pct_long": 60.6,
     "nes_candidates_got_nes": 3,
     "nes_candidates_total": 4,
     "label_distribution": {
-      "Single": 34,
-      "Not enough signal": 6
+      "Confused": 9,
+      "Single": 20,
+      "Not enough signal": 6,
+      "Mixed": 5
     }
   },
   "known": {

@@ -1,9 +1,9 @@
-    # Accuracy Evaluation — 2026-12-19 *(dry run — FakeClient, not real results)*
+    # Accuracy Evaluation — 2026-12-19
 
-    **Model:** fake
+    **Model:** claude-haiku-5-5
     **Pipeline k:** 3 (parallel scoring calls per item)
     **Date:** 2026-12-19
-    **Mode: DRY RUN (FakeClient) — these numbers are from synthetic fake responses, not from the model.**
+
 
     ---
 
@@ -35,10 +35,10 @@
 
     | Metric | n | % |
     |---|---|---|
-    | Top-1 match (all 36 items) | 33 | 91.7% |
-    | Top-2 match (all 36 items) | 33 | 91.7% |
-    | Top-1 match (long items only, ≥40w, n=33) | 33 | 100.0% |
-    | Top-2 match (long items only) | 33 | 100.0% |
+    | Top-1 match (all 36 items) | 15 | 41.7% |
+    | Top-2 match (all 36 items) | 20 | 55.6% |
+    | Top-1 match (long items only, ≥40w, n=33) | 15 | 45.5% |
+    | Top-2 match (long items only) | 20 | 60.6% |
 
     **NES candidates (n=4)**
 
@@ -53,8 +53,10 @@
 
     **Label distribution (all 40 gold items)**
 
-    - Not enough signal: 6
-- Single: 34
+    - Confused: 9
+- Mixed: 5
+- Not enough signal: 6
+- Single: 20
 
     **Errors:** 0 items failed with AnalysisFailed (fewer than 2 valid runs).
 
