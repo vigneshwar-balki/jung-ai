@@ -10,6 +10,7 @@
 
 import datetime
 import os
+from pathlib import Path
 
 import streamlit as st
 
@@ -358,12 +359,21 @@ def _screen_error() -> None:
 # ---------------------------------------------------------------------------
 
 
+def _inject_theme() -> None:
+    """Load app/ui/theme.css and inject it into the Streamlit page once."""
+    css_path = Path(__file__).parent / "app" / "ui" / "theme.css"
+    if css_path.is_file():
+        css = css_path.read_text(encoding="utf-8")
+        st.markdown(f"<style>{css}</style>", unsafe_allow_html=True)
+
+
 def main() -> None:
     st.set_page_config(
         page_title="Jung AI",
         page_icon="\U0001f52e",  # 🔮
         layout="centered",
     )
+    _inject_theme()
 
     # Inject API key from Streamlit secrets into the env variable that
     # get_client("anthropic") reads.  Never display or log the key.

@@ -1,0 +1,269 @@
+/*
+ * JungAI theme — Figma design tokens (design doc §11.1)
+ *
+ * Injected once by streamlit_app.py via st.markdown(<style>…</style>).
+ *
+ * Token names match the Figma Foundations page exactly so a future
+ * design-token sync can diff this file against the source of truth.
+ *
+ * Accessibility notes (design doc §11.5):
+ *   - Input borders use --color-border-strong (#1a1a1a) so the field edge
+ *     always reaches the 3:1 non-text contrast requirement (WCAG 1.4.11).
+ *   - Focus rings use the same token with a 2px offset so the ring is
+ *     visible on both light and dark surfaces.
+ *   - Square corners throughout (radius 0) except pills (radius 999px).
+ */
+
+/* -------------------------------------------------------------------------
+ * Google Fonts — Inter with system-ui fallback
+ * ------------------------------------------------------------------------- */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* -------------------------------------------------------------------------
+ * Design tokens as CSS custom properties
+ * ------------------------------------------------------------------------- */
+
+:root {
+  /* Color */
+  --color-bg-page:            #ffffff;
+  --color-bg-subtle:          #f7f5f0;
+  --color-bg-muted:           #edeae3;
+  --color-bg-inverse:         #1a1a1a;
+  --color-text-primary:       #1a1a1a;
+  --color-text-secondary:     #4a4a4a;
+  --color-text-inverse:       #ffffff;
+  --color-accent:             #7a0000;
+  --color-border-default:     #d9d6cf;
+  --color-border-strong:      #1a1a1a;
+  --color-data-fill:          #1a1a1a;
+  --color-data-fill-secondary:#8a8780;
+
+  /* Typography */
+  --font-family:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-size-h1:   44px;
+  --font-size-h2:   36px;
+  --font-size-h3:   20px;
+  --font-size-body-lg: 18px;
+  --font-size-body:    16px;
+  --font-size-label:   14px;
+  --font-size-caption: 13px;
+  --font-size-eyebrow: 11px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Radius — 0 everywhere except pills */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-full: 999px;
+}
+
+/* -------------------------------------------------------------------------
+ * Base — font
+ * ------------------------------------------------------------------------- */
+
+html, body, [class*="css"] {
+  font-family: var(--font-family) !important;
+  color: var(--color-text-primary);
+}
+
+/* -------------------------------------------------------------------------
+ * Buttons — square corners, inverse fill for primary
+ * ------------------------------------------------------------------------- */
+
+.stButton > button {
+  border-radius: var(--radius-sm) !important;
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size-label) !important;
+  font-weight: 600 !important;
+}
+
+/* Primary button: inverse fill */
+.stButton > button[kind="primary"],
+.stButton > button[data-testid*="primary"] {
+  background-color: var(--color-bg-inverse) !important;
+  color: var(--color-text-inverse) !important;
+  border: 1px solid var(--color-bg-inverse) !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+.stButton > button[data-testid*="primary"]:hover {
+  background-color: #333333 !important;
+  border-color: #333333 !important;
+}
+
+/* Secondary button */
+.stButton > button[kind="secondary"],
+.stButton > button:not([kind="primary"]) {
+  background-color: var(--color-bg-page) !important;
+  color: var(--color-text-primary) !important;
+  border: 1px solid var(--color-border-strong) !important;
+}
+
+/* Focus rings — visible on all interactive elements */
+.stButton > button:focus-visible,
+.stTextInput > div > div > input:focus-visible,
+.stTextArea > div > div > textarea:focus-visible,
+.stSelectbox > div > div > div:focus-visible {
+  outline: 2px solid var(--color-border-strong) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Inputs — square corners, border-strong for 3:1 contrast (WCAG 1.4.11)
+ * ------------------------------------------------------------------------- */
+
+.stTextInput > div > div > input,
+.stTextArea > div > div > textarea {
+  border-radius: var(--radius-sm) !important;
+  border: 1px solid var(--color-border-strong) !important;
+  font-family: var(--font-family) !important;
+  font-size: var(--font-size-body) !important;
+  background-color: var(--color-bg-page) !important;
+  color: var(--color-text-primary) !important;
+}
+
+.stTextInput > div > div > input:focus,
+.stTextArea > div > div > textarea:focus {
+  outline: 2px solid var(--color-border-strong) !important;
+  outline-offset: 2px !important;
+  box-shadow: none !important;
+  border-color: var(--color-border-strong) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Selectbox — square corners
+ * ------------------------------------------------------------------------- */
+
+.stSelectbox > div > div {
+  border-radius: var(--radius-sm) !important;
+}
+
+.stSelectbox > div > div > div {
+  border-radius: var(--radius-sm) !important;
+  font-family: var(--font-family) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Radio buttons — square corners on the wrapper
+ * ------------------------------------------------------------------------- */
+
+.stRadio > div {
+  font-family: var(--font-family) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * Alert boxes — square corners
+ * ------------------------------------------------------------------------- */
+
+div[data-testid="stAlert"] {
+  border-radius: var(--radius-sm) !important;
+}
+
+/* -------------------------------------------------------------------------
+ * bg-subtle panel utility — applied via inline style in components
+ * ------------------------------------------------------------------------- */
+
+.jungai-panel {
+  background: var(--color-bg-subtle);
+  padding: var(--space-6);
+  margin-bottom: var(--space-4);
+}
+
+.jungai-panel-muted {
+  background: var(--color-bg-muted);
+  padding: var(--space-4);
+}
+
+/* -------------------------------------------------------------------------
+ * Voice label badge (result_label component)
+ * ------------------------------------------------------------------------- */
+
+.jungai-label {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  font-family: var(--font-family);
+  font-size: var(--font-size-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  margin-bottom: var(--space-4);
+}
+
+.jungai-label--single {
+  background: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+}
+
+.jungai-label--mixed {
+  background: var(--color-bg-page);
+  color: var(--color-text-primary);
+  border: 1.5px solid var(--color-border-strong);
+}
+
+.jungai-label--confused {
+  background: var(--color-bg-muted);
+  color: var(--color-text-primary);
+  border: 1.5px solid var(--color-border-default);
+}
+
+.jungai-label--not-enough-signal {
+  background: var(--color-bg-muted);
+  color: var(--color-text-secondary);
+  border: 1.5px solid var(--color-border-default);
+}
+
+/* -------------------------------------------------------------------------
+ * Score bar (confidence_bar component)
+ * ------------------------------------------------------------------------- */
+
+.jungai-score-bar {
+  margin-bottom: var(--space-4);
+}
+
+.jungai-score-label {
+  font-family: var(--font-family);
+  font-size: var(--font-size-label);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-1);
+}
+
+.jungai-score-track {
+  background: #ffffff;
+  border: 1px solid var(--color-border-default);
+  height: 8px;
+  border-radius: 0;
+  overflow: hidden;
+}
+
+.jungai-score-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.jungai-score-fill--primary {
+  background: var(--color-data-fill);
+}
+
+.jungai-score-fill--secondary {
+  background: var(--color-data-fill-secondary);
+}
+
+.jungai-band-label {
+  font-family: var(--font-family);
+  font-size: var(--font-size-caption);
+  color: var(--color-text-secondary);
+  margin-top: var(--space-1);
+}
