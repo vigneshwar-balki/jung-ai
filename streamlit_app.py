@@ -501,6 +501,11 @@ _CONF_NAMES: dict[ConfidenceBand, str] = {
     ConfidenceBand.LOW: "Low confidence",
 }
 
+# Motivation lookup for the one-line meaning shown under each archetype heading.
+_ARCH_MOTIVATION: dict[str, str] = {
+    a.name: a.core_motivation for a in ARCHETYPES
+}
+
 
 def _build_result_text(result) -> str:  # result: AnalysisResult
     """Build the plain-text clipboard summary for the Copy results button.
@@ -551,13 +556,74 @@ def _build_result_text(result) -> str:  # result: AnalysisResult
 # ---------------------------------------------------------------------------
 
 
+def _confidence_line(band: ConfidenceBand, reason: str) -> None:
+    """Render 'Confidence [value]' in Figma's format: label prominent, reason as caption."""
+    conf_text = _CONF_NAMES.get(band, str(band))
+    st.markdown(
+        f'<div class="jungai-confidence-block">'
+        f'<span class="jungai-confidence-label">Confidence</span> '
+        f'<span class="jungai-confidence-value">{html.escape(conf_text)}</span>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+    if reason:
+        st.caption(reason)
+
+
+def _intent_block(result, primary, secondary) -> None:
+    """Render 'Compared with what you intended' per Figma structured rows."""
+    if result.intended_match is None:
+        return
+    intended = st.session_state["intended_archetype"]
+    if intended is None:
+        return
+
+    # Determine reads-as label
+    if result.intended_match == "match":
+        reads_as = primary.archetype.value
+        badge = "Match"
+        badge_class = "jungai-intent-badge--match"
+    elif result.intended_match == "secondary":
+        reads_as = f"{primary.archetype.value} (with {secondary.archetype.value})"
+        badge = "Matches B" if result.label == VoiceLabel.MIXED else "Matches second"
+        badge_class = "jungai-intent-badge--secondary"
+    else:
+        reads_as = primary.archetype.value
+        badge = "Doesn't match"
+        badge_class = "jungai-intent-badge--mismatch"
+
+    st.markdown(
+        f'<div class="jungai-intent-block">'
+        f'  <div class="jungai-intent-row">'
+        f'    <span class="jungai-intent-key">You intended</span>'
+        f'    <span class="jungai-intent-val">{html.escape(intended.value)}</span>'
+        f'  </div>'
+        f'  <div class="jungai-intent-row">'
+        f'    <span class="jungai-intent-key">Your copy reads as</span>'
+        f'    <span class="jungai-intent-val">{html.escape(reads_as)}</span>'
+        f'  </div>'
+        f'  <div class="jungai-intent-row">'
+        f'    <span class="jungai-intent-badge {html.escape(badge_class)}">'
+        f'{html.escape(badge)}'
+        f'    </span>'
+        f'  </div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+
 def _screen_result() -> None:
     result = st.session_state["result"]
     _tool_header("result")
 
+    # Title: "Result for {name}" or "Result for your copy"
+    brand_name = st.session_state.get("brand_name", "").strip()
+    title_name = brand_name if brand_name else "your copy"
+    st.title(f"Result for {title_name}")
+
     result_label(result.label)
 
-    # --- Not-enough-signal path: show guidance without repeating the label. ---
+    # --- Not-enough-signal ---
     if result.label == VoiceLabel.NOT_ENOUGH_SIGNAL:
         st.info(
             f"Try a longer passage — at least {MIN_WORDS} words. "
@@ -569,114 +635,166 @@ def _screen_result() -> None:
             st.rerun()
         return
 
-    st.write(result.label_reason)
-
-    # --- Primary and secondary archetypes ---
     primary = result.primary
-    assert primary is not None  # schema guarantees this for non-NES labels
+    assert primary is not None
     secondary = result.secondary
     assert secondary is not None
 
-    if result.label == VoiceLabel.MIXED:
-        # Figma 8:129 — side-by-side A / B layout for Mixed results.
-        col1, col2 = st.columns(2)
-        with col1:
-            st.subheader(f"A — {primary.archetype.value}")
+    # Main content + side panel
+    main_col, side_col = st.columns([2, 1], gap="large")
+
+    with main_col:
+        if result.label == VoiceLabel.MIXED:
+            # Mixed: two columns A / B
+            st.write(result.label_reason)
+            col1, col2 = st.columns(2)
+            with col1:
+                st.markdown(f"**A — {primary.archetype.value}**")
+                st.caption(_ARCH_MOTIVATION.get(primary.archetype.value, ""))
+                _confidence_line(result.confidence, result.confidence_reason)
+                confidence_bar(primary.score, result.confidence, result.confidence_reason)
+                st.caption("Phrases pointing here")
+            with col2:
+                st.markdown(f"**B — {secondary.archetype.value}**")
+                st.caption(_ARCH_MOTIVATION.get(secondary.archetype.value, ""))
+                _confidence_line(result.confidence, "")
+                confidence_bar(secondary.score, rank="secondary")
+                st.caption("Phrases pointing here")
+
+        elif result.label == VoiceLabel.CONFUSED:
+            st.write(result.label_reason)
+            sorted_archs = sorted(result.scores, key=lambda a: result.scores[a], reverse=True)
+            top3 = sorted_archs[:3]
+            t3_col1, t3_col2, t3_col3 = st.columns(3)
+            for col, arch, rank_name in zip(
+                [t3_col1, t3_col2, t3_col3],
+                top3,
+                ["primary", "secondary", "secondary"],
+            ):
+                with col:
+                    st.subheader(arch.value)
+                    confidence_bar(result.scores[arch], rank=rank_name)
+            st.info(
+                "Several archetypal voices compete in this copy — no single voice leads "
+                "clearly. Consider focusing your message around one primary archetype "
+                "and revising phrases that pull in a different direction."
+            )
+            rev_col, copy_col = st.columns([3, 2])
+            with rev_col:
+                if st.button("Revise and re-test", type="primary"):
+                    st.session_state["screen"] = "paste"
+                    st.rerun()
+            with copy_col:
+                copy_to_clipboard(_build_result_text(result))
+            # Wheel below Figma-specified result content
+            archetype_wheel(result.scores, primary.archetype, secondary.archetype)
+            return
+
+        else:
+            # Single
+            st.markdown("**Top archetype**")
+            st.subheader(primary.archetype.value)
+            st.caption(_ARCH_MOTIVATION.get(primary.archetype.value, ""))
+            st.write(result.label_reason)
+            _confidence_line(result.confidence, result.confidence_reason)
             confidence_bar(primary.score, result.confidence, result.confidence_reason)
             st.write(primary.rationale)
-        with col2:
-            st.subheader(f"B — {secondary.archetype.value}")
+
+            st.markdown(f"**Second: {secondary.archetype.value}**")
+            st.caption(_ARCH_MOTIVATION.get(secondary.archetype.value, ""))
+            _confidence_line(result.confidence, "")
             confidence_bar(secondary.score, rank="secondary")
             st.write(secondary.rationale)
 
-    elif result.label == VoiceLabel.CONFUSED:
-        # Show top three archetypes, explanation, and a path to revise.
-        sorted_archs = sorted(result.scores, key=lambda a: result.scores[a], reverse=True)
-        top3 = sorted_archs[:3]
-        t3_col1, t3_col2, t3_col3 = st.columns(3)
-        for col, arch, rank_name in zip(
-            [t3_col1, t3_col2, t3_col3],
-            top3,
-            ["primary", "secondary", "secondary"],
-        ):
-            with col:
-                st.subheader(arch.value)
-                confidence_bar(result.scores[arch], rank=rank_name)
-        archetype_wheel(result.scores, primary.archetype, secondary.archetype)
-        st.info(
-            "Several archetypal voices compete in this copy — no single voice leads "
-            "clearly. Consider focusing your message around one primary archetype "
-            "and revising phrases that pull in a different direction."
-        )
-        rev_col, copy_col = st.columns([3, 2])
-        with rev_col:
-            if st.button("Revise and re-test", type="primary"):
-                st.session_state["screen"] = "paste"
-                # copy_text is preserved in session state
-                st.rerun()
-        with copy_col:
-            copy_to_clipboard(_build_result_text(result))
-        return
-
-    else:
-        st.subheader(f"Primary: {primary.archetype.value}")
-        confidence_bar(primary.score, result.confidence, result.confidence_reason)
-        st.write(primary.rationale)
-
-        st.subheader(f"Secondary: {secondary.archetype.value}")
-        confidence_bar(secondary.score, rank="secondary")
-        st.write(secondary.rationale)
-
-    # --- Archetype wheel — all 12 scores, fixed spoke order ---
-    archetype_wheel(result.scores, primary.archetype, secondary.archetype)
-
-    # --- Intended archetype comparison (collapsible on phone) ---
-    if result.intended_match is not None:
-        intended = st.session_state["intended_archetype"]
-        with st.expander("Compared with intended archetype", expanded=True):
-            if result.intended_match == "match":
-                st.success(
-                    f"Your copy expresses **{intended.value}** as intended — "
-                    f"it matches the primary voice."
-                )
-            elif result.intended_match == "secondary":
-                st.info(
-                    f"**{intended.value}** is present as the secondary voice, "
-                    f"but **{primary.archetype.value}** leads."
-                )
-            else:
-                st.warning(
-                    f"**{intended.value}** wasn't detected. "
-                    f"The dominant voice is **{primary.archetype.value}**."
-                )
-
-    # --- Phrase excerpt with marked evidence (collapsible on phone) ---
-    all_spans = list(primary.evidence) + list(secondary.evidence)
-    if all_spans:
-        with st.expander("Evidence in your copy", expanded=True):
+        # --- The phrases behind each archetype ---
+        all_spans = list(primary.evidence) + list(secondary.evidence)
+        if all_spans:
+            st.divider()
+            st.markdown("**The phrases behind each archetype**")
+            # Legend — Figma exact string
+            p_name = primary.archetype.value
+            s_name = secondary.archetype.value
+            st.caption(
+                f"A\u00a0=\u00a0{p_name}, solid underline.\u2002"
+                f"B\u00a0=\u00a0{s_name}, dotted underline.\u2002"
+                "Each phrase carries a letter tag, so meaning never depends on "
+                "color\u00a0(WCAG\u00a01.4.1)."
+            )
             phrase_excerpt(st.session_state["copy_text"], all_spans)
 
-    # --- Dropped evidence footnote ---
-    if result.dropped_evidence > 0:
-        n = result.dropped_evidence
-        st.caption(
-            f"{n} quoted phrase(s) could not be verified verbatim in your copy "
-            "and were excluded from scoring."
-        )
+        if result.dropped_evidence > 0:
+            st.caption(
+                f"{result.dropped_evidence} quoted phrase(s) could not be verified "
+                "verbatim in your copy and were excluded from scoring."
+            )
 
+        # --- Compared with what you intended (phone: collapsible) ---
+        if result.intended_match is not None:
+            st.divider()
+            with st.expander("Compared with what you intended", expanded=True):
+                _intent_block(result, primary, secondary)
+                # Mixed-specific note when B is not the intended
+                if (
+                    result.label == VoiceLabel.MIXED
+                    and result.intended_match not in ("match", "secondary")
+                ):
+                    st.caption(
+                        "The phrases under B are pulling your copy away from "
+                        "the archetype you chose."
+                    )
+
+        # --- Phone: What Single/Mixed/Confused mean ---
+        with st.expander("What Single, Mixed and Confused mean", expanded=False):
+            st.markdown(
+                "**Single \u00b7 one archetype clearly leads**  \n"
+                "One archetype clearly leads your copy. Readers are likely to get "
+                "a consistent impression of the brand.\n\n"
+                "**Mixed \u00b7 two archetypes share the lead**  \n"
+                "Your copy is pulling in two directions, so readers may get two "
+                "different impressions of the brand.\n\n"
+                "**Confused \u00b7 no archetype leads**  \n"
+                "Several archetypal voices compete with no single voice leading clearly."
+            )
+
+    with side_col:
+        st.markdown("**What the labels mean**")
+        st.markdown(
+            "**Single \u00b7 one archetype clearly leads**  \n"
+            "One archetype clearly leads your copy.\n\n"
+            "**Mixed \u00b7 two archetypes share the lead**  \n"
+            "Your copy is pulling in two directions.\n\n"
+            "**Confused \u00b7 no archetype leads**  \n"
+            "Several voices compete; no single one leads."
+        )
+        if st.button("The 12 archetypes", key="ref_from_result"):
+            st.session_state["reference_from"] = "result"
+            st.session_state["screen"] = "reference"
+            st.rerun()
+
+    # --- Wheel below Figma-specified result content ---
+    archetype_wheel(result.scores, primary.archetype, secondary.archetype)
+
+    # --- Action buttons ---
     st.divider()
-    act_col, copy_col, ref_col = st.columns([3, 2, 2])
+    act_col, copy_col, alt_col = st.columns([3, 2, 2])
     with act_col:
         if st.button("Analyze more copy", type="primary"):
             st.session_state["screen"] = "paste"
             st.rerun()
     with copy_col:
         copy_to_clipboard(_build_result_text(result))
-    with ref_col:
-        if st.button("The 12 archetypes", key="ref_from_result"):
-            st.session_state["reference_from"] = "result"
-            st.session_state["screen"] = "reference"
-            st.rerun()
+    with alt_col:
+        # "See a Mixed result" on Single, "See a Single result" on Mixed
+        if result.label == VoiceLabel.SINGLE:
+            st.button("See a Mixed result", disabled=True,
+                      help="Run a Mixed-voice sample to see how Mixed looks.")
+        elif result.label == VoiceLabel.MIXED:
+            st.button("See a Single result", disabled=True,
+                      help="Run a Single-voice sample to see how Single looks.")
+        else:
+            if st.button("Revise and re-test"):
+                st.session_state["screen"] = "paste"
+                st.rerun()
 
 
 # ---------------------------------------------------------------------------
