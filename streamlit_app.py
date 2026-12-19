@@ -9,6 +9,7 @@
 #   for local `streamlit run streamlit_app.py`.
 
 import datetime
+import html
 import os
 from pathlib import Path
 
@@ -25,6 +26,7 @@ from jungai.limits import (
     check_daily_cap,
     check_session_cap,
 )
+from jungai.archetypes import ARCHETYPES
 from jungai.pipeline import AnalysisFailed, analyze
 from jungai.schema import AnalysisRequest, Archetype, VoiceLabel
 
@@ -116,6 +118,7 @@ def _init() -> None:
         "result": None,
         "error_msg": None,
         "analysis_count": 0,
+        "reference_from": "paste",  # which screen to return to from reference
     }
     for key, val in defaults.items():
         if key not in st.session_state:
@@ -215,19 +218,26 @@ def _screen_paste() -> None:
         "analysis and is not stored by JungAI."
     )
 
-    if st.button("Analyze", disabled=disabled, type="primary"):
-        st.session_state.update(
-            {
-                "screen": "analyzing",
-                "copy_text": copy_text,
-                "whose_brand": whose_brand,
-                "copy_type": copy_type or "unspecified",
-                "intended_archetype": intended_archetype,
-                "error_msg": None,
-                "result": None,
-            }
-        )
-        st.rerun()
+    btn_col, ref_col = st.columns([3, 1])
+    with btn_col:
+        if st.button("Analyze", disabled=disabled, type="primary"):
+            st.session_state.update(
+                {
+                    "screen": "analyzing",
+                    "copy_text": copy_text,
+                    "whose_brand": whose_brand,
+                    "copy_type": copy_type or "unspecified",
+                    "intended_archetype": intended_archetype,
+                    "error_msg": None,
+                    "result": None,
+                }
+            )
+            st.rerun()
+    with ref_col:
+        if st.button("The 12 archetypes"):
+            st.session_state["reference_from"] = "paste"
+            st.session_state["screen"] = "reference"
+            st.rerun()
 
 
 # ---------------------------------------------------------------------------
@@ -390,8 +400,61 @@ def _screen_result() -> None:
         )
 
     st.divider()
-    if st.button("Analyze more copy", type="primary"):
-        st.session_state["screen"] = "paste"
+    act_col, ref_col = st.columns([3, 1])
+    with act_col:
+        if st.button("Analyze more copy", type="primary"):
+            st.session_state["screen"] = "paste"
+            st.rerun()
+    with ref_col:
+        if st.button("The 12 archetypes", key="ref_from_result"):
+            st.session_state["reference_from"] = "result"
+            st.session_state["screen"] = "reference"
+            st.rerun()
+
+
+# ---------------------------------------------------------------------------
+# Screen: reference
+# ---------------------------------------------------------------------------
+
+
+def _screen_reference() -> None:
+    """Archetype reference screen — Figma 9:206.
+
+    Lists all 12 archetypes from jungai/archetypes.py with their core
+    motivation, motto and example brands.  A Back button returns the user
+    to whichever screen linked here (paste or result).
+    """
+    st.title("The 12 Archetypes")
+    st.caption(
+        "Jungian brand archetypes — based on Margaret Mark and Carol Pearson, "
+        "\u2018The Hero and the Outlaw\u2019 (2001)."
+    )
+
+    if st.button("\u2190 Back"):
+        st.session_state["screen"] = st.session_state.get("reference_from", "paste")
+        st.rerun()
+
+    st.divider()
+
+    for archetype in ARCHETYPES:
+        brands = " \u00b7 ".join(archetype.example_brands[:4])
+        st.markdown(
+            f"<div class='jungai-panel' style='margin-bottom:12px;'>"
+            f"<strong style='font-size:1.1rem;'>{html.escape(archetype.name)}</strong><br>"
+            f"<span style='color:var(--color-text-secondary);font-size:0.9rem;'>"
+            f"<em>{html.escape(archetype.core_motivation)}</em>"
+            f"</span><br>"
+            f"\u201c{html.escape(archetype.motto)}\u201d<br>"
+            f"<span style='font-size:0.85rem;color:var(--color-text-secondary);'>"
+            f"e.g. {html.escape(brands)}"
+            f"</span>"
+            f"</div>",
+            unsafe_allow_html=True,
+        )
+
+    st.divider()
+    if st.button("\u2190 Back", key="ref_back_bottom"):
+        st.session_state["screen"] = st.session_state.get("reference_from", "paste")
         st.rerun()
 
 
@@ -463,6 +526,8 @@ def main() -> None:
         _screen_analyzing()
     elif screen == "result":
         _screen_result()
+    elif screen == "reference":
+        _screen_reference()
     elif screen == "error":
         _screen_error()
     else:
