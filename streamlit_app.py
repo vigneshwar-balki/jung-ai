@@ -684,22 +684,41 @@ def _screen_result() -> None:
             sorted_archs = sorted(result.scores, key=lambda a: result.scores[a], reverse=True)
             top3 = sorted_archs[:3]
             t3_col1, t3_col2, t3_col3 = st.columns(3)
-            for col, arch, rank_name in zip(
+            for col, arch, rank_name, letter in zip(
                 [t3_col1, t3_col2, t3_col3],
                 top3,
                 ["primary", "secondary", "secondary"],
+                ["A", "B", "C"],
             ):
                 with col:
-                    st.subheader(arch.value)
+                    st.markdown(f"**{letter} — {arch.value}**")
                     confidence_bar(result.scores[arch], rank=rank_name)
+
+            # Confidence (same pattern as Single/Mixed)
+            _confidence_line(result.confidence, result.confidence_reason)
+
+            # Phrases behind each archetype — A = primary, B = secondary
+            # (schema has no ArchetypeResult for C, so only A/B phrases available)
+            conf_all_spans = list(primary.evidence) + list(secondary.evidence)
+            if conf_all_spans:
+                st.markdown("**The phrases behind each archetype**")
+                st.caption(
+                    f"A\u00a0=\u00a0{primary.archetype.value}, solid underline.\u2002"
+                    f"B\u00a0=\u00a0{secondary.archetype.value}, dotted underline.\u2002"
+                    "Each phrase carries a letter tag, so meaning never depends on "
+                    "color\u00a0(WCAG\u00a01.4.1)."
+                )
+                phrase_excerpt(st.session_state["copy_text"], conf_all_spans)
+
             st.info(
                 "Several archetypal voices compete in this copy — no single voice leads "
                 "clearly. Consider focusing your message around one primary archetype "
                 "and revising phrases that pull in a different direction."
             )
-            rev_col, copy_col = st.columns([3, 2])
+            rev_col, copy_col = st.columns([1, 1])
             with rev_col:
-                if st.button("Revise and re-test", type="primary"):
+                if st.button("Revise and re-test", type="primary",
+                             use_container_width=True):
                     st.session_state["screen"] = "paste"
                     st.rerun()
             with copy_col:
