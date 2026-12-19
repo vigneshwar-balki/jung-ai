@@ -22,6 +22,7 @@ Accessibility contract:
 """
 
 import html
+import json
 import re
 from pathlib import Path
 from string import ascii_uppercase
@@ -243,3 +244,64 @@ def phrase_excerpt(copy_text: str, spans: list[EvidenceSpan]) -> None:
         + "</p>"
     )
     st.markdown(markup, unsafe_allow_html=True)
+
+
+# ---------------------------------------------------------------------------
+# copy_to_clipboard
+# ---------------------------------------------------------------------------
+
+
+def copy_to_clipboard(text: str, label: str = "Copy results") -> None:
+    """Render a button that copies *text* to the clipboard and shows 'Copied!'.
+
+    Rendered inside a fixed-height iframe via st.components.v1.html so the
+    JavaScript executes in a real browser context.  The button style matches
+    the secondary button tokens from theme.css (white bg, #1a1a1a border,
+    square corners, Inter font, 14px/600 weight).
+
+    Clipboard write uses the modern navigator.clipboard API where available,
+    with a document.execCommand fallback for HTTP contexts.
+    """
+    import streamlit.components.v1 as _components
+
+    text_js = json.dumps(text)      # handles newlines, quotes, unicode
+    label_js = json.dumps(label)
+    label_safe = html.escape(label)
+
+    snippet = (
+        "<!DOCTYPE html><html><head><style>"
+        "@import url('https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap');"
+        "body{margin:0;padding:4px 0;}"
+        "#jung-copy-btn{"
+        "font-family:'Inter',system-ui,sans-serif;"
+        "font-size:14px;font-weight:600;"
+        "padding:6px 16px;"
+        "background:#ffffff;color:#1a1a1a;"
+        "border:1px solid #1a1a1a;border-radius:0;"
+        "cursor:pointer;"
+        "}"
+        "#jung-copy-btn:hover{background:#f7f5f0;}"
+        "</style></head><body>"
+        f'<button id="jung-copy-btn" onclick="doCopy()">{label_safe}</button>'
+        "<script>"
+        f"var _lbl={label_js};"
+        f"var _txt={text_js};"
+        "function doCopy(){"
+        "var btn=document.getElementById('jung-copy-btn');"
+        "if(navigator.clipboard&&window.isSecureContext){"
+        "navigator.clipboard.writeText(_txt).then(function(){_ok(btn);});"
+        "}else{"
+        "var ta=document.createElement('textarea');"
+        "ta.value=_txt;ta.style.position='fixed';ta.style.opacity='0';"
+        "document.body.appendChild(ta);ta.focus();ta.select();"
+        "try{document.execCommand('copy');}catch(e){}"
+        "document.body.removeChild(ta);_ok(btn);"
+        "}"
+        "}"
+        "function _ok(btn){"
+        "btn.textContent='Copied!';"
+        "setTimeout(function(){btn.textContent=_lbl;},2000);"
+        "}"
+        "</script></body></html>"
+    )
+    _components.html(snippet, height=44)

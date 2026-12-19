@@ -18,6 +18,7 @@ import streamlit as st
 from app.ui.components import (
     build_style_tag,
     confidence_bar,
+    copy_to_clipboard,
     load_theme_tag,
     phrase_excerpt,
     result_label,
@@ -34,7 +35,7 @@ from jungai.limits import (
 )
 from jungai.archetypes import ARCHETYPES
 from jungai.pipeline import AnalysisFailed, analyze
-from jungai.schema import AnalysisRequest, Archetype, VoiceLabel
+from jungai.schema import AnalysisRequest, Archetype, ConfidenceBand, VoiceLabel
 
 
 # ---------------------------------------------------------------------------
@@ -380,6 +381,61 @@ def _screen_analyzing() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Screen: result — helpers
+# ---------------------------------------------------------------------------
+
+_CONF_NAMES: dict[ConfidenceBand, str] = {
+    ConfidenceBand.HIGH: "High confidence",
+    ConfidenceBand.MEDIUM: "Medium confidence",
+    ConfidenceBand.LOW: "Low confidence",
+}
+
+
+def _build_result_text(result) -> str:  # result: AnalysisResult
+    """Build the plain-text clipboard summary for the Copy results button.
+
+    Format: label + reason, primary/secondary with scores, confidence + reason,
+    top phrases.  For Confused: top-three by score instead of primary/secondary.
+    """
+    lines = [f"Jung AI — {result.label.value}", result.label_reason, ""]
+
+    if result.label == VoiceLabel.CONFUSED:
+        sorted_archs = sorted(result.scores, key=lambda a: result.scores[a], reverse=True)
+        lines.append("Top archetypes:")
+        for idx, arch in enumerate(sorted_archs[:3], 1):
+            lines.append(f"  {idx}. {arch.value}: {result.scores[arch]}/100")
+    elif result.label != VoiceLabel.NOT_ENOUGH_SIGNAL:
+        p = result.primary
+        s = result.secondary
+        if p:
+            lines += [
+                f"Primary: {p.archetype.value} — {p.score}/100",
+                f"  {p.rationale}",
+                "",
+            ]
+        if s:
+            lines += [
+                f"Secondary: {s.archetype.value} — {s.score}/100",
+                f"  {s.rationale}",
+                "",
+            ]
+        conf_text = _CONF_NAMES.get(result.confidence, str(result.confidence))
+        lines.append(f"Confidence: {conf_text} — {result.confidence_reason}")
+
+        all_spans = list(p.evidence if p else []) + list(s.evidence if s else [])
+        seen: set[str] = set()
+        phrases: list[str] = []
+        for span in all_spans:
+            if span.phrase not in seen:
+                seen.add(span.phrase)
+                phrases.append(span.phrase)
+        if phrases:
+            lines += ["", "Top phrases:"] + [f'  "{ph}"' for ph in phrases[:6]]
+
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
 # Screen: result
 # ---------------------------------------------------------------------------
 
@@ -441,10 +497,14 @@ def _screen_result() -> None:
             "clearly. Consider focusing your message around one primary archetype "
             "and revising phrases that pull in a different direction."
         )
-        if st.button("Revise and re-test", type="primary"):
-            st.session_state["screen"] = "paste"
-            # copy_text is preserved in session state
-            st.rerun()
+        rev_col, copy_col = st.columns([3, 2])
+        with rev_col:
+            if st.button("Revise and re-test", type="primary"):
+                st.session_state["screen"] = "paste"
+                # copy_text is preserved in session state
+                st.rerun()
+        with copy_col:
+            copy_to_clipboard(_build_result_text(result))
         return
 
     else:
@@ -492,11 +552,13 @@ def _screen_result() -> None:
         )
 
     st.divider()
-    act_col, ref_col = st.columns([3, 1])
+    act_col, copy_col, ref_col = st.columns([3, 2, 2])
     with act_col:
         if st.button("Analyze more copy", type="primary"):
             st.session_state["screen"] = "paste"
             st.rerun()
+    with copy_col:
+        copy_to_clipboard(_build_result_text(result))
     with ref_col:
         if st.button("The 12 archetypes", key="ref_from_result"):
             st.session_state["reference_from"] = "result"
