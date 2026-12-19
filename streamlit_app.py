@@ -578,13 +578,13 @@ def _intent_block(result, primary, secondary) -> None:
     if intended is None:
         return
 
-    # Determine reads-as label
+    # Determine reads-as label and badge per Figma
     if result.intended_match == "match":
         reads_as = primary.archetype.value
-        badge = "Match"
+        badge = "Matches A" if result.label == VoiceLabel.MIXED else "Match"
         badge_class = "jungai-intent-badge--match"
     elif result.intended_match == "secondary":
-        reads_as = f"{primary.archetype.value} (with {secondary.archetype.value})"
+        reads_as = secondary.archetype.value if result.label == VoiceLabel.MIXED else primary.archetype.value
         badge = "Matches B" if result.label == VoiceLabel.MIXED else "Matches second"
         badge_class = "jungai-intent-badge--secondary"
     else:
@@ -645,7 +645,7 @@ def _screen_result() -> None:
 
     with main_col:
         if result.label == VoiceLabel.MIXED:
-            # Mixed: two columns A / B
+            # Mixed: two columns A / B per Figma 8:129
             st.write(result.label_reason)
             col1, col2 = st.columns(2)
             with col1:
@@ -653,13 +653,19 @@ def _screen_result() -> None:
                 st.caption(_ARCH_MOTIVATION.get(primary.archetype.value, ""))
                 _confidence_line(result.confidence, result.confidence_reason)
                 confidence_bar(primary.score, result.confidence, result.confidence_reason)
-                st.caption("Phrases pointing here")
+                st.write(primary.rationale)
+                if primary.evidence:
+                    st.caption("Phrases pointing here")
+                    phrase_excerpt(st.session_state["copy_text"], list(primary.evidence))
             with col2:
                 st.markdown(f"**B — {secondary.archetype.value}**")
                 st.caption(_ARCH_MOTIVATION.get(secondary.archetype.value, ""))
                 _confidence_line(result.confidence, "")
                 confidence_bar(secondary.score, rank="secondary")
-                st.caption("Phrases pointing here")
+                st.write(secondary.rationale)
+                if secondary.evidence:
+                    st.caption("Phrases pointing here")
+                    phrase_excerpt(st.session_state["copy_text"], list(secondary.evidence))
 
         elif result.label == VoiceLabel.CONFUSED:
             st.write(result.label_reason)
@@ -706,9 +712,9 @@ def _screen_result() -> None:
             confidence_bar(secondary.score, rank="secondary")
             st.write(secondary.rationale)
 
-        # --- The phrases behind each archetype ---
+        # --- The phrases behind each archetype (Single only; Mixed shows per-column) ---
         all_spans = list(primary.evidence) + list(secondary.evidence)
-        if all_spans:
+        if all_spans and result.label != VoiceLabel.MIXED:
             st.divider()
             st.markdown("**The phrases behind each archetype**")
             # Legend — Figma exact string
@@ -733,10 +739,11 @@ def _screen_result() -> None:
             st.divider()
             with st.expander("Compared with what you intended", expanded=True):
                 _intent_block(result, primary, secondary)
-                # Mixed-specific note when B is not the intended
+                # Mixed: "The phrases under B are pulling away..." when
+                # the user intended A (match) or neither (mismatch).
                 if (
                     result.label == VoiceLabel.MIXED
-                    and result.intended_match not in ("match", "secondary")
+                    and result.intended_match in ("match", "mismatch")
                 ):
                     st.caption(
                         "The phrases under B are pulling your copy away from "
