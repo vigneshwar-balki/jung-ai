@@ -59,6 +59,49 @@ def _increment_daily() -> None:
 
 
 # ---------------------------------------------------------------------------
+# Sample copy texts — used by the "Try a sample" buttons on the Paste screen.
+#
+# Chosen to exercise four distinct result paths:
+#   MAYA  — Maya's consulting brand copy (Figma wireframe specifies this sample);
+#            Hero-toned voice that typically scores Single or Mixed → Hero/Sage.
+#   SINGLE — Outdoor gear brand in an Explorer Single voice (~65 words, clear lead).
+#   MIXED  — Fitness-tech brand where Hero and Magician compete (~68 words).
+#   SHORT  — A returns policy (< MIN_WORDS) demonstrating Not enough signal.
+# ---------------------------------------------------------------------------
+
+_SAMPLE_MAYA = (
+    "Twenty years working with brand teams taught me that content problems are "
+    "usually identity problems. When AI-generated posts swing from playful to "
+    "authoritative in the same week, the brand isn't confused — the team is. "
+    "Jung AI gives you a reading of your copy against all twelve archetypal "
+    "voices, so you know whether it sounds like you, not just whether it "
+    "sounds good."
+)
+
+_SAMPLE_SINGLE = (
+    "We make gear for the long haul. Every jacket is designed for the trail, "
+    "the summit and the descent — built to last years, not seasons. We test in "
+    "the backcountry so you don't have to guess. The planet is our only "
+    "customer, and we answer to it first. If it isn't essential, we don't make "
+    "it. If we make it, it endures."
+)
+
+_SAMPLE_MIXED = (
+    "You were built to push further. Our technology doesn't just track your "
+    "performance — it transforms it. Whether you're crossing a finish line for "
+    "the first time or chasing a personal record, every tool we make exists to "
+    "help you do what you thought was impossible. The body is capable of more "
+    "than the mind believes. We build the technology to prove it."
+)
+
+_SAMPLE_SHORT = (
+    "Free returns on all orders within 30 days. Items must be in their original "
+    "condition with tags attached. Contact our support team to initiate a return. "
+    "Refunds are processed within five to seven business days."
+)
+
+
+# ---------------------------------------------------------------------------
 # Session state initialisation
 # ---------------------------------------------------------------------------
 
@@ -120,6 +163,25 @@ def _screen_paste() -> None:
         help="Choose the archetype you think this copy expresses.",
     )
     intended_archetype: Archetype | None = archetype_options[intended_sel]
+
+    # --- Sample copy buttons ---
+    st.caption("Try a sample:")
+    s_col1, s_col2, s_col3, s_col4 = st.columns(4)
+    if s_col1.button("Maya's copy", help="Brand consultant pitch — expected: Single or Mixed"):
+        st.session_state["copy_text"] = _SAMPLE_MAYA
+        st.rerun()
+    if s_col2.button("Single voice", help="Outdoor gear brand — expected: Single → Explorer"):
+        st.session_state["copy_text"] = _SAMPLE_SINGLE
+        st.rerun()
+    if s_col3.button("Mixed voices", help="Fitness-tech brand — expected: Mixed → Hero + Magician"):
+        st.session_state["copy_text"] = _SAMPLE_MIXED
+        st.rerun()
+    if s_col4.button(
+        "Not enough signal",
+        help="Returns policy snippet (< 40 words) — expected: Not enough signal",
+    ):
+        st.session_state["copy_text"] = _SAMPLE_SHORT
+        st.rerun()
 
     copy_text: str = st.text_area(
         "Paste your brand copy",
