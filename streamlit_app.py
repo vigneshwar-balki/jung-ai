@@ -250,9 +250,8 @@ def _screen_result() -> None:
     st.title("Jung AI — Result")
 
     result_label(result.label)
-    st.write(result.label_reason)
 
-    # --- Not-enough-signal path: no archetype named. ---
+    # --- Not-enough-signal path: show guidance without repeating the label. ---
     if result.label == VoiceLabel.NOT_ENOUGH_SIGNAL:
         st.info(
             f"Try a longer passage — at least {MIN_WORDS} words. "
@@ -263,6 +262,8 @@ def _screen_result() -> None:
             st.session_state["screen"] = "paste"
             st.rerun()
         return
+
+    st.write(result.label_reason)
 
     # --- Primary archetype ---
     primary = result.primary
