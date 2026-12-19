@@ -5,5 +5,11 @@ backgroundColor = "#ffffff"
 secondaryBackgroundColor = "#f7f5f0"
 textColor = "#1a1a1a"
 
+# Inter loaded from Google Fonts.  Streamlit's "Name:url" format loads the CSS
+# file (which contains the @font-face declarations) and registers the family.
+# The ", sans-serif" after the URL is the generic fallback.
+font        = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap, sans-serif"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap, sans-serif"
+
 [browser]
 gatherUsageStats = false
