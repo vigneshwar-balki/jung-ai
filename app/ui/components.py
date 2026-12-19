@@ -65,16 +65,46 @@ _BAND_TEXT: dict[ConfidenceBand, str] = {
 }
 
 
-def confidence_bar(score: int, band: ConfidenceBand, reason: str) -> None:
-    """
-    Render a labelled progress bar for an archetype score.
+def confidence_bar(
+    score: int,
+    band: ConfidenceBand | None = None,
+    reason: str = "",
+    *,
+    rank: str = "primary",
+) -> None:
+    """Render a custom HTML score bar for an archetype.
 
-    The bar shows the raw score (0–100); band name and reason appear as a
-    caption below it.
+    Args:
+        score:  Archetype median score, 0–100.
+        band:   Confidence band.  When provided (primary archetype), the band
+                name and reason sentence are shown below the bar.
+        reason: Code-generated reason sentence (design doc §8.4).
+        rank:   "primary" → data-fill (#1a1a1a); "secondary" → data-fill-secondary (#8a8780).
+                Controls bar colour only; does not affect whether band text is shown.
+
+    Design doc §11.2: "Rank=Top uses data-fill, Rank=Second uses data-fill-secondary."
+    White bar track keeps secondary bar above the 3:1 non-text contrast threshold
+    (design doc §11.5 — data-fill-secondary on bg-muted is 2.98:1, just below; on
+    white it clears 3:1).
     """
     clamped = max(0, min(100, score))
-    st.progress(clamped / 100, text=f"Score: {clamped} / 100")
-    st.caption(f"{_BAND_TEXT[band]} — {html.escape(reason)}")
+    css_fill = "jungai-score-fill--primary" if rank == "primary" else "jungai-score-fill--secondary"
+
+    band_html = ""
+    if band is not None:
+        band_text = html.escape(f"{_BAND_TEXT[band]} — {reason}")
+        band_html = f'<div class="jungai-band-label">{band_text}</div>'
+
+    st.markdown(
+        f'<div class="jungai-score-bar" role="img" aria-label="Score {clamped} out of 100">'
+        f'  <div class="jungai-score-label">Score: {clamped} / 100</div>'
+        f'  <div class="jungai-score-track">'
+        f'    <div class="{html.escape(css_fill)} jungai-score-fill" style="width:{clamped}%"></div>'
+        f"  </div>"
+        f"{band_html}"
+        f"</div>",
+        unsafe_allow_html=True,
+    )
 
 
 # ---------------------------------------------------------------------------

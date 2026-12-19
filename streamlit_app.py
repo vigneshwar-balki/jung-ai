@@ -279,8 +279,7 @@ def _screen_result() -> None:
     assert secondary is not None
 
     st.subheader(f"Secondary: {secondary.archetype.value}")
-    clamped = max(0, min(100, secondary.score))
-    st.progress(clamped / 100, text=f"Score: {clamped} / 100")
+    confidence_bar(secondary.score, rank="secondary")
     st.write(secondary.rationale)
 
     # --- Intended archetype comparison ---
