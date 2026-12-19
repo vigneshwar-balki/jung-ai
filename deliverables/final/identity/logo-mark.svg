@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" role="img" aria-labelledby="mark-title">
+  <title id="mark-title">JungAI</title>
+  <!-- 12 spokes in ARCHETYPES fixed order, clockwise from 12 o'clock.          -->
+  <!-- Hub radius ≈ 15 % of the mark (3.5 / 22). Square caps. #1A1A1A except   -->
+  <!-- spoke 8 (Lover, 7–8 o'clock) which is #7A0000 and the longest.          -->
+
+  <!-- 0 Innocent – 12 o'clock -->
+  <line x1="22.00" y1="18.50" x2="22.00" y2="9.50"  stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- 1 Everyman – 1 o'clock -->
+  <line x1="23.75" y1="18.97" x2="27.25" y2="12.91" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- 2 Hero – 2 o'clock -->
+  <line x1="25.03" y1="20.25" x2="36.29" y2="13.75" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- 3 Rebel – 3 o'clock -->
+  <line x1="25.50" y1="22.00" x2="33.50" y2="22.00" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- 4 Explorer – 4–5 o'clock -->
+  <line x1="25.03" y1="23.75" x2="35.42" y2="29.75" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- 5 Sage – 5 o'clock -->
+  <line x1="23.75" y1="25.03" x2="27.25" y2="31.09" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- 6 Magician – 6 o'clock -->
+  <line x1="22.00" y1="25.50" x2="22.00" y2="35.50" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- 7 Lover – 7–8 o'clock · accent · longest -->
+  <line x1="20.25" y1="25.03" x2="11.25" y2="40.62" stroke="#7A0000" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- 8 Jester – 8 o'clock -->
+  <line x1="18.97" y1="23.75" x2="12.04" y2="27.75" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- 9 Caregiver – 9 o'clock -->
+  <line x1="18.50" y1="22.00" x2="12.50" y2="22.00" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- 10 Creator – 10 o'clock -->
+  <line x1="18.97" y1="20.25" x2="9.44"  y2="14.75" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="square"/>
+  <!-- 11 Ruler – 11 o'clock -->
+  <line x1="20.25" y1="18.97" x2="15.75" y2="11.17" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="square"/>
+</svg>

@@ -8,6 +8,7 @@
 #   both resolve without any path manipulation — the same layout that works
 #   for local `streamlit run streamlit_app.py`.
 
+import base64
 import datetime
 import html
 import os
@@ -42,6 +43,18 @@ from jungai.schema import AnalysisRequest, Archetype, ConfidenceBand, VoiceLabel
 # Site URL placeholder — replace with real URL before launch.
 # ---------------------------------------------------------------------------
 _SITE_URL = "#"
+
+_MARK_PATH = Path(__file__).parent / "app" / "ui" / "logo-mark.svg"
+
+
+@st.cache_resource
+def _logo_mark_uri() -> str:
+    """Return logo-mark.svg as a base64 data URI (cached across reruns)."""
+    if not _MARK_PATH.is_file():
+        return ""
+    return "data:image/svg+xml;base64," + base64.b64encode(
+        _MARK_PATH.read_bytes()
+    ).decode()
 
 
 # ---------------------------------------------------------------------------
@@ -191,12 +204,19 @@ _STEP_LABELS: dict[str, str] = {
 
 
 def _tool_header(screen: str) -> None:
-    """Render the Figma tool header: logo · step label · Back to site."""
+    """Render the Figma tool header: logo mark · 'JungAI' · step label · Back to site."""
     step_label = _STEP_LABELS.get(screen, "")
-    # Single-row flex layout: left = logo+name, centre = step, right = back link.
+    uri = _logo_mark_uri()
+    if uri:
+        logo_img = (
+            f'<img src="{uri}" width="28" height="28" alt="" aria-hidden="true"'
+            f' style="vertical-align:middle;margin-right:6px;">'
+        )
+    else:
+        logo_img = ""
     st.markdown(
         f'<div class="jungai-tool-header">'
-        f'  <span class="jungai-tool-header__brand">&#9711;&nbsp;JungAI</span>'
+        f'  <span class="jungai-tool-header__brand">{logo_img}JungAI</span>'
         f'  <span class="jungai-tool-header__step">{html.escape(step_label)}</span>'
         f'  <a class="jungai-tool-header__back" href="{_SITE_URL}">Back to site</a>'
         f'</div>',
@@ -957,11 +977,19 @@ def _inject_theme() -> None:
 
 def main() -> None:
     st.set_page_config(
-        page_title="Jung AI",
-        page_icon="\U0001f52e",  # 🔮
+        page_title="JungAI",
+        page_icon="\U0001f52e",  # 🔮 fallback; SVG favicon injected below
         layout="centered",
     )
     _inject_theme()
+    # SVG favicon — injected via <link> in body; modern browsers (Chrome 80+,
+    # Firefox 41+, Safari 14+) honour it even outside <head>.
+    uri = _logo_mark_uri()
+    if uri:
+        st.markdown(
+            f'<link rel="icon" type="image/svg+xml" href="{uri}">',
+            unsafe_allow_html=True,
+        )
 
     # Inject API key from Streamlit secrets into the env variable that
     # get_client("anthropic") reads.  Never display or log the key.
