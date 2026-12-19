@@ -194,9 +194,19 @@ def _screen_paste() -> None:
     )
 
     # Live word / character counter below the text area.
+    # Counter text turns accent color (#7a0000) when the character limit is exceeded
+    # so the over-limit state is immediately visible (design doc §11.3).
     word_count = len(copy_text.split()) if copy_text.strip() else 0
     char_count = len(copy_text)
-    st.caption(f"{word_count} word(s) · {char_count:,} / {MAX_CHARS:,} characters")
+    if char_count > MAX_CHARS:
+        counter_html = (
+            f'<span style="color:var(--color-accent,#7a0000);font-size:0.875rem;">'
+            f"{word_count} word(s) \u00b7 {char_count:,} / {MAX_CHARS:,} characters"
+            f"</span>"
+        )
+        st.markdown(counter_html, unsafe_allow_html=True)
+    else:
+        st.caption(f"{word_count} word(s) \u00b7 {char_count:,} / {MAX_CHARS:,} characters")
 
     # Limit checks — evaluate all three so the most urgent warning is shown.
     copy_ok, copy_reason = check_copy(copy_text)
@@ -247,6 +257,18 @@ def _screen_paste() -> None:
 
 def _screen_analyzing() -> None:
     st.title("Jung AI")
+
+    # ARIA live region — announced immediately by screen readers (WCAG 4.1.3,
+    # design doc §11.5 "Analyzing screen announces progress through a polite
+    # live region").  The spinner text alone is not surfaced to assistive tech.
+    st.markdown(
+        '<div role="status" aria-live="polite" aria-atomic="true" '
+        'style="position:absolute;width:1px;height:1px;overflow:hidden;'
+        'clip:rect(0,0,0,0);white-space:nowrap;">'
+        "Analyzing your copy. This takes about 15 seconds."
+        "</div>",
+        unsafe_allow_html=True,
+    )
 
     request = AnalysisRequest(
         copy_text=st.session_state["copy_text"],
