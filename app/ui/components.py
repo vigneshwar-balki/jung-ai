@@ -30,7 +30,7 @@ from string import ascii_uppercase
 
 import streamlit as st
 
-from jungai.archetypes import ARCHETYPES
+from jungai.archetypes import ARCHETYPES, GROUP_BY_NAME
 from jungai.schema import Archetype, ConfidenceBand, EvidenceSpan, VoiceLabel
 
 
@@ -399,16 +399,21 @@ def build_archetype_wheel_svg(
             )
 
         # Label: text-anchor depends on which side of the wheel.
+        # Label colour uses the archetype's motivation-group ink so the
+        # grouping is visible on the wheel without relying on color alone
+        # (the group name is always readable in the reference screen).
         lx = cx + label_r * math.cos(angle_rad)
         ly = cy + label_r * math.sin(angle_rad)
         cos_a = math.cos(angle_rad)
         anchor = "start" if cos_a > 0.15 else ("end" if cos_a < -0.15 else "middle")
         name_safe = html.escape(archetype_def.name)
+        group_info = GROUP_BY_NAME.get(getattr(archetype_def, "group", ""))
+        label_fill = group_info.ink if group_info else "#4a4a4a"
 
         labels_svg.append(
             f'<text x="{lx:.2f}" y="{ly:.2f}" '
             f'font-family="Inter, system-ui, sans-serif" font-size="11" '
-            f'fill="#4a4a4a" text-anchor="{anchor}" dominant-baseline="middle">'
+            f'fill="{label_fill}" text-anchor="{anchor}" dominant-baseline="middle">'
             f'{name_safe}'
             f'</text>'
         )

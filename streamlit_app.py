@@ -34,7 +34,7 @@ from jungai.limits import (
     check_daily_cap,
     check_session_cap,
 )
-from jungai.archetypes import ARCHETYPES
+from jungai.archetypes import ARCHETYPES, GROUP_BY_NAME, MOTIVATION_GROUPS
 from jungai.pipeline import AnalysisFailed, analyze
 from jungai.schema import AnalysisRequest, Archetype, ConfidenceBand, VoiceLabel
 
@@ -814,9 +814,11 @@ def _screen_result() -> None:
 def _screen_reference() -> None:
     """Archetype reference screen — Figma 9:206.
 
-    Lists all 12 archetypes from jungai/archetypes.py with their core
-    motivation, motto and example brands.  A Back button returns the user
-    to whichever screen linked here (paste or result).
+    Archetypes are listed grouped under their Mark & Pearson motivation group.
+    A "Group by motivation" filter (All / Independence / Mastery / Belonging /
+    Stability) narrows the display.  Each item carries a 4px left bar in the
+    group ink on the group tint so the grouping is always visible — never
+    relies on color alone.
     """
     _tool_header("reference")
     st.title("The 12 Archetypes")
@@ -831,33 +833,68 @@ def _screen_reference() -> None:
 
     st.divider()
 
-    for archetype in ARCHETYPES:
-        brands = ", ".join(archetype.example_brands)
-        name_safe = html.escape(archetype.name)
-        motto_safe = html.escape(archetype.motto)
-        motivation_safe = html.escape(archetype.core_motivation)
-        brands_safe = html.escape(brands)
+    # --- Group by motivation filter (Figma site page) ---
+    filter_options = ["All"] + [g.name for g in MOTIVATION_GROUPS]
+    selected_group = st.radio(
+        "Group by motivation",
+        options=filter_options,
+        horizontal=True,
+    )
+
+    groups_to_show = (
+        MOTIVATION_GROUPS
+        if selected_group == "All"
+        else tuple(g for g in MOTIVATION_GROUPS if g.name == selected_group)
+    )
+
+    # --- Render archetypes grouped and styled ---
+    for group in groups_to_show:
+        archs_in_group = [a for a in ARCHETYPES if a.group == group.name]
+        ink = group.ink
+        tint = group.tint
+        gname_safe = html.escape(group.name)
+
+        # Group header strip
         st.markdown(
-            f"<div class='jungai-panel' style='margin-bottom:12px;'>"
-            f"<strong style='font-size:1.1rem;'>{name_safe}</strong><br>"
-            f"<span style='color:var(--color-text-secondary);font-size:0.85rem;'>"
-            f"Core motivation: <em>{motivation_safe}</em>"
-            f"</span><br>"
-            f"<span style='font-size:0.95rem;'>Motto: \u201c{motto_safe}\u201d</span><br>"
-            f"<span style='font-size:0.85rem;color:var(--color-text-secondary);'>"
-            f"Example brands: {brands_safe}"
-            f"</span><br>"
-            f"<span style='font-size:0.85rem;margin-top:6px;display:block;'>"
-            f"<strong>Sounds like:</strong> "
-            f"<em>[Example line in the {name_safe}\u2019s voice \u2014 to be written]</em>"
-            f"</span>"
-            f"<span style='font-size:0.85rem;'>"
-            f"<strong>Doesn\u2019t sound like:</strong> "
-            f"<em>[Same idea, off-archetype \u2014 to be written]</em>"
-            f"</span>"
-            f"</div>",
+            f'<div style="border-left:4px solid {ink};background:{tint};'
+            f'padding:5px 12px;margin:16px 0 6px 0;">'
+            f'<span style="font-family:var(--font-family);font-weight:700;'
+            f'font-size:0.8rem;letter-spacing:0.08em;text-transform:uppercase;'
+            f'color:{ink};">{gname_safe}</span>'
+            f'</div>',
             unsafe_allow_html=True,
         )
+
+        for archetype in archs_in_group:
+            brands = ", ".join(archetype.example_brands)
+            name_safe = html.escape(archetype.name)
+            motto_safe = html.escape(archetype.motto)
+            motivation_safe = html.escape(archetype.core_motivation)
+            brands_safe = html.escape(brands)
+            st.markdown(
+                f'<div style="border-left:4px solid {ink};background:{tint};'
+                f'padding:12px 16px;margin-bottom:8px;">'
+                f'<strong style="font-size:1.05rem;color:{ink};">{name_safe}</strong><br>'
+                f'<span style="font-size:0.85rem;color:{ink};">'
+                f'Core motivation: <em>{motivation_safe}</em>'
+                f'</span><br>'
+                f'<span style="font-size:0.9rem;color:{ink};">'
+                f'Motto: \u201c{motto_safe}\u201d'
+                f'</span><br>'
+                f'<span style="font-size:0.85rem;color:{ink};">'
+                f'Example brands: {brands_safe}'
+                f'</span><br>'
+                f'<span style="font-size:0.85rem;color:{ink};display:block;margin-top:6px;">'
+                f'<strong>Sounds like:</strong> '
+                f'<em>[Example line in the {name_safe}\u2019s voice \u2014 to be written]</em>'
+                f'</span>'
+                f'<span style="font-size:0.85rem;color:{ink};">'
+                f'<strong>Doesn\u2019t sound like:</strong> '
+                f'<em>[Same idea, off-archetype \u2014 to be written]</em>'
+                f'</span>'
+                f'</div>',
+                unsafe_allow_html=True,
+            )
 
     st.divider()
     st.caption(

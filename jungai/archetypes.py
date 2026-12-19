@@ -24,18 +24,53 @@ from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
+class MotivationGroup:
+    """One of the four Mark & Pearson motivation groups.
+
+    ink  — dark colour for text and borders (passes WCAG AA on tint and white).
+    tint — light background colour.
+    Both colours keep #7A0000 out of the palette so the brand accent is
+    not confused with any group.
+    """
+
+    name: str   # "Independence" | "Mastery" | "Belonging" | "Stability"
+    ink: str    # hex, e.g. "#3F5A4C"
+    tint: str   # hex, e.g. "#EBF0EC"
+
+
+# ---------------------------------------------------------------------------
+# Four motivation groups (Mark & Pearson).  Fixed order: Independence first,
+# then Mastery, Belonging, Stability — matches the Figma "Group by motivation"
+# filter order.
+# ---------------------------------------------------------------------------
+
+MOTIVATION_GROUPS: tuple[MotivationGroup, ...] = (
+    MotivationGroup("Independence", "#3F5A4C", "#EBF0EC"),
+    MotivationGroup("Mastery",      "#7A4516", "#F5EDE3"),
+    MotivationGroup("Belonging",    "#5A3F66", "#F1ECF3"),
+    MotivationGroup("Stability",    "#284763", "#EAEFF4"),
+)
+
+# Lookup by group name — O(1) access from UI/component code.
+GROUP_BY_NAME: dict[str, MotivationGroup] = {g.name: g for g in MOTIVATION_GROUPS}
+
+
+@dataclass(frozen=True)
 class ArchetypeDefinition:
     """
     Immutable definition of one Jungian brand archetype.
 
-    All three text fields are injected verbatim into the scoring prompt
-    (design doc §7, "Definitions from archetypes.py") so the model and the
-    UI always read the same description.  Frozen so a prompt-builder cannot
-    accidentally mutate a shared instance.
+    All text fields (except group) are injected verbatim into the scoring
+    prompt (design doc §7, "Definitions from archetypes.py") so the model
+    and the UI always read the same description.  Frozen so a prompt-builder
+    cannot accidentally mutate a shared instance.
     """
 
     name: str
     """Display name used in the UI and in every Pydantic enum value."""
+
+    group: str
+    """Mark & Pearson motivation group: one of the four MOTIVATION_GROUPS names."""
 
     core_motivation: str
     """What this archetype fundamentally wants — one short phrase."""
@@ -58,6 +93,7 @@ class ArchetypeDefinition:
 ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ArchetypeDefinition(
         name="Innocent",
+        group="Independence",
         core_motivation="To experience paradise",
         motto="Keep it simple, keep it good",
         example_brands=(
@@ -67,6 +103,7 @@ ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ),
     ArchetypeDefinition(
         name="Everyman",
+        group="Belonging",
         core_motivation="To connect and belong",
         motto="Made for everyone",
         example_brands=(
@@ -76,6 +113,7 @@ ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ),
     ArchetypeDefinition(
         name="Hero",
+        group="Mastery",
         core_motivation="To prove worth through courageous action",
         motto="Rise to the challenge",
         example_brands=(
@@ -85,6 +123,7 @@ ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ),
     ArchetypeDefinition(
         name="Rebel",
+        group="Mastery",
         core_motivation="To overturn what isn't working",
         motto="Break the rules that don't work",
         example_brands=(
@@ -94,6 +133,7 @@ ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ),
     ArchetypeDefinition(
         name="Explorer",
+        group="Independence",
         core_motivation="To experience freedom and find yourself",
         motto="Go further",
         example_brands=(
@@ -103,6 +143,7 @@ ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ),
     ArchetypeDefinition(
         name="Sage",
+        group="Independence",
         core_motivation="To understand the world and share wisdom",
         motto="Seek the truth",
         example_brands=(
@@ -112,6 +153,7 @@ ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ),
     ArchetypeDefinition(
         name="Magician",
+        group="Mastery",
         core_motivation="To make dreams come true",
         motto="Make the impossible real",
         example_brands=(
@@ -121,6 +163,7 @@ ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ),
     ArchetypeDefinition(
         name="Lover",
+        group="Belonging",
         core_motivation="To find and give love",
         motto="Indulge the senses",
         example_brands=(
@@ -130,6 +173,7 @@ ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ),
     ArchetypeDefinition(
         name="Jester",
+        group="Belonging",
         core_motivation="To live in the moment with full enjoyment",
         motto="Life's too short to be serious",
         example_brands=(
@@ -139,6 +183,7 @@ ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ),
     ArchetypeDefinition(
         name="Caregiver",
+        group="Stability",
         core_motivation="To protect and care for others",
         motto="Protect and nurture",
         example_brands=(
@@ -148,6 +193,7 @@ ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ),
     ArchetypeDefinition(
         name="Creator",
+        group="Stability",
         core_motivation="To create something of enduring value",
         motto="If you can imagine it, make it",
         example_brands=(
@@ -157,6 +203,7 @@ ARCHETYPES: tuple[ArchetypeDefinition, ...] = (
     ),
     ArchetypeDefinition(
         name="Ruler",
+        group="Stability",
         core_motivation="To create prosperity and success",
         motto="Lead with authority",
         example_brands=(
