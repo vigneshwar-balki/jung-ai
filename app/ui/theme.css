@@ -242,6 +242,31 @@ p { line-height: 1.55; }
 }
 
 /* -------------------------------------------------------------------------
+ * Vertical spacing — 8/16/24px rhythm
+ *
+ * Streamlit's default vertical gap between elements in a stVerticalBlock is
+ * ~1rem (16px).  Reducing to 0.5rem (8px) aligns with the design rhythm.
+ * Section-level gaps (before headings, after dividers) are left at their
+ * natural size; only the tight form-element spacing is reduced here.
+ * stElementContainer bottom-padding is zeroed so adjacent widgets don't
+ * accumulate double-spacing.
+ * ------------------------------------------------------------------------- */
+
+[data-testid="stVerticalBlock"] {
+  gap: 0.5rem !important;        /* 8px between elements */
+}
+
+/* Columns gap: 16px */
+[data-testid="stHorizontalBlock"] {
+  gap: 1rem !important;
+}
+
+/* Remove extra padding from element wrappers so gap is the sole spacer */
+[data-testid="stElementContainer"] {
+  padding-bottom: 0 !important;
+}
+
+/* -------------------------------------------------------------------------
  * Alert boxes — square corners
  * ------------------------------------------------------------------------- */
 
