@@ -448,7 +448,7 @@ def build_archetype_wheel_svg(
     )
 
     return (
-        '<div style="position:relative;margin:16px 0;">'
+        '<div style="position:relative;margin:16px auto;max-width:420px;">'
         + svg
         + hidden_table
         + '</div>'
