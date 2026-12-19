@@ -132,11 +132,32 @@ p { line-height: 1.55; }
   border-color: #333333 !important;
 }
 
-[data-testid="stBaseButton-secondary"],
-[data-testid="stBaseButton-tertiary"] {
+[data-testid="stBaseButton-secondary"] {
   background-color: var(--color-bg-page) !important;
   color: var(--color-text-primary) !important;
   border: 1px solid var(--color-border-strong) !important;
+}
+
+/* Tertiary buttons render as inline text links — underlined, no border/bg.
+ * Used for "What are the 12 archetypes?" and similar contextual links. */
+[data-testid="stBaseButton-tertiary"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--color-text-primary) !important;
+  text-decoration: underline !important;
+  text-decoration-color: var(--color-text-primary) !important;
+  padding: 0 2px !important;
+  font-weight: 400 !important;
+  font-size: var(--font-size-body) !important;
+  min-height: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+}
+[data-testid="stBaseButton-tertiary"]:hover {
+  color: var(--color-text-secondary) !important;
+  background: transparent !important;
+  text-decoration: underline !important;
 }
 
 /* Focus rings on buttons */

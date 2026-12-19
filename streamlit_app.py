@@ -238,7 +238,7 @@ def _screen_paste() -> None:
         "Paste copy and JungAI will score it against all 12 archetypes. "
         "It works for personal and organizational brands."
     )
-    if st.button("What are the 12 archetypes?", key="ref_from_paste_top"):
+    if st.button("What are the 12 archetypes?", key="ref_from_paste_top", type="tertiary"):
         st.session_state["reference_from"] = "paste"
         st.session_state["screen"] = "reference"
         st.rerun()
