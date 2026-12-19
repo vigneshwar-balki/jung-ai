@@ -830,22 +830,39 @@ def _screen_reference() -> None:
     st.divider()
 
     for archetype in ARCHETYPES:
-        brands = " \u00b7 ".join(archetype.example_brands[:4])
+        brands = ", ".join(archetype.example_brands)
+        name_safe = html.escape(archetype.name)
+        motto_safe = html.escape(archetype.motto)
+        motivation_safe = html.escape(archetype.core_motivation)
+        brands_safe = html.escape(brands)
         st.markdown(
             f"<div class='jungai-panel' style='margin-bottom:12px;'>"
-            f"<strong style='font-size:1.1rem;'>{html.escape(archetype.name)}</strong><br>"
-            f"<span style='color:var(--color-text-secondary);font-size:0.9rem;'>"
-            f"<em>{html.escape(archetype.core_motivation)}</em>"
+            f"<strong style='font-size:1.1rem;'>{name_safe}</strong><br>"
+            f"<span style='color:var(--color-text-secondary);font-size:0.85rem;'>"
+            f"Core motivation: <em>{motivation_safe}</em>"
             f"</span><br>"
-            f"\u201c{html.escape(archetype.motto)}\u201d<br>"
+            f"<span style='font-size:0.95rem;'>Motto: \u201c{motto_safe}\u201d</span><br>"
             f"<span style='font-size:0.85rem;color:var(--color-text-secondary);'>"
-            f"e.g. {html.escape(brands)}"
+            f"Example brands: {brands_safe}"
+            f"</span><br>"
+            f"<span style='font-size:0.85rem;margin-top:6px;display:block;'>"
+            f"<strong>Sounds like:</strong> "
+            f"<em>[Example line in the {name_safe}\u2019s voice \u2014 to be written]</em>"
+            f"</span>"
+            f"<span style='font-size:0.85rem;'>"
+            f"<strong>Doesn\u2019t sound like:</strong> "
+            f"<em>[Same idea, off-archetype \u2014 to be written]</em>"
             f"</span>"
             f"</div>",
             unsafe_allow_html=True,
         )
 
     st.divider()
+    st.caption(
+        "Personal-brand examples: "
+        "[Typical roles] \u00b7 [A sample line, e.g. how a Hero\u2019s LinkedIn About "
+        "section sounds]. Real people are never labeled with archetypes."
+    )
     if st.button("\u2190 Back", key="ref_back_bottom"):
         st.session_state["screen"] = st.session_state.get("reference_from", "paste")
         st.rerun()
