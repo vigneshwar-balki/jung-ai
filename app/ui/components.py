@@ -40,29 +40,40 @@ from jungai.schema import Archetype, ConfidenceBand, EvidenceSpan, VoiceLabel
 
 
 def _minify_css(css: str) -> str:
-    """Strip comments and collapse whitespace so the CSS is a single line.
+    """Strip comments, @import rules, and collapse whitespace to ONE line.
 
-    Why: st.markdown processes content between <style> tags as Markdown.
-    CSS block comments (/* ... */) become Markdown bullets; indented rules
-    become code blocks; newlines create paragraphs.  Removing comments and
-    collapsing all whitespace runs to a single space produces one flat line
-    that Markdown cannot misinterpret as structured text.
+    Why this must be a true single line:
+      st.markdown(unsafe_allow_html=True) passes the string through
+      Streamlit's Markdown renderer before inserting it into the page.
+      Any newline is treated as a paragraph break, so multi-line CSS
+      leaks out of the <style> tag and renders as visible page text —
+      the exact bug seen on Streamlit Cloud.
+
+    Why @import is removed:
+      Inter is now loaded via config.toml (font = "Inter:...GFontsURL"),
+      so the @import inside the CSS is redundant.  More importantly,
+      @import url(...) inside an st.markdown injection can confuse
+      Streamlit Cloud's HTML sanitiser, causing the whole <style> block
+      to be dropped or rendered as text.
 
     Steps (order matters):
-      1. Remove /* ... */ comments — non-greedy, DOTALL so they span lines.
-      2. Collapse every whitespace run (spaces, tabs, newlines) to one space.
-      3. Strip leading/trailing whitespace.
+      1. Remove /* ... */ block comments — DOTALL so they span lines.
+      2. Remove @import ... ; rules — font loaded from config.toml.
+      3. Collapse every whitespace run (spaces, tabs, newlines) to one space.
+      4. Strip leading/trailing whitespace.
     """
     no_comments = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
-    return re.sub(r"\s+", " ", no_comments).strip()
+    no_imports  = re.sub(r"@import\s+[^;]+;", "", no_comments)
+    return re.sub(r"\s+", " ", no_imports).strip()
 
 
 def build_style_tag(css: str) -> str:
-    """Return minified css wrapped in a <style> tag for st.markdown injection.
+    """Return css wrapped in a single-line <style> tag for st.markdown injection.
 
-    Minifies before wrapping so the injected string is one line with no
-    newlines or comments that Markdown could interpret as bullets or code
-    blocks (see _minify_css for the full explanation).
+    Strips comments, removes @import rules, and collapses all whitespace so
+    the entire output is ONE line.  Streamlit's Markdown renderer treats any
+    newline as a paragraph break, so a multi-line string would render the CSS
+    as visible page text instead of applying it as styles.
 
     Pure function — no Streamlit calls, no I/O.
     """

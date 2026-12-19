@@ -78,6 +78,26 @@ class TestBuildStyleTag:
         result = build_style_tag("")
         assert result == "<style></style>"
 
+    def test_at_import_stripped(self) -> None:
+        """@import rules must be removed — font loaded from config.toml."""
+        from app.ui.components import build_style_tag
+        css = "@import url('https://fonts.googleapis.com/css2?family=Inter'); body { color: red; }"
+        result = build_style_tag(css)
+        assert "@import" not in result
+
+    def test_no_newline_in_output(self) -> None:
+        """Output is exactly one line — no \\n anywhere."""
+        from app.ui.components import build_style_tag
+        result = build_style_tag("a { color: red; }\nb { color: blue; }")
+        assert "\n" not in result
+
+    def test_starts_style_ends_style(self) -> None:
+        """Output starts with <style> and ends with </style>."""
+        from app.ui.components import build_style_tag
+        result = build_style_tag("body { margin: 0; }")
+        assert result.startswith("<style>")
+        assert result.endswith("</style>")
+
 
 class TestLoadThemeTag:
     """load_theme_tag reads theme.css and returns a minified single-line style tag."""
@@ -119,11 +139,23 @@ class TestLoadThemeTag:
         assert "--color-accent" in result
         assert "--color-data-fill" in result
 
-    def test_contains_import(self) -> None:
-        """@import for Inter font must survive minification."""
+    def test_no_at_import(self) -> None:
+        """@import must be stripped — Inter is loaded from config.toml, not CSS."""
         from app.ui.components import load_theme_tag
         result = load_theme_tag(self._CSS_PATH)
-        assert result is not None and "@import" in result
+        assert result is not None and "@import" not in result
+
+    def test_no_newlines(self) -> None:
+        """Output is exactly one line."""
+        from app.ui.components import load_theme_tag
+        result = load_theme_tag(self._CSS_PATH)
+        assert result is not None and "\n" not in result
+
+    def test_no_block_comments_in_theme(self) -> None:
+        """/* ... */ comments stripped from real theme CSS."""
+        from app.ui.components import load_theme_tag
+        result = load_theme_tag(self._CSS_PATH)
+        assert result is not None and "/*" not in result
 
     def test_returns_none_for_missing_file(self) -> None:
         from app.ui.components import load_theme_tag
