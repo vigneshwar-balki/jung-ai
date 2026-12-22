@@ -993,7 +993,7 @@ def main() -> None:
     st.set_page_config(
         page_title="JungAI",
         page_icon="\U0001f52e",  # 🔮 fallback; SVG favicon injected below
-        layout="centered",
+        layout="wide",   # width constrained to 1184px by CSS on stMainBlockContainer
     )
     _inject_theme()
     # SVG favicon — injected via <link> in body; modern browsers (Chrome 80+,

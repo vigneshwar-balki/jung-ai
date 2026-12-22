@@ -67,6 +67,39 @@
 }
 
 /* -------------------------------------------------------------------------
+ * Page width — Figma 1280px frame = 1184px content (1280 − 48px × 2 margins)
+ *
+ * layout="wide" gives us full-viewport control; we re-apply the max-width
+ * and auto-centering here.  stMainBlockContainer is the outermost div that
+ * wraps all rendered content in Streamlit's wide layout.
+ *
+ * Paste-screen two-column layout (form : panel ≈ 2:1):
+ *   Streamlit st.columns([2, 1]) already sets the ratio; at ≤768px we
+ *   override flex to stack both columns to full width.
+ * ------------------------------------------------------------------------- */
+
+[data-testid="stMainBlockContainer"] {
+  max-width: 1184px !important;
+  padding-left:  24px !important;
+  padding-right: 24px !important;
+  margin-left:  auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* Stack two-column layouts below 768 px */
+@media (max-width: 768px) {
+  [data-testid="stHorizontalBlock"] {
+    flex-direction: column !important;
+  }
+  [data-testid="stHorizontalBlock"] > [data-testid="stColumn"] {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+/* -------------------------------------------------------------------------
  * Base — font + type scale (design doc §11)
  *
  * Font sizes and weights for h1–h3 are set in config.toml via
