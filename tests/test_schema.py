@@ -393,6 +393,64 @@ class TestAnalysisResultNotEnoughSignal:
             ))
 
 
+class TestConfusedResultLayout:
+    """Confused label shows top two archetypes (PRD: 'show top two with confidence').
+
+    The schema guarantees primary and secondary for Confused, matching the
+    Mixed layout.  A third archetype is available from result.scores for the
+    'A third voice … also competes.' caption.
+    """
+
+    def test_confused_has_primary_and_secondary(self) -> None:
+        """Confused AnalysisResult must carry primary and secondary (not None)."""
+        result = AnalysisResult(**_base_analysis_result_kwargs(
+            label=VoiceLabel.CONFUSED,
+            primary=_archetype_result(Archetype.HERO),
+            secondary=_archetype_result(Archetype.SAGE),
+        ))
+        assert result.primary is not None
+        assert result.secondary is not None
+
+    def test_confused_top_two_are_primary_and_secondary(self) -> None:
+        """Primary/secondary are the two archetypes displayed in the A/B columns."""
+        result = AnalysisResult(**_base_analysis_result_kwargs(
+            label=VoiceLabel.CONFUSED,
+            primary=_archetype_result(Archetype.HERO),
+            secondary=_archetype_result(Archetype.SAGE),
+        ))
+        assert result.primary.archetype == Archetype.HERO
+        assert result.secondary.archetype == Archetype.SAGE
+
+    def test_third_arch_derivable_from_scores(self) -> None:
+        """The third-place archetype can be derived from result.scores."""
+        # Give MAGICIAN the third-highest score, HERO first, SAGE second.
+        scores = {a: 10 for a in Archetype}
+        scores[Archetype.HERO]     = 70
+        scores[Archetype.SAGE]     = 60
+        scores[Archetype.MAGICIAN] = 50
+        kwargs = _base_analysis_result_kwargs(
+            label=VoiceLabel.CONFUSED,
+            primary=_archetype_result(Archetype.HERO),
+            secondary=_archetype_result(Archetype.SAGE),
+        )
+        kwargs["scores"] = scores
+        result = AnalysisResult(**kwargs)
+        sorted_archs = sorted(result.scores, key=lambda a: result.scores[a], reverse=True)
+        third = next(
+            a for a in sorted_archs
+            if a not in (result.primary.archetype, result.secondary.archetype)
+        )
+        assert third == Archetype.MAGICIAN
+
+    def test_confused_confidence_is_set(self) -> None:
+        """Confidence band is present on Confused results (shown like Mixed)."""
+        result = AnalysisResult(**_base_analysis_result_kwargs(
+            label=VoiceLabel.CONFUSED,
+        ))
+        assert result.confidence is not None
+        assert result.confidence_reason != ""
+
+
 class TestAnalysisResultRunsField:
     """AnalysisResult.runs must be ≥ 2 (pipeline stops below that)."""
 

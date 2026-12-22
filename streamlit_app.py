@@ -528,10 +528,20 @@ def _build_result_text(result) -> str:  # result: AnalysisResult
     lines = [f"Jung AI — {result.label.value}", result.label_reason, ""]
 
     if result.label == VoiceLabel.CONFUSED:
+        p = result.primary
+        s = result.secondary
+        if p:
+            lines += [f"A: {p.archetype.value} — {p.score}/100", f"  {p.rationale}", ""]
+        if s:
+            lines += [f"B: {s.archetype.value} — {s.score}/100", f"  {s.rationale}", ""]
+        # Third-place voice
         sorted_archs = sorted(result.scores, key=lambda a: result.scores[a], reverse=True)
-        lines.append("Top archetypes:")
-        for idx, arch in enumerate(sorted_archs[:3], 1):
-            lines.append(f"  {idx}. {arch.value}: {result.scores[arch]}/100")
+        third = next(
+            (a for a in sorted_archs if a not in (p.archetype if p else None, s.archetype if s else None)),
+            None,
+        )
+        if third:
+            lines.append(f"A third voice, {third.value}, also competes.")
     elif result.label != VoiceLabel.NOT_ENOUGH_SIGNAL:
         p = result.primary
         s = result.secondary
@@ -680,25 +690,34 @@ def _screen_result() -> None:
                     phrase_excerpt(st.session_state["copy_text"], list(secondary.evidence))
 
         elif result.label == VoiceLabel.CONFUSED:
+            # PRD: "show top two archetypes with confidence" — same layout as Mixed.
             st.write(result.label_reason)
-            sorted_archs = sorted(result.scores, key=lambda a: result.scores[a], reverse=True)
-            top3 = sorted_archs[:3]
-            t3_col1, t3_col2, t3_col3 = st.columns(3)
-            for col, arch, rank_name, letter in zip(
-                [t3_col1, t3_col2, t3_col3],
-                top3,
-                ["primary", "secondary", "secondary"],
-                ["A", "B", "C"],
-            ):
-                with col:
-                    st.markdown(f"**{letter} — {arch.value}**")
-                    confidence_bar(result.scores[arch], rank=rank_name)
 
-            # Confidence (same pattern as Single/Mixed)
-            _confidence_line(result.confidence, result.confidence_reason)
+            # Top two: A = primary, B = secondary (schema guarantees both for Confused)
+            col1, col2 = st.columns(2)
+            with col1:
+                st.markdown(f"**A — {primary.archetype.value}**")
+                st.caption(_ARCH_MOTIVATION.get(primary.archetype.value, ""))
+                _confidence_line(result.confidence, result.confidence_reason)
+                confidence_bar(primary.score, result.confidence, result.confidence_reason)
+                st.write(primary.rationale)
+            with col2:
+                st.markdown(f"**B — {secondary.archetype.value}**")
+                st.caption(_ARCH_MOTIVATION.get(secondary.archetype.value, ""))
+                _confidence_line(result.confidence, "")
+                confidence_bar(secondary.score, rank="secondary")
+                st.write(secondary.rationale)
+
+            # Third-place archetype line (sorted by score, skip A and B)
+            sorted_archs = sorted(result.scores, key=lambda a: result.scores[a], reverse=True)
+            third_arch = next(
+                (a for a in sorted_archs if a not in (primary.archetype, secondary.archetype)),
+                None,
+            )
+            if third_arch is not None:
+                st.caption(f"A third voice, {third_arch.value}, also competes.")
 
             # Phrases behind each archetype — A = primary, B = secondary
-            # (schema has no ArchetypeResult for C, so only A/B phrases available)
             conf_all_spans = list(primary.evidence) + list(secondary.evidence)
             if conf_all_spans:
                 st.markdown("**The phrases behind each archetype**")
